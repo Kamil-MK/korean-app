@@ -6442,6 +6442,20 @@
       "intraDayDue": 1795798013508,
       "masteredAt": null,
       "nextReview": "2026-11-20T23:00:00.000Z"
+    },
+    {
+      "id": 1795962926781.5374,
+      "type": "standard",
+      "front": "za długo (np. za długo wybierać kawę w kawiarni)",
+      "back": "너무 오래",
+      "exampleSentence": "카페에서 커피를 너무 오래 골랐어요",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-11-29T14:35:26.781Z"
     }
   ],
   "grammarFlashcards": [
