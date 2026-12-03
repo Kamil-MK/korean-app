@@ -5933,7 +5933,7 @@
       "rep": 0,
       "interval": 1,
       "ef": 1.3,
-      "nextReview": "2026-12-01T23:00:00.000Z",
+      "nextReview": "2026-12-03T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null,
@@ -9143,7 +9143,7 @@
       "practicedMistakes": []
     },
     "2026-12-03": {
-      "again": 16,
+      "again": 17,
       "hard": 0,
       "good": 1,
       "easy": 35,
@@ -9367,6 +9367,19 @@
         "nextReview": "2026-12-01T23:00:00.000Z",
         "type": "standard",
         "learningStep": 2,
+        "intraDayDue": null,
+        "exampleSentence": ""
+      },
+      {
+        "id": 1790781445800.902,
+        "front": "odebrac kogos",
+        "back": "를 마중하다",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "nextReview": "2026-12-01T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
         "intraDayDue": null,
         "exampleSentence": ""
       }
