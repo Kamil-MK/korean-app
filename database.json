@@ -6598,6 +6598,13 @@
       "intraDayDue": null
     }
   ],
+  "grammarProductionCards": [
+    {
+      "id": 1795683225490.2852,
+      "prompt": "Xㄹ까 말까 하다",
+      "note": "Wachać się czy zrobić X"
+    }
+  ],
   "library": [
     {
       "id": "1790954629165",
