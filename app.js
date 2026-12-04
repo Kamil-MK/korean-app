@@ -3594,6 +3594,7 @@ function processAnswer(quality, advanceView = true, suppressVibrate = false) {
         currentCard.masteredAt = new Date().toISOString().slice(0, 10);
     }
 
+    markSrsActivityForToday();
     studyQueue.shift();
     saveState();
 
@@ -3975,6 +3976,8 @@ function updateActivityStats() {
 
     setElText('statWeeklyRetention', `${metrics.weeklyRetentionRate}%`);
 
+    renderStudyJournal();
+    renderTimeAnalytics();
     render7DayChart();
     renderCalendar();
 }
@@ -4039,6 +4042,459 @@ function changeMonth(offset) {
     renderCalendar();
 }
 
+// ==========================================
+// 15B. ETAP 4: STAŁY TRACKER AKTYWNOŚCI (daily_study_log), ANALITYKA CZASU I KOLOROWY KALENDARZ
+// ==========================================
+const STUDY_LOG_KEY = "daily_study_log";
+
+const STUDY_ACTIVITIES = [
+    { id: 'srs', label: 'Fiszki (SRS)', color: '#F59E0B', auto: true },
+    { id: 'reading', label: 'Czytanie', color: '#3B82F6', auto: false },
+    { id: 'journaling', label: 'Journaling', color: '#10B981', auto: false },
+    { id: 'media', label: 'Oglądanie / słuchanie', color: '#8B5CF6', auto: false },
+    { id: 'grammar', label: 'Aktywna gramatyka', color: '#06B6D4', auto: false },
+    { id: 'tutor', label: 'Lekcja z nauczycielem', color: '#F43F5E', auto: false }
+];
+
+const SVG_CHECK_MARK = '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+const SVG_RESET_X = '<svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>';
+
+let selectedJournalDate = getLocalToday();
+let activeTimeRange = '7d'; // '7d' | '30d' | 'all'
+
+function loadStudyLog() {
+    try {
+        const raw = localStorage.getItem(STUDY_LOG_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) {
+        console.error("Błąd odczytu daily_study_log:", e);
+        return {};
+    }
+}
+
+function saveStudyLog(logObj) {
+    try {
+        localStorage.setItem(STUDY_LOG_KEY, JSON.stringify(logObj));
+    } catch (e) {
+        console.error("Błąd zapisu daily_study_log:", e);
+    }
+}
+
+function getSrsCountOnDate(dateStr) {
+    let histCount = 0;
+    if (appState.history && appState.history[dateStr]) {
+        const h = appState.history[dateStr];
+        histCount = (h.again || 0) + (h.hard || 0) + (h.good || 0) + (h.easy || 0);
+    }
+    if (dateStr === getLocalToday() && appState.sessionStats && appState.sessionStats.date === dateStr) {
+        const s = appState.sessionStats;
+        const sessCount = (s.again?.length || 0) + (s.hard?.length || 0) + (s.good?.length || 0) + (s.easy?.length || 0);
+        return Math.max(histCount, sessCount);
+    }
+    return histCount;
+}
+
+function isSrsDoneOnDate(dateStr, studyLogObj = null) {
+    if (getSrsCountOnDate(dateStr) > 0) return true;
+    if (appState.history && appState.history[dateStr] && appState.history[dateStr].completedAll) return true;
+    const log = studyLogObj || loadStudyLog();
+    return Boolean(log[dateStr] && log[dateStr].srs && log[dateStr].srs.done);
+}
+
+function markSrsActivityForToday() {
+    const today = getLocalToday();
+    const log = loadStudyLog();
+    if (!log[today]) log[today] = {};
+    if (!log[today].srs || !log[today].srs.done) {
+        log[today].srs = { done: true, minutes: (log[today].srs && log[today].srs.minutes) || 0 };
+        saveStudyLog(log);
+    }
+}
+
+function getDayEntry(dateStr, logObj = null) {
+    const log = logObj || loadStudyLog();
+    return log[dateStr] || {};
+}
+
+function formatStudyDuration(totalMinutes) {
+    const mins = Math.max(0, Math.round(totalMinutes || 0));
+    if (mins === 0) return "0 min";
+    if (mins < 60) return `${mins} min`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
+function formatDateHeading(dateStr) {
+    const today = getLocalToday();
+    if (dateStr === today) return "Dziś";
+
+    const dToday = new Date(today + "T00:00:00");
+    const dYest = new Date(dToday);
+    dYest.setDate(dYest.getDate() - 1);
+    const yestStr = `${dYest.getFullYear()}-${String(dYest.getMonth() + 1).padStart(2, '0')}-${String(dYest.getDate()).padStart(2, '0')}`;
+    if (dateStr === yestStr) return "Wczoraj";
+
+    const d = new Date(dateStr + "T00:00:00");
+    return d.toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+window.changeJournalDate = function(offsetDays) {
+    const d = new Date(selectedJournalDate + "T00:00:00");
+    d.setDate(d.getDate() + offsetDays);
+    const newStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const today = getLocalToday();
+    if (newStr > today) return;
+
+    selectedJournalDate = newStr;
+    renderStudyJournal();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+};
+
+window.selectJournalDate = function(dateStr, scrollToJournal = false) {
+    const today = getLocalToday();
+    if (dateStr > today) return;
+
+    selectedJournalDate = dateStr;
+    renderStudyJournal();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+
+    if (scrollToJournal) {
+        const card = document.getElementById('study-journal-card');
+        if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+};
+
+window.toggleStudyActivity = function(actId) {
+    if (actId === 'srs') return;
+    const log = loadStudyLog();
+    if (!log[selectedJournalDate]) log[selectedJournalDate] = {};
+    const cur = log[selectedJournalDate][actId] || { done: false, minutes: 0 };
+
+    if (cur.done) {
+        cur.done = false;
+        cur.minutes = 0;
+    } else {
+        cur.done = true;
+    }
+
+    log[selectedJournalDate][actId] = cur;
+    saveStudyLog(log);
+    if ('vibrate' in navigator && cur.done) navigator.vibrate(25);
+
+    renderStudyJournal();
+    renderTimeAnalytics();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+};
+
+window.addStudyMinutes = function(actId, delta) {
+    if (actId === 'srs') return;
+    const log = loadStudyLog();
+    if (!log[selectedJournalDate]) log[selectedJournalDate] = {};
+    const cur = log[selectedJournalDate][actId] || { done: false, minutes: 0 };
+
+    cur.minutes = Math.max(0, (parseInt(cur.minutes, 10) || 0) + delta);
+    if (cur.minutes > 0) {
+        cur.done = true;
+    }
+
+    log[selectedJournalDate][actId] = cur;
+    saveStudyLog(log);
+    if ('vibrate' in navigator) navigator.vibrate(20);
+
+    renderStudyJournal();
+    renderTimeAnalytics();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+};
+
+window.setStudyMinutes = function(actId, rawValue) {
+    if (actId === 'srs') return;
+    const parsed = parseInt(rawValue, 10);
+    const mins = isNaN(parsed) || parsed < 0 ? 0 : Math.min(1440, parsed);
+
+    const log = loadStudyLog();
+    if (!log[selectedJournalDate]) log[selectedJournalDate] = {};
+    const cur = log[selectedJournalDate][actId] || { done: false, minutes: 0 };
+
+    cur.minutes = mins;
+    if (mins > 0) {
+        cur.done = true;
+    } else {
+        cur.done = false;
+    }
+
+    log[selectedJournalDate][actId] = cur;
+    saveStudyLog(log);
+
+    renderStudyJournal();
+    renderTimeAnalytics();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+};
+
+window.resetStudyMinutes = function(actId) {
+    if (actId === 'srs') return;
+    const log = loadStudyLog();
+    if (!log[selectedJournalDate]) log[selectedJournalDate] = {};
+    log[selectedJournalDate][actId] = { done: false, minutes: 0 };
+    saveStudyLog(log);
+
+    renderStudyJournal();
+    renderTimeAnalytics();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+};
+
+function renderStudyJournal() {
+    const listEl = document.getElementById('journal-activities-list');
+    const dateLabelEl = document.getElementById('journal-date-label');
+    const totalEl = document.getElementById('journal-total-time');
+    const btnNext = document.getElementById('btn-journal-next');
+    const btnToday = document.getElementById('btn-journal-today');
+    if (!listEl) return;
+
+    const today = getLocalToday();
+    if (selectedJournalDate > today) selectedJournalDate = today;
+
+    if (dateLabelEl) dateLabelEl.textContent = formatDateHeading(selectedJournalDate);
+    if (btnNext) btnNext.disabled = (selectedJournalDate >= today);
+    if (btnToday) btnToday.classList.toggle('hidden', selectedJournalDate === today);
+
+    const log = loadStudyLog();
+    const dayEntry = getDayEntry(selectedJournalDate, log);
+    let totalMinutesDay = 0;
+
+    listEl.innerHTML = "";
+
+    STUDY_ACTIVITIES.forEach(act => {
+        const row = document.createElement('div');
+        row.className = 'journal-activity-row';
+        row.style.setProperty('--act-color', act.color);
+
+        if (act.auto) {
+            const srsDone = isSrsDoneOnDate(selectedJournalDate, log);
+            const srsCards = getSrsCountOnDate(selectedJournalDate);
+            if (srsDone) row.classList.add('is-done');
+
+            row.innerHTML = `
+                <div class="journal-row-top">
+                    <div class="journal-row-left">
+                        <button type="button" class="journal-check-btn is-auto ${srsDone ? 'checked' : ''}" title="Oznaczane automatycznie po powtórkach SRS" disabled>
+                            ${srsDone ? SVG_CHECK_MARK : ''}
+                        </button>
+                        <div class="journal-act-name-wrap">
+                            <span class="journal-act-name">${escapeHtml(act.label)}</span>
+                            <span class="journal-auto-badge">Auto</span>
+                        </div>
+                    </div>
+                    <span class="journal-time-value ${srsDone ? 'has-time' : ''}">${srsCards > 0 ? `${srsCards} kart` : (srsDone ? 'Zaliczone' : '0 kart')}</span>
+                </div>
+            `;
+        } else {
+            const rec = dayEntry[act.id] || { done: false, minutes: 0 };
+            const mins = parseInt(rec.minutes, 10) || 0;
+            const isDone = Boolean(rec.done || mins > 0);
+            totalMinutesDay += mins;
+
+            if (isDone) row.classList.add('is-done');
+
+            row.innerHTML = `
+                <div class="journal-row-top">
+                    <div class="journal-row-left" onclick="toggleStudyActivity('${act.id}')" style="cursor:pointer;">
+                        <button type="button" class="journal-check-btn ${isDone ? 'checked' : ''}" aria-label="Oznacz ${escapeHtml(act.label)}">
+                            ${isDone ? SVG_CHECK_MARK : ''}
+                        </button>
+                        <span class="journal-act-name">${escapeHtml(act.label)}</span>
+                    </div>
+                    <span class="journal-time-value ${mins > 0 ? 'has-time' : ''}">${mins > 0 ? formatStudyDuration(mins) : (isDone ? '✓' : '0 min')}</span>
+                </div>
+                <div class="journal-row-controls">
+                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 10)">+10m</button>
+                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 15)">+15m</button>
+                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 30)">+30m</button>
+                    <input type="number" class="journal-custom-input" min="0" max="600" inputmode="numeric" value="${mins > 0 ? mins : ''}" placeholder="min" onchange="setStudyMinutes('${act.id}', this.value)">
+                    ${(isDone || mins > 0) ? `<button type="button" class="journal-reset-btn" title="Wyzeruj" onclick="resetStudyMinutes('${act.id}')">${SVG_RESET_X}</button>` : ''}
+                </div>
+            `;
+        }
+
+        listEl.appendChild(row);
+    });
+
+    if (totalEl) {
+        totalEl.textContent = `Łącznie: ${formatStudyDuration(totalMinutesDay)}`;
+    }
+}
+
+window.setTimeAnalyticsRange = function(range) {
+    activeTimeRange = range;
+    document.querySelectorAll('#time-range-tabs .sub-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-range') === range);
+    });
+    renderTimeAnalytics();
+};
+
+function renderTimeAnalytics() {
+    const barsEl = document.getElementById('time-analytics-bars');
+    const totalEl = document.getElementById('time-analytics-total');
+    if (!barsEl) return;
+
+    const log = loadStudyLog();
+    const todayStr = getLocalToday();
+    const todayObj = new Date(todayStr + "T00:00:00");
+
+    let cutoffDateStr = null;
+    if (activeTimeRange === '7d') {
+        const d = new Date(todayObj);
+        d.setDate(d.getDate() - 6);
+        cutoffDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    } else if (activeTimeRange === '30d') {
+        const d = new Date(todayObj);
+        d.setDate(d.getDate() - 29);
+        cutoffDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const totalsByAct = {};
+    STUDY_ACTIVITIES.forEach(a => {
+        totalsByAct[a.id] = 0;
+    });
+
+    // Zliczanie minut z daily_study_log
+    Object.keys(log).forEach(dateStr => {
+        if (cutoffDateStr && dateStr < cutoffDateStr) return;
+        const entry = log[dateStr];
+        if (!entry || typeof entry !== 'object') return;
+        STUDY_ACTIVITIES.forEach(act => {
+            if (!act.auto && entry[act.id] && entry[act.id].minutes) {
+                totalsByAct[act.id] += parseInt(entry[act.id].minutes, 10) || 0;
+            }
+        });
+    });
+
+    // Zliczanie aktywnych dni SRS w wybranym okresie
+    const allKnownDates = new Set([
+        ...Object.keys(log),
+        ...Object.keys(appState.history || {})
+    ]);
+    let srsDaysInRange = 0;
+    allKnownDates.forEach(dateStr => {
+        if (cutoffDateStr && dateStr < cutoffDateStr) return;
+        if (dateStr > todayStr) return;
+        if (isSrsDoneOnDate(dateStr, log)) srsDaysInRange++;
+    });
+
+    const grandTotalMinutes = STUDY_ACTIVITIES.reduce((acc, act) => acc + (act.auto ? 0 : totalsByAct[act.id]), 0);
+    if (totalEl) {
+        totalEl.textContent = formatStudyDuration(grandTotalMinutes);
+    }
+
+    const maxActMinutes = Math.max(1, ...STUDY_ACTIVITIES.filter(a => !a.auto).map(a => totalsByAct[a.id]));
+
+    barsEl.innerHTML = "";
+
+    STUDY_ACTIVITIES.forEach(act => {
+        if (act.auto) {
+            const rangeDaysMax = activeTimeRange === '7d' ? 7 : (activeTimeRange === '30d' ? 30 : Math.max(1, srsDaysInRange));
+            const srsPct = Math.min(100, (srsDaysInRange / rangeDaysMax) * 100);
+            const row = document.createElement('div');
+            row.className = 'time-bar-row';
+            row.innerHTML = `
+                <div class="time-bar-header">
+                    <span class="time-bar-label"><i class="time-bar-dot" style="background:${act.color};"></i> ${escapeHtml(act.label)}</span>
+                    <span class="time-bar-val">${srsDaysInRange} ${srsDaysInRange === 1 ? 'dzień' : 'dni'}</span>
+                </div>
+                <div class="time-bar-track">
+                    <div class="time-bar-fill" style="width:${srsDaysInRange > 0 ? Math.max(6, srsPct) : 0}%; background:${act.color};"></div>
+                </div>
+            `;
+            barsEl.appendChild(row);
+            return;
+        }
+
+        const mins = totalsByAct[act.id];
+        const pct = grandTotalMinutes > 0 ? (mins / maxActMinutes) * 100 : 0;
+
+        const row = document.createElement('div');
+        row.className = 'time-bar-row';
+        row.innerHTML = `
+            <div class="time-bar-header">
+                <span class="time-bar-label"><i class="time-bar-dot" style="background:${act.color};"></i> ${escapeHtml(act.label)}</span>
+                <span class="time-bar-val">${formatStudyDuration(mins)}</span>
+            </div>
+            <div class="time-bar-track">
+                <div class="time-bar-fill" style="width:${mins > 0 ? Math.max(6, pct) : 0}%; background:${act.color};"></div>
+            </div>
+        `;
+        barsEl.appendChild(row);
+    });
+}
+
+function getCompletedActivitiesForDate(dateStr, logObj = null) {
+    const log = logObj || loadStudyLog();
+    const dayEntry = log[dateStr] || {};
+    const completed = [];
+
+    STUDY_ACTIVITIES.forEach(act => {
+        if (act.auto) {
+            if (isSrsDoneOnDate(dateStr, log)) {
+                completed.push({
+                    ...act,
+                    minutes: 0,
+                    cardsCount: getSrsCountOnDate(dateStr)
+                });
+            }
+        } else {
+            const rec = dayEntry[act.id];
+            if (rec && (rec.done || (parseInt(rec.minutes, 10) || 0) > 0)) {
+                completed.push({
+                    ...act,
+                    minutes: parseInt(rec.minutes, 10) || 0
+                });
+            }
+        }
+    });
+
+    return completed;
+}
+
+function renderCalendarDayPreview(dateStr) {
+    const previewEl = document.getElementById('calendar-day-preview');
+    if (!previewEl || !dateStr) return;
+
+    const log = loadStudyLog();
+    const completed = getCompletedActivitiesForDate(dateStr, log);
+    const totalMins = completed.reduce((acc, a) => acc + (a.minutes || 0), 0);
+
+    let itemsHtml = "";
+    if (completed.length === 0) {
+        itemsHtml = `<span class="hint" style="margin:0; font-size:13px;">Brak zapisanych aktywności tego dnia.</span>`;
+    } else {
+        itemsHtml = completed.map(a => {
+            const detail = a.auto
+                ? (a.cardsCount > 0 ? ` (${a.cardsCount} kart)` : '')
+                : (a.minutes > 0 ? ` (${formatStudyDuration(a.minutes)})` : '');
+            return `<span class="cal-preview-chip"><i style="background:${a.color};"></i>${escapeHtml(a.label)}${detail}</span>`;
+        }).join("");
+    }
+
+    previewEl.innerHTML = `
+        <div class="cal-preview-header">
+            <span class="cal-preview-date">${escapeHtml(formatDateHeading(dateStr))} (${dateStr})${totalMins > 0 ? ` • ${formatStudyDuration(totalMins)}` : ''}</span>
+            <button type="button" class="journal-today-pill" onclick="selectJournalDate('${dateStr}', true)">Edytuj ↑</button>
+        </div>
+        <div class="cal-preview-items">${itemsHtml}</div>
+    `;
+    previewEl.classList.remove('hidden');
+}
+
 function renderCalendar() {
     const grid = document.getElementById('calendar-grid');
     if (!grid) return;
@@ -4074,14 +4530,39 @@ function renderCalendar() {
         grid.appendChild(el);
     }
 
+    const todayStr = getLocalToday();
+    const log = loadStudyLog();
+
     for (let i = 1; i <= lastDay.getDate(); i++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
         const el = document.createElement('div');
         el.className = "cal-day";
-        el.textContent = i;
-        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+
         if (appState.history && appState.history[dateStr] && appState.history[dateStr].completedAll) {
             el.classList.add('completed');
         }
+        if (dateStr === todayStr) {
+            el.classList.add('today-day');
+        }
+        if (dateStr === selectedJournalDate) {
+            el.classList.add('selected-day');
+        }
+
+        const completedActs = getCompletedActivitiesForDate(dateStr, log);
+        const dotsHtml = completedActs
+            .map(a => `<span class="cal-dot" style="background:${a.color};" title="${escapeHtml(a.label)}"></span>`)
+            .join("");
+
+        el.innerHTML = `
+            <span class="cal-day-num">${i}</span>
+            <div class="cal-dots-row">${dotsHtml}</div>
+        `;
+
+        el.onclick = () => {
+            if (dateStr > todayStr) return;
+            selectJournalDate(dateStr, false);
+        };
+
         grid.appendChild(el);
     }
 }
