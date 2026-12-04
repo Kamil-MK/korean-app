@@ -6006,7 +6006,7 @@
       "rep": 0,
       "interval": 1,
       "ef": 1.3,
-      "nextReview": "2026-12-03T23:00:00.000Z",
+      "nextReview": "2026-12-04T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -6037,7 +6037,7 @@
       "rep": 0,
       "interval": 1,
       "ef": 1.3,
-      "nextReview": "2026-12-03T23:00:00.000Z",
+      "nextReview": "2026-12-04T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -6049,10 +6049,10 @@
       "exampleSentence": "피곤해서 입이 짧다 보니 아침 식사도 걸렀어요",
       "clozeSentence": "",
       "clozeAnswer": "",
-      "rep": 0,
-      "interval": 1,
-      "ef": 1.3,
-      "nextReview": "2026-12-03T23:00:00.000Z",
+      "rep": 1,
+      "interval": 5,
+      "ef": 1.4000000000000001,
+      "nextReview": "2026-12-08T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -6223,7 +6223,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1794765640030.1462,
@@ -6265,7 +6265,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1794766140595.6345,
@@ -6273,13 +6273,13 @@
       "front": "Be hospitalized",
       "back": "입원하다",
       "exampleSentence": "",
-      "rep": 0,
-      "interval": 1,
-      "ef": 1.3,
+      "rep": 1,
+      "interval": 5,
+      "ef": 1.4000000000000001,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-08T23:00:00.000Z"
     },
     {
       "id": 1794766214377.2659,
@@ -6319,13 +6319,13 @@
       "front": "być mokrym",
       "back": "젖다",
       "exampleSentence": "민수 씨는 젖은 옷을 입은 채로 조용히 자리에 앉았습니다.",
-      "rep": 2,
-      "interval": 8,
-      "ef": 1.9000000000000004,
+      "rep": 3,
+      "interval": 12,
+      "ef": 1.7600000000000005,
       "learningStep": 0,
       "intraDayDue": null,
-      "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "masteredAt": "2026-12-04",
+      "nextReview": "2026-12-15T23:00:00.000Z"
     },
     {
       "id": 1795210355374.7954,
@@ -6337,13 +6337,13 @@
       "note": "",
       "front": "wczoraj Minsu mial urwanie glowy",
       "back": "정신이 없었어요",
-      "rep": 1,
-      "interval": 1,
-      "ef": 2.5,
+      "rep": 2,
+      "interval": 8,
+      "ef": 2.6,
       "learningStep": 2,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1795210450101.945,
@@ -6407,7 +6407,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1795211167978.701,
@@ -6421,7 +6421,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1795211294312.9058,
@@ -6435,7 +6435,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1795211331681.9143,
@@ -6467,7 +6467,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-03T23:00:00.000Z"
+      "nextReview": "2026-12-04T23:00:00.000Z"
     },
     {
       "id": 1795962926781.5374,
@@ -9149,11 +9149,11 @@
       "practicedMistakes": []
     },
     "2026-12-04": {
-      "again": 8,
-      "hard": 1,
+      "again": 16,
+      "hard": 2,
       "good": 0,
-      "easy": 28,
-      "completedAll": false,
+      "easy": 31,
+      "completedAll": true,
       "newCardsDone": 0,
       "newGrammarDone": 0,
       "practicedMistakes": []
@@ -9268,6 +9268,128 @@
         "type": "standard",
         "learningStep": 0,
         "intraDayDue": null
+      },
+      {
+        "id": 1792925200590.9148,
+        "front": "Ponieść porażkę",
+        "back": "실패하다",
+        "exampleSentence": "",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "nextReview": "2026-12-03T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
+      },
+      {
+        "id": 1792925525160.6768,
+        "front": "Od początku do konća",
+        "back": "꼬박",
+        "exampleSentence": "밤을 꼬박 새웠다",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "nextReview": "2026-12-03T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
+      },
+      {
+        "id": 1794765516081.796,
+        "type": "standard",
+        "front": "To wrap up",
+        "back": "마무리하다",
+        "exampleSentence": "보고시를 마무리하느라고 야근했어요",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1794766022549.213,
+        "type": "standard",
+        "front": "To clean up",
+        "back": "치우다",
+        "exampleSentence": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1795211130385.2087,
+        "type": "cloze",
+        "parentId": "cloze_1795211130385_f8i8z",
+        "clozeIndex": 0,
+        "rawSentence": "{{설상가상으로|Na domiar zlego::설상가상으로}} 비까지 갑자기 내리는 바람에 우산도 없이 빗속을 뛰어다녀야 했습니다.",
+        "fullTranslation": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "note": "",
+        "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "back": "설상가상으로",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1795211167978.701,
+        "type": "standard",
+        "front": "Koledzy z pracy",
+        "back": "동료들",
+        "exampleSentence": "회사에 도착했을 때 사무실 문은 이미 닫혀 있었고, 동료들은 모두 회의실에 앉아 있었습니다.",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1795211294312.9058,
+        "type": "standard",
+        "front": "biegac tam i z powrotem",
+        "back": "뛰어다니다",
+        "exampleSentence": "설상가상으로 비까지 갑자기 내리는 바람에 우산도 없이 빗속을 뛰어다녀야 했습니다.",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1795300758222.4326,
+        "type": "cloze",
+        "parentId": "cloze_1795300758222_cza15",
+        "clozeIndex": 0,
+        "rawSentence": "영화는 무서워서 {{중간에|w trakcie::중간에}} TV를 껐어요",
+        "fullTranslation": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "note": "",
+        "front": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "back": "중간에",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
       }
     ],
     "hard": [
@@ -9283,6 +9405,20 @@
         "learningStep": 0,
         "intraDayDue": null,
         "exampleSentence": ""
+      },
+      {
+        "id": 1795210238425.2134,
+        "type": "standard",
+        "front": "być mokrym",
+        "back": "젖다",
+        "exampleSentence": "민수 씨는 젖은 옷을 입은 채로 조용히 자리에 앉았습니다.",
+        "rep": 2,
+        "interval": 8,
+        "ef": 1.9000000000000004,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
       }
     ],
     "good": [],
@@ -9671,6 +9807,53 @@
         "learningStep": 2,
         "intraDayDue": null,
         "exampleSentence": ""
+      },
+      {
+        "id": 1792930297499.7104,
+        "front": "Opuszczać, pomijać (np. Posiłek, turę)",
+        "back": "거르다",
+        "exampleSentence": "피곤해서 입이 짧다 보니 아침 식사도 걸렀어요",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "nextReview": "2026-12-03T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
+      },
+      {
+        "id": 1794766140595.6345,
+        "type": "standard",
+        "front": "Be hospitalized",
+        "back": "입원하다",
+        "exampleSentence": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
+      },
+      {
+        "id": 1795210355374.7954,
+        "type": "cloze",
+        "parentId": "cloze_1795210355374_vdlxs",
+        "clozeIndex": 0,
+        "rawSentence": "어제 아침에 민수 씨는 정말 {{정신이 없었어요|mieć urwanie głowy::정신이 없다}}.",
+        "fullTranslation": "wczoraj Minsu mial urwanie glowy",
+        "note": "",
+        "front": "wczoraj Minsu mial urwanie glowy",
+        "back": "정신이 없었어요",
+        "rep": 1,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 2,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-03T23:00:00.000Z"
       }
     ]
   }
