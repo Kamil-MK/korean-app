@@ -1375,6 +1375,7 @@ function setupReaderContent(text) {
     if (heading) heading.textContent = "Czytelnia";
     document.getElementById('sumup-result').textContent = "";
 
+    stopReaderTTS(true);
     resetMarkStoryReadButton();
 
     const container = document.getElementById('reader-content');
@@ -1467,6 +1468,7 @@ function extractContextSentenceFromDOM(spanEl) {
 }
 
 function closeReader() {
+    stopReaderTTS(true);
     document.getElementById('reader-view').classList.add('hidden');
     document.getElementById('reader-setup').classList.remove('hidden');
     const heading = document.getElementById('reader-section-heading');
@@ -1555,6 +1557,34 @@ async function fetchTranslation(word, id) {
     }
 }
 
+async function fetchWordLemmatizationAndMeaning(w) {
+    const schema = {
+        type: "OBJECT",
+        properties: {
+            dictForm: { type: "STRING" },
+            polishMeaning: { type: "STRING" }
+        },
+        required: ["dictForm", "polishMeaning"]
+    };
+
+    const prompt = `Jesteś ekspertem lingwistyki języka koreańskiego. Przeanalizuj koreańskie słowo "${w.ko}" użyte w zdaniu kontekstowym: "${w.contextSentence || w.ko}".
+Wykonaj lematyzację i tłumaczenie, zwracając wyłącznie obiekt JSON:
+- "dictForm": podstawowa forma słownikowa (lemat) tego wyrazu po koreańsku (np. dla czasowników i przymiotników zawsze bezokolicznik z końcówką -다, np. "느려서" -> "느리다", "아쉽습니다" -> "아쉽다", "주워서" -> "줍다"; dla rzeczowników czysta forma bez partykuł, np. "보증금도" -> "보증금"),
+- "polishMeaning": zwięzłe, naturalne polskie znaczenie odpowiadające formie podstawowej w kontekście tego zdania.`;
+
+    const raw = await callGeminiAPI(prompt, true, schema);
+    const match = raw.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(match ? match[0] : raw);
+
+    if (parsed.dictForm) {
+        w.dictForm = parsed.dictForm.trim();
+    }
+    if (parsed.polishMeaning) {
+        w.custom = parsed.polishMeaning.trim();
+        w.autoPl = parsed.polishMeaning.trim();
+    }
+}
+
 window.translateInboxWordWithAI = async function(id, btnEl) {
     if (!appState.apiKey || appState.apiKey.trim() === "") {
         return alert("Podaj swój klucz Gemini API w zakładce Ustawienia!");
@@ -1565,38 +1595,63 @@ window.translateInboxWordWithAI = async function(id, btnEl) {
 
     if (btnEl) btnEl.disabled = true;
 
-    const schema = {
-        type: "OBJECT",
-        properties: {
-            dictForm: { type: "STRING" },
-            polishMeaning: { type: "STRING" }
-        },
-        required: ["dictForm", "polishMeaning"]
-    };
-
-    const prompt = `Przeanalizuj koreańskie słowo "${w.ko}" użyte w zdaniu kontekstowym: "${w.contextSentence || w.ko}".
-Zwróć obiekt JSON:
-- "dictForm": podstawowa forma słownikowa tego wyrazu po koreańsku (czasowniki/przymiotniki z końcówką -다, rzeczowniki bez partykuł),
-- "polishMeaning": trafne, zwięzłe polskie tłumaczenie pasujące do tego zdania.`;
-
     try {
-        const raw = await callGeminiAPI(prompt, true, schema);
-        const match = raw.match(/\{[\s\S]*\}/);
-        const parsed = JSON.parse(match ? match[0] : raw);
-
-        if (parsed.dictForm) {
-            w.dictForm = parsed.dictForm.trim();
-        }
-        if (parsed.polishMeaning) {
-            w.custom = parsed.polishMeaning.trim();
-            w.autoPl = parsed.polishMeaning.trim();
-        }
+        await fetchWordLemmatizationAndMeaning(w);
         saveState();
         renderWordsTable();
     } catch (err) {
         alert("Błąd Gemini: " + err.message);
     } finally {
         if (btnEl) btnEl.disabled = false;
+    }
+};
+
+let isBatchTranslatingInbox = false;
+
+window.batchTranslateInboxWithAI = async function() {
+    if (isBatchTranslatingInbox) return;
+    if (!appState.apiKey || appState.apiKey.trim() === "") {
+        return alert("Podaj swój klucz Gemini API w zakładce Ustawienia!");
+    }
+
+    // Wybierz karty, które nie mają jeszcze polskiego znaczenia lub mają niezmienioną formę słownikową bez tłumaczenia
+    const pendingWords = (appState.words || []).filter(w => {
+        const hasPl = (w.custom && w.custom.trim() !== "") || (w.autoPl && w.autoPl.trim() !== "");
+        return !hasPl;
+    });
+
+    if (pendingWords.length === 0) {
+        return alert("Wszystkie słówka w skrzynce mają już uzupełnione tłumaczenia!");
+    }
+
+    const btn = document.getElementById('btn-batch-ai-inbox');
+    isBatchTranslatingInbox = true;
+    if (btn) btn.disabled = true;
+
+    let successCount = 0;
+    try {
+        for (let i = 0; i < pendingWords.length; i++) {
+            if (btn) {
+                btn.textContent = `⏳ Uzupełnianie ${i + 1} / ${pendingWords.length}...`;
+            }
+            try {
+                await fetchWordLemmatizationAndMeaning(pendingWords[i]);
+                successCount++;
+                saveState();
+                renderWordsTable();
+            } catch (err) {
+                console.error("Błąd dla słowa:", pendingWords[i].ko, err);
+            }
+        }
+        if (successCount > 0) {
+            if ('vibrate' in navigator) navigator.vibrate(50);
+        }
+    } finally {
+        isBatchTranslatingInbox = false;
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Uzupełnij wszystkie przez AI';
+        }
     }
 };
 
@@ -2291,9 +2346,13 @@ function renderGrammarModalBody(item) {
     if (item.examples && item.examples.length > 0) {
         html += `<h4>Przykłady (Kliknij +, aby dodać fiszkę Cloze):</h4>`;
         item.examples.forEach((ex, idx) => {
+            const safeKo = escapeHtml(ex.ko).replace(/'/g, "\\'");
             html += `
                 <div class="grammar-example-box">
-                    <button class="btn btn-primary btn-add-cloze" onclick="addGrammarFlashcard(${idx})">+</button>
+                    <div class="grammar-example-actions">
+                        <button type="button" class="btn-tts-inline" title="Odsłuchaj przykład" onclick="speakKorean('${safeKo}', 0.95)"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
+                        <button type="button" class="btn btn-primary btn-sm" style="padding: 4px 10px;" title="Dodaj fiszkę Cloze" onclick="addGrammarFlashcard(${idx})">+</button>
+                    </div>
                     <div class="grammar-example-ko">${escapeHtml(ex.ko)}</div>
                     <div class="grammar-example-pl">${escapeHtml(ex.pl)}</div>
                 </div>
@@ -3155,9 +3214,11 @@ function nextStudyCard() {
 
         document.getElementById('study-front').textContent = currentCard.front;
 
-        let backHtml = `<div class="study-back-content"><div>${escapeHtml(currentCard.back)}</div>`;
+        const safeBackForTts = escapeHtml(currentCard.back).replace(/'/g, "\\'");
+        let backHtml = `<div class="study-back-content"><div class="study-back-row"><span>${escapeHtml(currentCard.back)}</span><button type="button" class="btn-tts-inline" title="Odsłuchaj słowo" onclick="speakKorean('${safeBackForTts}', 0.95)"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></div>`;
         if (currentCard.exampleSentence) {
-            backHtml += `<div class="example-sentence">${escapeHtml(currentCard.exampleSentence)}</div>`;
+            const safeExForTts = escapeHtml(currentCard.exampleSentence).replace(/'/g, "\\'");
+            backHtml += `<div class="example-sentence"><div class="study-back-row"><span>${escapeHtml(currentCard.exampleSentence)}</span><button type="button" class="btn-tts-inline" title="Odsłuchaj zdanie" onclick="speakKorean('${safeExForTts}', 0.95)"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></div></div>`;
         }
         backHtml += `</div>`;
         document.getElementById('study-back').innerHTML = backHtml;
@@ -4152,14 +4213,66 @@ function handleMatchClick(type, id, text, el) {
     }
 }
 
+let isReaderSpeaking = false;
+
 window.speakKorean = function(text, rate = 0.95) {
     if ('speechSynthesis' in window && text) {
+        stopReaderTTS(false);
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'ko-KR';
         utterance.rate = rate;
         window.speechSynthesis.speak(utterance);
     }
+};
+
+function stopReaderTTS(cancelSpeech = true) {
+    if (cancelSpeech && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+    isReaderSpeaking = false;
+    const btn = document.getElementById('btn-reader-tts');
+    if (btn) {
+        btn.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Odsłuchaj tekst';
+        btn.classList.remove('btn-danger');
+        btn.classList.add('btn-outline');
+    }
+}
+
+window.toggleReaderTTS = function() {
+    if (!('speechSynthesis' in window)) {
+        return alert("Twoja przeglądarka nie obsługuje syntezatora mowy (Web Speech API).");
+    }
+
+    if (isReaderSpeaking) {
+        stopReaderTTS(true);
+        return;
+    }
+
+    const readerContentEl = document.getElementById('reader-content');
+    const plainText = readerContentEl
+        ? readerContentEl.textContent.replace(/\s+/g, ' ').trim()
+        : (currentStoryText || "").replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+
+    if (!plainText) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(plainText);
+    utterance.lang = 'ko-KR';
+    utterance.rate = 0.92;
+
+    utterance.onend = () => stopReaderTTS(false);
+    utterance.onerror = () => stopReaderTTS(false);
+
+    isReaderSpeaking = true;
+    const btn = document.getElementById('btn-reader-tts');
+    if (btn) {
+        btn.innerHTML = '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> Zatrzymaj odsłuch';
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-danger');
+    }
+
+    window.speechSynthesis.speak(utterance);
 };
 
 function closeMatchingGame() {
