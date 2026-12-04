@@ -136,13 +136,12 @@
             <!-- PODZAKŁADKA: TEKSTY -->
             <div id="czytelnia-reader-container">
                 <div class="flex-between mb-3">
-                    <h3 style="margin:0;">Generator AI</h3>
-                    <button class="btn btn-outline btn-sm" onclick="toggleLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> Biblioteka</button>
+                    <h3 id="reader-section-heading" style="margin:0;">Generator AI</h3>
+                    <button id="btn-toggle-library" class="btn btn-outline btn-sm" onclick="toggleLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> Biblioteka</button>
                 </div>
 
                 <div id="library-view" class="card hidden">
-                    <h3>Zapisane historie</h3>
-                    <div id="library-list" class="mt-3"></div>
+                    <div id="library-list"></div>
                     <button class="btn btn-primary w-100 mt-3" onclick="toggleLibrary()">Wróć do czytelni</button>
                 </div>
 
@@ -154,6 +153,14 @@
                     </div>
                     <div id="ai-loader" class="loader"></div>
                     <p id="ai-error" class="error-msg"></p>
+                </div>
+
+                <div id="recent-stories-section" class="card hidden">
+                    <div class="flex-between mb-2">
+                        <h3 style="margin:0;">Ostatnie historie</h3>
+                        <button type="button" class="btn-text-only" onclick="toggleLibrary()">Zobacz wszystkie</button>
+                    </div>
+                    <div id="recent-stories-list"></div>
                 </div>
 
                 <div id="reader-view" class="card hidden">
@@ -262,25 +269,34 @@
         <section id="tab-fiszki" class="tab-content">
             <header class="section-header">
                 <div class="flex-between mb-2">
-                    <h2 id="srs-session-title">Sesja SRS (Słówka)</h2>
+                    <h2 id="srs-session-title">Fiszki</h2>
                     <span id="study-stats" class="badge">Do powtórki: 0</span>
                 </div>
-                <div id="session-progress" class="session-progress" onclick="openStatsModal()">
-                    <div class="progress-bar again" id="prog-again" style="width: 0%"></div>
-                    <div class="progress-bar hard" id="prog-hard" style="width: 0%"></div>
-                    <div class="progress-bar good" id="prog-good" style="width: 0%"></div>
-                    <div class="progress-bar easy" id="prog-easy" style="width: 0%"></div>
+                <div id="fiszki-sub-tabs" class="sub-tabs mt-2">
+                    <button id="sub-tab-srs-study" class="sub-tab-btn active" onclick="switchFiszkiTab('study')">Sesja SRS</button>
+                    <button id="sub-tab-srs-deck" class="sub-tab-btn" onclick="switchFiszkiTab('deck')">Baza fiszek (<span id="sub-tab-deck-count">0</span>)</button>
                 </div>
-                <div class="text-center mt-2 hint" style="font-size: 12px; cursor:pointer;" onclick="openStatsModal()">
-                    Kliknij pasek, aby zobaczyć szczegóły (Skuteczność: <span id="prog-percent" style="font-weight:bold; color:var(--primary);">0</span>%)
-                </div>
-                <!-- Przycisk powtórki wewnątrz-dziennej (Intra-day Learning Step) -->
-                <button id="btn-intraday-review" class="btn btn-intraday w-100 mt-3 hidden" onclick="startIntraDaySession()">
-                    🌙 Dzisiejsze nowe – powtórka przed snem (0)
-                </button>
             </header>
 
-            <div class="card" id="study-panel">
+            <!-- PODZAKŁADKA 1: SESJA SRS (wyłącznie aktywna powtórka) -->
+            <div id="fiszki-study-container">
+                <div class="mb-3">
+                    <div id="session-progress" class="session-progress" onclick="openStatsModal()">
+                        <div class="progress-bar again" id="prog-again" style="width: 0%"></div>
+                        <div class="progress-bar hard" id="prog-hard" style="width: 0%"></div>
+                        <div class="progress-bar good" id="prog-good" style="width: 0%"></div>
+                        <div class="progress-bar easy" id="prog-easy" style="width: 0%"></div>
+                    </div>
+                    <div class="text-center mt-2 hint" style="font-size: 12px; cursor:pointer; margin-bottom:0;" onclick="openStatsModal()">
+                        Kliknij pasek, aby zobaczyć szczegóły (Skuteczność: <span id="prog-percent" style="font-weight:bold; color:var(--primary);">0</span>%)
+                    </div>
+                    <!-- Przycisk powtórki wewnątrz-dziennej (Intra-day Learning Step) -->
+                    <button id="btn-intraday-review" class="btn btn-intraday w-100 mt-3 hidden" onclick="startIntraDaySession()">
+                        🌙 Dzisiejsze nowe – powtórka przed snem (0)
+                    </button>
+                </div>
+
+                <div class="card" id="study-panel">
                 <div id="study-active" class="study-container hidden">
                     <div class="flex-between w-100 mb-2">
                         <span id="active-card-badge" class="card-type-tag">KLASYCZNA</span>
@@ -346,8 +362,10 @@
                 </div>
             </div>
 
-            <!-- BAZA FISZEK (Karty mobilne, wyszukiwarka, filtry) -->
-            <div id="deck-management-section">
+            </div>
+
+            <!-- PODZAKŁADKA 2: BAZA FISZEK (Karty mobilne, wyszukiwarka, filtry, CSV) -->
+            <div id="deck-management-section" class="hidden">
                 <div class="card">
                     <div class="flex-between mb-3">
                         <div>
@@ -361,7 +379,6 @@
                         <button class="btn btn-outline btn-sm" onclick="exportCSV()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Eksport .csv</button>
                         <input type="file" id="import-csv-file" style="position: absolute; left: -9999px; opacity: 0;" accept=".csv,.txt,*/*" onchange="importCSV(event)">
                         <button class="btn btn-outline btn-sm" style="border-color: #8B5CF6; color: #8B5CF6;" onclick="document.getElementById('import-csv-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import .csv</button>
-                        <button class="btn btn-outline btn-sm" onclick="toggleDeckList()"><svg class="svg-icon" viewBox="0 0 24 24"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg> Pokaż / Ukryj listę</button>
                     </div>
 
                     <div id="deck-list-container">
@@ -527,7 +544,7 @@
 
             <div class="flex-between gap-2 mb-3">
                 <button class="btn btn-ai w-100 btn-sm" onclick="explainGrammarWithGemini()">✨ Wyjaśnij z Gemini</button>
-                <button id="g-force-btn" class="btn btn-outline w-100 btn-sm" onclick="toggleForceGrammar()">🎯 Wymuś w historii</button>
+                <button id="g-force-btn" class="btn btn-outline w-100 btn-sm" onclick="toggleForceGrammar()">Użyj w historii AI</button>
             </div>
             
             <div id="grammar-ai-loader" class="loader mb-2"></div>
