@@ -1243,3 +1243,427 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .grammar-example-ko {
     padding-right: 76px !important;
 }
+
+
+/* === ETAP 4: DZIENNIK NAUKI, ANALITYKA CZASU I KOLOROWY KALENDARZ === */
+.journal-card-title {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 17px;
+    color: var(--text-dark);
+}
+
+.journal-date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 8px;
+    gap: 8px;
+}
+
+.journal-nav-btn {
+    padding: 6px 12px !important;
+    min-width: 38px;
+    border-radius: 9px !important;
+}
+
+.journal-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.journal-date-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex: 1;
+}
+
+.journal-date-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.journal-today-pill {
+    background: #EEF2FF;
+    color: var(--primary);
+    border: none;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.journal-activities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.journal-activity-row {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--act-color, var(--primary));
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.journal-activity-row.is-done {
+    background: #FAFCFF;
+}
+
+.journal-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.journal-row-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.journal-check-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid var(--act-color, #CBD5E1);
+    background: #FFFFFF;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+    padding: 0;
+}
+
+.journal-check-btn.checked {
+    background: var(--act-color, var(--primary));
+    border-color: var(--act-color, var(--primary));
+}
+
+.journal-check-btn.is-auto {
+    cursor: default;
+}
+
+.journal-check-btn .svg-icon {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2.8;
+}
+
+.journal-act-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.journal-act-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.journal-auto-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #FEF3C7;
+    color: #B45309;
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+.journal-time-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.journal-time-value.has-time {
+    color: var(--text-dark);
+}
+
+.journal-row-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.time-pill-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 30px;
+}
+
+.time-pill-btn:active {
+    transform: scale(0.95);
+    background: #EEF2FF;
+    border-color: var(--act-color, var(--primary));
+}
+
+.journal-custom-input {
+    width: 64px !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 8px !important;
+    height: 30px;
+    background: #F8FAFC !important;
+}
+
+.journal-reset-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text-light);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: auto;
+    transition: all 0.15s ease;
+}
+
+.journal-reset-btn:hover {
+    background: #FEE2E2;
+    color: var(--danger);
+    border-color: #FCA5A5;
+}
+
+.journal-reset-btn .svg-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* === ANALITYKA CZASU NAUKI === */
+.time-total-hero {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.time-analytics-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.time-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.time-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.time-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.time-bar-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.time-bar-val {
+    font-weight: 700;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.time-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    overflow: hidden;
+}
+
+.time-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+/* === KOLOROWY KALENDARZ MIESIĘCZNY === */
+.cal-day {
+    border-radius: 10px !important;
+    aspect-ratio: auto !important;
+    min-height: 44px;
+    max-width: none !important;
+    padding: 4px 2px !important;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    gap: 3px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cal-day.empty {
+    cursor: default;
+    pointer-events: none;
+}
+
+.cal-day:not(.empty):hover {
+    background: #F1F5F9;
+}
+
+.cal-day.completed {
+    border: 1.5px solid #FDE68A !important;
+    background: #FFFBEB !important;
+}
+
+.cal-day.today-day {
+    border-color: #CBD5E1 !important;
+}
+
+.cal-day.selected-day {
+    border: 2px solid var(--primary) !important;
+    background: #EEF2FF !important;
+}
+
+.cal-day-num {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.cal-dots-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    max-width: 22px;
+    min-height: 6px;
+}
+
+.cal-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.cal-day-preview {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.cal-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.cal-preview-date {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.cal-preview-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cal-preview-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.cal-preview-chip i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.cal-color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-light);
+    justify-content: center;
+}
+
+.cal-color-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.cal-color-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
