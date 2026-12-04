@@ -665,6 +665,7 @@ function loadState() {
     saveState();
     updateSettingsUI();
     renderWordsTable();
+    renderRecentStories();
     renderDeckList();
     updateGrammarWidget();
     renderGrammarTab();
@@ -701,6 +702,7 @@ function setupNavigation() {
                 }
             } else if (targetId === 'tab-czytelnia') {
                 renderWordsTable();
+                renderRecentStories();
             } else if (targetId === 'tab-aktywnosc') {
                 updateActivityStats();
             } else if (targetId === 'tab-gramatyka') {
@@ -1366,7 +1368,11 @@ window.generateStory = generateAIStory;
 
 function setupReaderContent(text) {
     document.getElementById('reader-setup').classList.add('hidden');
+    document.getElementById('recent-stories-section')?.classList.add('hidden');
+    document.getElementById('library-view')?.classList.add('hidden');
     document.getElementById('reader-view').classList.remove('hidden');
+    const heading = document.getElementById('reader-section-heading');
+    if (heading) heading.textContent = "Czytelnia";
     document.getElementById('sumup-result').textContent = "";
 
     resetMarkStoryReadButton();
@@ -1463,6 +1469,9 @@ function extractContextSentenceFromDOM(spanEl) {
 function closeReader() {
     document.getElementById('reader-view').classList.add('hidden');
     document.getElementById('reader-setup').classList.remove('hidden');
+    const heading = document.getElementById('reader-section-heading');
+    if (heading) heading.textContent = "Generator AI";
+    renderRecentStories();
 }
 
 function startReadingCustom() {
@@ -1710,20 +1719,40 @@ function toggleLibrary() {
     const libView = document.getElementById('library-view');
     const setupView = document.getElementById('reader-setup');
     const readerView = document.getElementById('reader-view');
+    const recentSec = document.getElementById('recent-stories-section');
+    const heading = document.getElementById('reader-section-heading');
 
     if (libView.classList.contains('hidden')) {
         readerView.classList.add('hidden');
         setupView.classList.add('hidden');
+        if (recentSec) recentSec.classList.add('hidden');
         libView.classList.remove('hidden');
+        if (heading) heading.textContent = "Biblioteka historii";
         renderLibrary();
     } else {
         libView.classList.add('hidden');
         setupView.classList.remove('hidden');
+        if (heading) heading.textContent = "Generator AI";
+        renderRecentStories();
     }
+}
+
+function createStoryCardElement(story) {
+    const div = document.createElement('div');
+    div.className = 'library-item';
+    div.onclick = () => loadStoryFromLibrary(story.id);
+    const plainPreview = (story.text || "").replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim();
+    div.innerHTML = `
+        <h4>${escapeHtml(story.title || "Bez tytułu")}</h4>
+        <p>${escapeHtml(plainPreview.substring(0, 90))}...</p>
+        <button type="button" class="library-delete-btn" title="Usuń historię" onclick="deleteStory(event, '${story.id}')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
+    `;
+    return div;
 }
 
 function renderLibrary() {
     const list = document.getElementById('library-list');
+    if (!list) return;
     list.innerHTML = "";
 
     if (!appState.library || appState.library.length === 0) {
@@ -1731,19 +1760,38 @@ function renderLibrary() {
         return;
     }
 
-    appState.library.forEach(story => {
-        const div = document.createElement('div');
-        div.className = 'library-item';
-        div.onclick = () => loadStoryFromLibrary(story.id);
-        const plainPreview = (story.text || "").replace(/<[^>]*>?/gm, '');
-        div.innerHTML = `
-            <div class="flex-between">
-                <h4>${escapeHtml(story.title || "Bez tytułu")}</h4>
-                <button class="btn btn-danger btn-sm" onclick="deleteStory(event, '${story.id}')">Usuń</button>
-            </div>
-            <p>${escapeHtml(plainPreview.substring(0, 85))}...</p>
-        `;
-        list.appendChild(div);
+    const sorted = [...appState.library].sort((a, b) => (b.lastOpenedAt || Number(b.id) || 0) - (a.lastOpenedAt || Number(a.id) || 0));
+    sorted.forEach(story => {
+        list.appendChild(createStoryCardElement(story));
+    });
+}
+
+function renderRecentStories() {
+    const section = document.getElementById('recent-stories-section');
+    const list = document.getElementById('recent-stories-list');
+    const setupView = document.getElementById('reader-setup');
+    if (!section || !list) return;
+
+    // Nie pokazuj sekcji Ostatnie historie, jeśli ekran setup jest ukryty (np. otwarta biblioteka lub czytelnia)
+    if (setupView && setupView.classList.contains('hidden')) {
+        section.classList.add('hidden');
+        return;
+    }
+
+    if (!appState.library || appState.library.length === 0) {
+        section.classList.add('hidden');
+        return;
+    }
+
+    section.classList.remove('hidden');
+    list.innerHTML = "";
+
+    const recent = [...appState.library]
+        .sort((a, b) => (b.lastOpenedAt || Number(b.id) || 0) - (a.lastOpenedAt || Number(a.id) || 0))
+        .slice(0, 3);
+
+    recent.forEach(story => {
+        list.appendChild(createStoryCardElement(story));
     });
 }
 
@@ -1751,18 +1799,21 @@ function saveStoryToLibrary() {
     const title = document.getElementById('story-title').value.trim() || ("Moja historia " + getLocalToday());
     if (!currentStoryText) return;
 
+    const now = Date.now();
     if (currentStoryId) {
         const existing = appState.library.find(x => x.id == currentStoryId);
         if (existing) {
             existing.title = title;
             existing.text = currentStoryText;
+            existing.lastOpenedAt = now;
         }
     } else {
-        currentStoryId = Date.now().toString();
+        currentStoryId = now.toString();
         appState.library.push({
             id: currentStoryId,
             title: title,
-            text: currentStoryText
+            text: currentStoryText,
+            lastOpenedAt: now
         });
     }
     saveState();
@@ -1773,6 +1824,9 @@ function loadStoryFromLibrary(id) {
     const story = appState.library.find(x => x.id == id);
     if (!story) return;
 
+    story.lastOpenedAt = Date.now();
+    saveState();
+
     document.getElementById('library-view').classList.add('hidden');
     currentStoryId = story.id;
     currentStoryText = story.text;
@@ -1782,10 +1836,11 @@ function loadStoryFromLibrary(id) {
 
 function deleteStory(event, id) {
     event.stopPropagation();
-    if (confirm("Usunąć tę historię z biblioteki?")) {
+    if (confirm("Czy na pewno chcesz usunąć tę historię z biblioteki?")) {
         appState.library = appState.library.filter(x => x.id != id);
         saveState();
         renderLibrary();
+        renderRecentStories();
     }
 }
 
@@ -2012,6 +2067,24 @@ window.markGrammarUnitAsMastered = function(event, catIndex) {
     updateActivityStats();
 };
 
+function parseGrammarCategoryTitle(rawCategory) {
+    if (!rawCategory) return { main: "", sub: "" };
+    if (rawCategory.startsWith("Unit 7. Demands")) {
+        return {
+            main: "Żądania, obowiązki, pozwolenia i zakazy",
+            sub: rawCategory
+        };
+    }
+    const match = rawCategory.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (match) {
+        return {
+            main: match[2].trim(),
+            sub: match[1].trim()
+        };
+    }
+    return { main: rawCategory.trim(), sub: "" };
+}
+
 function renderGrammarTab() {
     const container = document.getElementById('grammar-list-container');
     if (!container) return;
@@ -2044,10 +2117,14 @@ function renderGrammarTab() {
         const accordion = document.createElement('div');
         accordion.className = 'accordion';
 
+        const parsedTitle = parseGrammarCategoryTitle(cat.category);
         const header = document.createElement('div');
         header.className = 'accordion-header';
         header.innerHTML = `
-            <span style="flex: 1; padding-right: 8px;">${escapeHtml(cat.category)}</span>
+            <div class="accordion-title-group">
+                <div class="accordion-title-main">${escapeHtml(parsedTitle.main)}</div>
+                ${parsedTitle.sub ? `<div class="accordion-title-sub">${escapeHtml(parsedTitle.sub)}</div>` : ''}
+            </div>
             <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
                 <span style="font-size: 13px; color: var(--text-light); font-weight: normal;">${learnedCount}/${totalCount}</span>
                 <button type="button" class="btn-mark-unit" title="Oznacz cały dział jako opanowany" onclick="markGrammarUnitAsMastered(event, ${catIndex})">✓ Oznacz dział</button>
@@ -2188,11 +2265,11 @@ function openGrammarModal(catIndex, itemIndex) {
     if (item.forceInStory) {
         forceBtn.classList.remove('btn-outline');
         forceBtn.classList.add('btn-primary');
-        forceBtn.textContent = "🎯 Wymuszono";
+        forceBtn.textContent = "W generatorze AI";
     } else {
         forceBtn.classList.remove('btn-primary');
         forceBtn.classList.add('btn-outline');
-        forceBtn.textContent = "🎯 Wymuś w historii";
+        forceBtn.textContent = "Użyj w historii AI";
     }
 
     renderGrammarModalBody(item);
@@ -2248,11 +2325,11 @@ function toggleForceGrammar() {
     if (item.forceInStory) {
         forceBtn.classList.remove('btn-outline');
         forceBtn.classList.add('btn-primary');
-        forceBtn.textContent = "🎯 Wymuszono";
+        forceBtn.textContent = "W generatorze AI";
     } else {
         forceBtn.classList.remove('btn-primary');
         forceBtn.classList.add('btn-outline');
-        forceBtn.textContent = "🎯 Wymuś w historii";
+        forceBtn.textContent = "Użyj w historii AI";
     }
     renderGrammarTab();
 }
@@ -2682,6 +2759,10 @@ function renderDeckList() {
     if (countSpan) {
         countSpan.textContent = appState.flashcards.length;
     }
+    const subTabDeckCount = document.getElementById('sub-tab-deck-count');
+    if (subTabDeckCount) {
+        subTabDeckCount.textContent = appState.flashcards.length;
+    }
 
     const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
 
@@ -2793,18 +2874,44 @@ function getActiveDeck() {
     return currentDeckType === 'grammar' ? appState.grammarFlashcards : appState.flashcards;
 }
 
+window.switchFiszkiTab = function(tab) {
+    const studyCont = document.getElementById('fiszki-study-container');
+    const deckCont = document.getElementById('deck-management-section');
+    const btnStudy = document.getElementById('sub-tab-srs-study');
+    const btnDeck = document.getElementById('sub-tab-srs-deck');
+
+    if (tab === 'deck') {
+        if (studyCont) studyCont.classList.add('hidden');
+        if (deckCont) deckCont.classList.remove('hidden');
+        if (btnStudy) btnStudy.classList.remove('active');
+        if (btnDeck) btnDeck.classList.add('active');
+        renderDeckList();
+    } else {
+        if (deckCont) deckCont.classList.add('hidden');
+        if (studyCont) studyCont.classList.remove('hidden');
+        if (btnDeck) btnDeck.classList.remove('active');
+        if (btnStudy) btnStudy.classList.add('active');
+        refreshStudySession();
+    }
+};
+
 window.startSession = function(type) {
     currentDeckType = type;
     isIntraDayForcedSession = false;
+    const subTabs = document.getElementById('fiszki-sub-tabs');
+    const studyCont = document.getElementById('fiszki-study-container');
     const mgmt = document.getElementById('deck-management-section');
     const title = document.getElementById('srs-session-title');
 
     if (type === 'grammar') {
         if (title) title.textContent = "Trening Gramatyki (Cloze)";
+        if (subTabs) subTabs.classList.add('hidden');
         if (mgmt) mgmt.classList.add('hidden');
+        if (studyCont) studyCont.classList.remove('hidden');
     } else {
-        if (title) title.textContent = "Sesja SRS (Słówka & Cloze)";
-        if (mgmt) mgmt.classList.remove('hidden');
+        if (title) title.textContent = "Fiszki";
+        if (subTabs) subTabs.classList.remove('hidden');
+        switchFiszkiTab('study');
     }
 
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -2817,7 +2924,9 @@ window.startSession = function(type) {
     }
 
     document.getElementById('tab-fiszki').classList.add('active');
-    refreshStudySession();
+    if (type === 'grammar') {
+        refreshStudySession();
+    }
 };
 
 function applySiblingBurying(queue) {
