@@ -1626,7 +1626,7 @@ function renderWordsTable() {
             <div class="inbox-row-1">
                 <span class="inbox-captured-word">${escapeHtml(w.ko)}</span>
                 <input type="text" class="inbox-dict-input" value="${escapeHtml(dictVal)}" placeholder="Forma słownikowa..." onchange="updateInboxWordField('${w.id}', 'dictForm', this.value)">
-                <button type="button" class="btn-icon danger" title="Usuń słówko" onclick="deleteWord('${w.id}')">🗑️</button>
+                <button type="button" class="btn-icon danger" title="Usuń słówko" onclick="deleteWord('${w.id}')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
             </div>
             <div class="inbox-row-2">
                 <input type="text" class="inbox-pl-input" value="${escapeHtml(plVal)}" placeholder="Wpisz polskie znaczenie..." onchange="updateInboxWordField('${w.id}', 'custom', this.value)">
@@ -1882,7 +1882,7 @@ function renderProductionTab() {
                 ${card.note ? `<div class="deck-card-pl">${escapeHtml(card.note)}</div>` : ''}
             </div>
             <div class="deck-card-actions">
-                <button type="button" class="btn-icon danger" title="Usuń fiszkę" onclick="deleteProductionCard('${card.id}')">🗑️</button>
+                <button type="button" class="btn-icon danger" title="Usuń fiszkę" onclick="deleteProductionCard('${card.id}')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
             </div>
         `;
         listEl.appendChild(item);
@@ -2757,8 +2757,8 @@ function renderDeckList() {
                 <div class="deck-card-pl">${plDisplay}</div>
             </div>
             <div class="deck-card-actions">
-                <button type="button" class="btn-icon" title="Edytuj fiszkę" onclick="openCardModal('${card.id}')">✏️</button>
-                <button type="button" class="btn-icon danger" title="Usuń fiszkę" onclick="deleteCard('${card.id}')">🗑️</button>
+                <button type="button" class="btn-icon" title="Edytuj fiszkę" onclick="openCardModal('${card.id}')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                <button type="button" class="btn-icon danger" title="Usuń fiszkę" onclick="deleteCard('${card.id}')"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
             </div>
         `;
         listEl.appendChild(item);
@@ -3079,6 +3079,8 @@ function nextStudyCard() {
                 btnCheck.classList.remove('hidden');
             }
 
+            const hmFooter = document.getElementById('hard-mode-footer');
+            if (hmFooter) hmFooter.classList.remove('hidden');
             const btnGiveUp = document.getElementById('btnGiveUp');
             if (btnGiveUp) btnGiveUp.classList.remove('hidden');
 
@@ -3298,6 +3300,8 @@ function checkHardMode() {
         // Ukryj przyciski akcji i pokaż przycisk "Dalej ➔" czekający na interakcję użytkownika
         document.getElementById('btnCheckHardMode').classList.add('hidden');
         document.getElementById('btnGiveUp').classList.add('hidden');
+        const hmFooter = document.getElementById('hard-mode-footer');
+        if (hmFooter) hmFooter.classList.add('hidden');
 
         const btnNext = document.getElementById('btnNextCardStandard');
         btnNext.className = "btn btn-success w-100 mt-2";
@@ -3343,6 +3347,8 @@ function handleHardModeFailure() {
     document.getElementById('study-back').classList.remove('hidden');
     document.getElementById('btnCheckHardMode').classList.add('hidden');
     document.getElementById('btnGiveUp').classList.add('hidden');
+    const hmFooter = document.getElementById('hard-mode-footer');
+    if (hmFooter) hmFooter.classList.add('hidden');
 
     const btnNext = document.getElementById('btnNextCardStandard');
     btnNext.className = "btn btn-primary w-100 mt-2";
