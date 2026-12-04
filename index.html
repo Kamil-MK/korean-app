@@ -168,6 +168,9 @@
                         <input type="text" id="story-title" placeholder="Tytuł historii" style="margin-bottom:0; width: 65%;">
                         <button class="btn btn-success btn-sm" onclick="saveStoryToLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Zapisz</button>
                     </div>
+                    <div class="reader-toolbar mb-3">
+                        <button type="button" id="btn-reader-tts" class="btn btn-outline btn-sm" onclick="toggleReaderTTS()"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Odsłuchaj tekst</button>
+                    </div>
                     <p class="hint">Klikaj nieznane słowa (żółte). Znane fiszki są zielone, a uczone niebieskie. Wybrane struktury będą <b>pogrubione</b>.</p>
                     <div id="reader-content" class="reader-text"></div>
                     <div id="reader-actions" class="mt-4">
@@ -187,7 +190,8 @@
                         <span id="words-inbox-count" class="badge">0</span>
                     </div>
                     <p class="hint">Przejrzyj wyłapane słówka w kontekście zdania, doprecyzuj formę słownikową i utwórz fiszkę klasyczną lub Cloze.</p>
-                    <div id="words-inbox-list" class="words-inbox-list mt-3"></div>
+                    <button type="button" id="btn-batch-ai-inbox" class="btn btn-ai w-100 mb-3" onclick="batchTranslateInboxWithAI()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Uzupełnij wszystkie przez AI</button>
+                    <div id="words-inbox-list" class="words-inbox-list mt-2"></div>
                 </div>
             </div>
         </section>
