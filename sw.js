@@ -1,4 +1,4 @@
-const CACHE_NAME = 'korean-app-v17';
+const CACHE_NAME = 'korean-app-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
