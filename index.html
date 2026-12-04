@@ -43,6 +43,25 @@
                 </div>
             </div>
 
+            <!-- 1B. Karta: Dziennik nauki (Stały tracker 6 aktywności) -->
+            <div class="card study-journal-card" id="study-journal-card">
+                <div class="flex-between mb-2">
+                    <h3 class="journal-card-title"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Dziennik nauki</h3>
+                    <span id="journal-total-time" class="badge">Łącznie: 0 min</span>
+                </div>
+
+                <div class="journal-date-nav mb-3">
+                    <button type="button" class="btn btn-outline btn-sm journal-nav-btn" id="btn-journal-prev" onclick="changeJournalDate(-1)" title="Poprzedni dzień">❮</button>
+                    <div class="journal-date-center">
+                        <span id="journal-date-label" class="journal-date-label">Dziś</span>
+                        <button type="button" id="btn-journal-today" class="journal-today-pill hidden" onclick="selectJournalDate(getLocalToday(), false)">Wróć do dziś</button>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm journal-nav-btn" id="btn-journal-next" onclick="changeJournalDate(1)" title="Następny dzień">❯</button>
+                </div>
+
+                <div id="journal-activities-list" class="journal-activities-list"></div>
+            </div>
+
             <!-- 2. Sekcja Hero: Twój Kapitał Wiedzy -->
             <div class="knowledge-capital-section">
                 <h3 class="section-subtitle">Twój Kapitał Wiedzy</h3>
@@ -112,7 +131,21 @@
                 </div>
             </div>
             
-            <!-- 5. Kalendarz miesięczny -->
+            <!-- 4B. Analityka czasu nauki -->
+            <div class="card mt-3 time-analytics-card" id="time-analytics-card">
+                <div class="flex-between mb-2">
+                    <h3 class="journal-card-title"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Czas nauki</h3>
+                    <span id="time-analytics-total" class="time-total-hero">0 min</span>
+                </div>
+                <div class="sub-tabs mb-3" id="time-range-tabs">
+                    <button type="button" class="sub-tab-btn active" data-range="7d" onclick="setTimeAnalyticsRange('7d')">7 dni</button>
+                    <button type="button" class="sub-tab-btn" data-range="30d" onclick="setTimeAnalyticsRange('30d')">30 dni</button>
+                    <button type="button" class="sub-tab-btn" data-range="all" onclick="setTimeAnalyticsRange('all')">Łącznie</button>
+                </div>
+                <div id="time-analytics-bars" class="time-analytics-bars"></div>
+            </div>
+
+            <!-- 5. Kolorowy Kalendarz miesięczny -->
             <div class="card mt-3">
                 <div class="flex-between">
                     <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)">❮</button>
@@ -120,6 +153,15 @@
                     <button class="btn btn-outline btn-sm" onclick="changeMonth(1)">❯</button>
                 </div>
                 <div id="calendar-grid" class="calendar-grid mt-4"></div>
+                <div id="calendar-day-preview" class="cal-day-preview hidden mt-3"></div>
+                <div id="calendar-color-legend" class="cal-color-legend mt-3">
+                    <span><i style="background:#F59E0B;"></i> Fiszki</span>
+                    <span><i style="background:#3B82F6;"></i> Czytanie</span>
+                    <span><i style="background:#10B981;"></i> Journaling</span>
+                    <span><i style="background:#8B5CF6;"></i> Oglądanie/słuchanie</span>
+                    <span><i style="background:#06B6D4;"></i> Gramatyka</span>
+                    <span><i style="background:#F43F5E;"></i> Lekcja</span>
+                </div>
             </div>
         </section>
 
