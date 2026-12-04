@@ -240,7 +240,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 /* PRZYCISKI OGÓLNE */
-.btn { padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+.btn { padding: 12px 20px; border-radius: 12px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .btn-primary { background-color: var(--primary); color: white; } 
 .btn-primary:hover { background-color: var(--primary-hover); }
 .btn-success { background-color: var(--success); color: white; } 
@@ -991,3 +991,120 @@ input:focus, textarea:focus { border-color: var(--primary); }
     .nav-btn { flex-direction: row; gap: 8px; font-size: 15px; }
     .matching-overlay { padding-top: 80px; }
 }
+
+
+/* === ETAP 1: IKONY SVG, FILTRY PILL, LEGENDA WYKRESU I SPÓJNOŚĆ === */
+.svg-icon {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.nav-btn .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3px;
+}
+
+.nav-btn .svg-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.85;
+}
+
+.nav-btn.active .svg-icon {
+    stroke: var(--primary);
+    stroke-width: 2.25;
+}
+
+.study-input-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 2px 0 2px;
+}
+
+/* Stylowe pigułki filtrów w Bazie struktur (Gramatyka) */
+.grammar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grammar-filter-pill {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    display: inline-flex;
+}
+
+.grammar-filter-pill input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    pointer-events: none;
+}
+
+.grammar-filter-pill .pill-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #F8FAFC;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.grammar-filter-pill input[type="checkbox"]:checked + .pill-inner {
+    background: #EEF2FF;
+    border-color: var(--primary);
+    color: var(--text-dark);
+}
+
+/* Legenda pod wykresem 7 dni */
+.chart-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 10px 4px 14px 4px;
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-light);
+    overflow-x: auto;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.chart-legend i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot-easy { background: var(--success); }
+.dot-good { background: #3B82F6; }
+.dot-hard { background: var(--warning); }
+.dot-again { background: var(--danger); }
