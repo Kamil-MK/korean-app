@@ -5,10 +5,18 @@
     "hardMode": true
   },
   "stats": {
-    "storiesReadCount": 4,
-    "totalWordsRead": 283
+    "storiesReadCount": 5,
+    "totalWordsRead": 345
   },
   "words": [
+    {
+      "id": 1796491362969.4355,
+      "ko": "난간을",
+      "dictForm": "난간을",
+      "contextSentence": "다행히 난간을 잡아서 다치지는 않았어요.",
+      "autoPl": "poręcz",
+      "custom": "poręcz"
+    },
     {
       "id": 1795361664645.6006,
       "ko": "미리",
