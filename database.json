@@ -6483,6 +6483,24 @@
       "intraDayDue": null,
       "masteredAt": null,
       "nextReview": "2026-12-05T23:00:00.000Z"
+    },
+    {
+      "id": 1796489715021.1914,
+      "type": "cloze",
+      "parentId": "cloze_1796489715020_5kmv5",
+      "clozeIndex": 0,
+      "rawSentence": "저녁에 커피를 마셔서 지금 잠이 안 와요. {{마시지 말걸 그랬어요.|I wish I didnt drink it::마시지 말걸 그랬어요.}}",
+      "fullTranslation": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
+      "note": "",
+      "front": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
+      "back": "마시지 말걸 그랬어요.",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-05T16:55:15.021Z"
     }
   ],
   "grammarFlashcards": [
@@ -9181,7 +9199,7 @@
       "hard": 1,
       "good": 1,
       "easy": 13,
-      "completedAll": true,
+      "completedAll": false,
       "newCardsDone": 0,
       "newGrammarDone": 0,
       "practicedMistakes": []
