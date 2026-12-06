@@ -6477,7 +6477,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T23:00:00.000Z"
+      "nextReview": "2026-12-06T23:00:00.000Z"
     },
     {
       "id": 1795962926781.5374,
@@ -9328,7 +9328,7 @@
       "practicedMistakes": []
     },
     "2026-12-06": {
-      "again": 9,
+      "again": 10,
       "hard": 0,
       "good": 3,
       "easy": 11,
@@ -9461,6 +9461,24 @@
         "note": "",
         "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
         "back": "설상가상으로",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T23:00:00.000Z"
+      },
+      {
+        "id": 1795300758222.4326,
+        "type": "cloze",
+        "parentId": "cloze_1795300758222_cza15",
+        "clozeIndex": 0,
+        "rawSentence": "영화는 무서워서 {{중간에|w trakcie::중간에}} TV를 껐어요",
+        "fullTranslation": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "note": "",
+        "front": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "back": "중간에",
         "rep": 0,
         "interval": 1,
         "ef": 2.5,
