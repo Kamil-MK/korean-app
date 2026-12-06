@@ -6524,10 +6524,10 @@
       "rep": 0,
       "interval": 0,
       "ef": 2.5,
-      "learningStep": 0,
-      "intraDayDue": null,
+      "learningStep": 1,
+      "intraDayDue": 1796582186256,
       "masteredAt": null,
-      "nextReview": "2026-12-05T16:59:52.220Z"
+      "nextReview": "2026-12-05T23:00:00.000Z"
     },
     {
       "id": 1796489992221.6868,
@@ -6540,12 +6540,12 @@
       "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
       "back": "합격했을 텐데요",
       "rep": 0,
-      "interval": 0,
+      "interval": 1,
       "ef": 2.5,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T16:59:52.220Z"
+      "nextReview": "2026-12-06T23:00:00.000Z"
     },
     {
       "id": 1796490261775.0325,
@@ -6553,13 +6553,13 @@
       "front": "Rozmawiać przez telefon",
       "back": "통화하다",
       "exampleSentence": "",
-      "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "rep": 1,
+      "interval": 5,
+      "ef": 2.6,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T17:04:21.775Z"
+      "nextReview": "2026-12-10T23:00:00.000Z"
     },
     {
       "id": 1796490279060.5703,
@@ -6567,13 +6567,13 @@
       "front": "Ostatni autobus",
       "back": "막차",
       "exampleSentence": "",
-      "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "rep": 1,
+      "interval": 5,
+      "ef": 2.6,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T17:04:39.060Z"
+      "nextReview": "2026-12-10T23:00:00.000Z"
     },
     {
       "id": 1796490302404.2607,
@@ -9328,12 +9328,12 @@
       "practicedMistakes": []
     },
     "2026-12-06": {
-      "again": 11,
+      "again": 12,
       "hard": 0,
       "good": 3,
-      "easy": 12,
-      "completedAll": false,
-      "newCardsDone": 1,
+      "easy": 15,
+      "completedAll": true,
+      "newCardsDone": 5,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -9504,6 +9504,24 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-05T16:55:15.021Z"
+      },
+      {
+        "id": 1796489992221.6868,
+        "type": "cloze",
+        "parentId": "cloze_1796489992220_w9w1h",
+        "clozeIndex": 1,
+        "rawSentence": "한국어를 좀 더 열심히 {{공부했더라면|gdybym się uczył::공부했더라면}} 그 시험에 {{합격했을 텐데요|to bym zdał::합격했을 텐데요}}.",
+        "fullTranslation": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "note": "",
+        "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "back": "합격했을 텐데요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T16:59:52.220Z"
       }
     ],
     "hard": [],
@@ -9716,6 +9734,52 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-05T23:00:00.000Z"
+      },
+      {
+        "id": 1796489992220.058,
+        "type": "cloze",
+        "parentId": "cloze_1796489992220_w9w1h",
+        "clozeIndex": 0,
+        "rawSentence": "한국어를 좀 더 열심히 {{공부했더라면|gdybym się uczył::공부했더라면}} 그 시험에 {{합격했을 텐데요|to bym zdał::합격했을 텐데요}}.",
+        "fullTranslation": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "note": "",
+        "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "back": "공부했더라면",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T16:59:52.220Z"
+      },
+      {
+        "id": 1796490261775.0325,
+        "type": "standard",
+        "front": "Rozmawiać przez telefon",
+        "back": "통화하다",
+        "exampleSentence": "",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T17:04:21.775Z"
+      },
+      {
+        "id": 1796490279060.5703,
+        "type": "standard",
+        "front": "Ostatni autobus",
+        "back": "막차",
+        "exampleSentence": "",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T17:04:39.060Z"
       }
     ]
   }
