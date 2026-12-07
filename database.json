@@ -6412,13 +6412,13 @@
       "note": "",
       "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
       "back": "설상가상으로",
-      "rep": 0,
-      "interval": 0,
+      "rep": 1,
+      "interval": 1,
       "ef": 2.5,
-      "learningStep": 1,
-      "intraDayDue": 1796657002226,
+      "learningStep": 2,
+      "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1795211167978.701,
@@ -6618,13 +6618,13 @@
       "note": "",
       "front": "Zasnąłem w metrze i o mało co nie ominąłem mojej stacji",
       "back": "하마터면",
-      "rep": 0,
-      "interval": 0,
+      "rep": 1,
+      "interval": 1,
       "ef": 2.5,
-      "learningStep": 1,
-      "intraDayDue": 1796657786545,
+      "learningStep": 2,
+      "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     }
   ],
   "grammarFlashcards": [
@@ -9342,11 +9342,33 @@
       "again": 21,
       "hard": 0,
       "good": 1,
-      "easy": 21,
-      "completedAll": false,
+      "easy": 23,
+      "completedAll": true,
       "newCardsDone": 3,
       "newGrammarDone": 0,
-      "practicedMistakes": []
+      "practicedMistakes": [
+        1790781445791.8403,
+        1790781445794.913,
+        1790781445795.9348,
+        1790781445795.988,
+        1790781445795.5793,
+        1790781445795.9023,
+        1790781445795.9187,
+        1790781445795.2268,
+        1790781445795.8826,
+        1790781445795.542,
+        1790781445795.4973,
+        1790781445796.9575,
+        1790781445796.9617,
+        1790781445797.0227,
+        1790781445799.039,
+        1792925187861.1267,
+        1795300758222.4326,
+        1796489715021.1914,
+        1796489992221.6868,
+        1796489992220.058,
+        1796490350760.644
+      ]
     }
   },
   "sessionStats": {
@@ -9983,6 +10005,42 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-05T17:06:38.159Z"
+      },
+      {
+        "id": 1795211130385.2087,
+        "type": "cloze",
+        "parentId": "cloze_1795211130385_f8i8z",
+        "clozeIndex": 0,
+        "rawSentence": "{{설상가상으로|Na domiar zlego::설상가상으로}} 비까지 갑자기 내리는 바람에 우산도 없이 빗속을 뛰어다녀야 했습니다.",
+        "fullTranslation": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "note": "",
+        "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "back": "설상가상으로",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 1,
+        "intraDayDue": 1796657002226,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1796490398159.8572,
+        "type": "cloze",
+        "parentId": "cloze_1796490398159_vox9f",
+        "clozeIndex": 0,
+        "rawSentence": "지하철에서 자다가 {{하마터면|o mało co::하마터면}} 내릴 역을 지나칠 뻔했어요",
+        "fullTranslation": "Zasnąłem w metrze i o mało co nie ominąłem mojej stacji",
+        "note": "",
+        "front": "Zasnąłem w metrze i o mało co nie ominąłem mojej stacji",
+        "back": "하마터면",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 1,
+        "intraDayDue": 1796657786545,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
       }
     ]
   }
