@@ -6621,10 +6621,10 @@
       "rep": 0,
       "interval": 0,
       "ef": 2.5,
-      "learningStep": 0,
-      "intraDayDue": null,
+      "learningStep": 1,
+      "intraDayDue": 1796657786545,
       "masteredAt": null,
-      "nextReview": "2026-12-05T17:06:38.159Z"
+      "nextReview": "2026-12-06T23:00:00.000Z"
     }
   ],
   "grammarFlashcards": [
@@ -9342,9 +9342,9 @@
       "again": 21,
       "hard": 0,
       "good": 1,
-      "easy": 20,
-      "completedAll": false,
-      "newCardsDone": 2,
+      "easy": 21,
+      "completedAll": true,
+      "newCardsDone": 3,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -9965,6 +9965,24 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1796490398159.8572,
+        "type": "cloze",
+        "parentId": "cloze_1796490398159_vox9f",
+        "clozeIndex": 0,
+        "rawSentence": "지하철에서 자다가 {{하마터면|o mało co::하마터면}} 내릴 역을 지나칠 뻔했어요",
+        "fullTranslation": "Zasnąłem w metrze i o mało co nie ominąłem mojej stacji",
+        "note": "",
+        "front": "Zasnąłem w metrze i o mało co nie ominąłem mojej stacji",
+        "back": "하마터면",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T17:06:38.159Z"
       }
     ]
   }
