@@ -6601,12 +6601,12 @@
       "front": "Włączyłem klimatyzację, ale zrobiło sie zimno, wiec znowu ją włączyłem",
       "back": "켰다가",
       "rep": 0,
-      "interval": 0,
+      "interval": 1,
       "ef": 2.5,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T17:05:50.761Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1796490398159.8572,
@@ -9339,12 +9339,12 @@
       "practicedMistakes": []
     },
     "2026-12-07": {
-      "again": 20,
+      "again": 21,
       "hard": 0,
       "good": 1,
       "easy": 20,
       "completedAll": false,
-      "newCardsDone": 1,
+      "newCardsDone": 2,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -9643,6 +9643,24 @@
         "intraDayDue": 1796582186256,
         "masteredAt": null,
         "nextReview": "2026-12-05T23:00:00.000Z"
+      },
+      {
+        "id": 1796490350760.644,
+        "type": "cloze",
+        "parentId": "cloze_1796490350760_nop0d",
+        "clozeIndex": 0,
+        "rawSentence": "1. 에어컨을 {{켰다가|włączyłem ale::켰다가}} 추워져서 다시 껐어요.",
+        "fullTranslation": "Włączyłem klimatyzację, ale zrobiło sie zimno, wiec znowu ją włączyłem",
+        "note": "",
+        "front": "Włączyłem klimatyzację, ale zrobiło sie zimno, wiec znowu ją włączyłem",
+        "back": "켰다가",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T17:05:50.761Z"
       }
     ],
     "hard": [],
