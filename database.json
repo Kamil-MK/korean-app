@@ -6002,7 +6002,7 @@
       "rep": 0,
       "interval": 1,
       "ef": 1.3,
-      "nextReview": "2026-12-06T23:00:00.000Z",
+      "nextReview": "2026-12-07T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -6110,13 +6110,13 @@
       "note": "",
       "front": "Wyglądasz dużo młodziej po zmianie fryzury",
       "back": "머리 모양을",
-      "rep": 2,
-      "interval": 6,
-      "ef": 1.4000000000000001,
+      "rep": 3,
+      "interval": 10,
+      "ef": 1.5000000000000002,
       "learningStep": 2,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-16T23:00:00.000Z"
     },
     {
       "id": 1793827807610.5718,
@@ -6228,13 +6228,13 @@
       "front": "To wrap up",
       "back": "마무리하다",
       "exampleSentence": "보고시를 마무리하느라고 야근했어요",
-      "rep": 0,
-      "interval": 1,
-      "ef": 1.3,
+      "rep": 1,
+      "interval": 5,
+      "ef": 1.4000000000000001,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1794765640030.1462,
@@ -6413,10 +6413,10 @@
       "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
       "back": "설상가상으로",
       "rep": 0,
-      "interval": 1,
+      "interval": 0,
       "ef": 2.5,
-      "learningStep": 0,
-      "intraDayDue": null,
+      "learningStep": 1,
+      "intraDayDue": 1796657002226,
       "masteredAt": null,
       "nextReview": "2026-12-06T23:00:00.000Z"
     },
@@ -6478,7 +6478,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1795962926781.5374,
@@ -6499,7 +6499,7 @@
       "type": "cloze",
       "parentId": "cloze_1796489715020_5kmv5",
       "clozeIndex": 0,
-      "rawSentence": "저녁에 커피를 마셔서 지금 잠이 안 와요. {{마시지 말걸 그랬어요.|I wish I didnt drink it::마시지 말걸 그랬어요.}}",
+      "rawSentence": "저녁에 커피를 마셔서 지금 잠이 안 와요. {{마시지 말걸 그랬어요.|I wish I didnt drink it::마시지 말걸 그랬어요}}",
       "fullTranslation": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
       "note": "",
       "front": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
@@ -6510,7 +6510,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1796489992220.058,
@@ -6523,12 +6523,12 @@
       "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
       "back": "공부했더라면",
       "rep": 0,
-      "interval": 0,
+      "interval": 1,
       "ef": 2.5,
-      "learningStep": 1,
-      "intraDayDue": 1796582186256,
+      "learningStep": 0,
+      "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1796489992221.6868,
@@ -6546,7 +6546,7 @@
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-06T23:00:00.000Z"
+      "nextReview": "2026-12-07T23:00:00.000Z"
     },
     {
       "id": 1796490261775.0325,
@@ -6582,13 +6582,13 @@
       "front": "Zmoknąć na deszczu",
       "back": "비를 맞다",
       "exampleSentence": "",
-      "rep": 0,
-      "interval": 0,
+      "rep": 1,
+      "interval": 3,
       "ef": 2.5,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-05T17:05:02.404Z"
+      "nextReview": "2026-12-09T23:00:00.000Z"
     },
     {
       "id": 1796490350760.644,
@@ -9339,12 +9339,12 @@
       "practicedMistakes": []
     },
     "2026-12-07": {
-      "again": 15,
+      "again": 20,
       "hard": 0,
-      "good": 0,
-      "easy": 17,
+      "good": 1,
+      "easy": 20,
       "completedAll": false,
-      "newCardsDone": 0,
+      "newCardsDone": 1,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -9556,10 +9556,112 @@
         "intraDayDue": null,
         "exampleSentence": "",
         "masteredAt": "2026-11-23"
+      },
+      {
+        "id": 1792925187861.1267,
+        "front": "Za każdym razem",
+        "back": "번번이",
+        "exampleSentence": "",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "nextReview": "2026-12-06T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
+      },
+      {
+        "id": 1795300758222.4326,
+        "type": "cloze",
+        "parentId": "cloze_1795300758222_cza15",
+        "clozeIndex": 0,
+        "rawSentence": "영화는 무서워서 {{중간에|w trakcie::중간에}} TV를 껐어요",
+        "fullTranslation": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "note": "",
+        "front": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "back": "중간에",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1796489715021.1914,
+        "type": "cloze",
+        "parentId": "cloze_1796489715020_5kmv5",
+        "clozeIndex": 0,
+        "rawSentence": "저녁에 커피를 마셔서 지금 잠이 안 와요. {{마시지 말걸 그랬어요.|I wish I didnt drink it::마시지 말걸 그랬어요.}}",
+        "fullTranslation": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
+        "note": "",
+        "front": "Wieczorem wypiłem kawe I nie moglem zasnąć. Chciałbym jej nie wypić",
+        "back": "마시지 말걸 그랬어요.",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1796489992221.6868,
+        "type": "cloze",
+        "parentId": "cloze_1796489992220_w9w1h",
+        "clozeIndex": 1,
+        "rawSentence": "한국어를 좀 더 열심히 {{공부했더라면|gdybym się uczył::공부했더라면}} 그 시험에 {{합격했을 텐데요|to bym zdał::합격했을 텐데요}}.",
+        "fullTranslation": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "note": "",
+        "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "back": "합격했을 텐데요",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1796489992220.058,
+        "type": "cloze",
+        "parentId": "cloze_1796489992220_w9w1h",
+        "clozeIndex": 0,
+        "rawSentence": "한국어를 좀 더 열심히 {{공부했더라면|gdybym się uczył::공부했더라면}} 그 시험에 {{합격했을 텐데요|to bym zdał::합격했을 텐데요}}.",
+        "fullTranslation": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "note": "",
+        "front": "Gdybym pilniej się uczył koreańskiego, to zdałbym ten egzamin",
+        "back": "공부했더라면",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 1,
+        "intraDayDue": 1796582186256,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T23:00:00.000Z"
       }
     ],
     "hard": [],
-    "good": [],
+    "good": [
+      {
+        "id": 1796490302404.2607,
+        "type": "standard",
+        "front": "Zmoknąć na deszczu",
+        "back": "비를 맞다",
+        "exampleSentence": "",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-05T17:05:02.404Z"
+      }
+    ],
     "easy": [
       {
         "id": 1790781445791.972,
@@ -9795,6 +9897,56 @@
         "learningStep": 0,
         "intraDayDue": null,
         "exampleSentence": ""
+      },
+      {
+        "id": 1793820429837.8816,
+        "type": "cloze",
+        "parentId": "cloze_1793820429836_jyzq6",
+        "clozeIndex": 0,
+        "rawSentence": "{{머리 모양을|fryzura::머리 모양을}} 바꾸니까 훨씬 어려 보이네요",
+        "fullTranslation": "Wyglądasz dużo młodziej po zmianie fryzury",
+        "note": "",
+        "front": "Wyglądasz dużo młodziej po zmianie fryzury",
+        "back": "머리 모양을",
+        "rep": 2,
+        "interval": 6,
+        "ef": 1.4000000000000001,
+        "learningStep": 2,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1794765516081.796,
+        "type": "standard",
+        "front": "To wrap up",
+        "back": "마무리하다",
+        "exampleSentence": "보고시를 마무리하느라고 야근했어요",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
+      },
+      {
+        "id": 1795211130385.2087,
+        "type": "cloze",
+        "parentId": "cloze_1795211130385_f8i8z",
+        "clozeIndex": 0,
+        "rawSentence": "{{설상가상으로|Na domiar zlego::설상가상으로}} 비까지 갑자기 내리는 바람에 우산도 없이 빗속을 뛰어다녀야 했습니다.",
+        "fullTranslation": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "note": "",
+        "front": "To make matters worse, it suddenly started raining, so I had to run in the rain without an umbrella",
+        "back": "설상가상으로",
+        "rep": 0,
+        "interval": 1,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-06T23:00:00.000Z"
       }
     ]
   }
