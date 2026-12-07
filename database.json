@@ -9343,7 +9343,7 @@
       "hard": 0,
       "good": 1,
       "easy": 21,
-      "completedAll": true,
+      "completedAll": false,
       "newCardsDone": 3,
       "newGrammarDone": 0,
       "practicedMistakes": []
