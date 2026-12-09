@@ -1,636 +1,84 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Korean SRS & AI Reader</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json?v=6">
-    <meta name="theme-color" content="#4F46E5">
-</head>
-<body>
+Działaj jako Senior Frontend Developer i ekspert UI/UX. Twoim zadaniem jest kompleksowe wdrożenie trzech obszarów w mojej aplikacji do nauki języka koreańskiego: refaktoryzacji zakładki "Aktywność", responsywnego trybu dla składanych ekranów (Fold / Tablet) oraz stopera aktywności (Focus Timer).
 
-    <main class="app-container">
-        
-        <!-- ZAKŁADKA 1: AKTYWNOŚĆ (DASHBOARD KAPITAŁU WIEDZY) -->
-        <section id="tab-aktywnosc" class="tab-content">
-            <header class="section-header">
-                <h2>Aktywność</h2>
-            </header>
+ZASADY KRYTYCZNE:
+- NIE modyfikuj struktury istniejących kluczy w `localStorage` ani logiki działania SRS/fiszek. Wszystkie zapisane dane muszą pozostać w pełni kompatybilne.
+- Nowy stan stopera zapisuj pod osobnym kluczem (np. `active_study_timer`).
+- Zachowaj pełną ergonomię na wąskim ekranie mobilnym (`< 600px`) bez regresji.
 
-            <!-- 1. Kompaktowy Pasek Streaka (1 wiersz, 3 kolumny) -->
-            <div class="streak-compact-bar">
-                <div class="streak-pill">
-                    <span class="streak-icon">🔥</span>
-                    <div>
-                        <div class="streak-val" id="statCurrentStreak">0</div>
-                        <div class="streak-lbl">Seria dni</div>
-                    </div>
-                </div>
-                <div class="streak-pill">
-                    <span class="streak-icon">🏆</span>
-                    <div>
-                        <div class="streak-val" id="statBestStreak">0</div>
-                        <div class="streak-lbl">Rekord</div>
-                    </div>
-                </div>
-                <div class="streak-pill">
-                    <span class="streak-icon">✔️</span>
-                    <div>
-                        <div class="streak-val" id="statActiveDays">0</div>
-                        <div class="streak-lbl">Aktywne dni</div>
-                    </div>
-                </div>
-            </div>
+====================================================================
+CZĘŚĆ 1: POPRAWKI UI/UX W ZAKŁADCE "AKTYWNOŚĆ"
+====================================================================
 
-            <!-- 1B. Karta: Dziennik nauki (Stały tracker 6 aktywności) -->
-            <div class="card study-journal-card" id="study-journal-card">
-                <div class="flex-between mb-2">
-                    <h3 class="journal-card-title"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Dziennik nauki</h3>
-                    <span id="journal-total-time" class="badge">Łącznie: 0 min</span>
-                </div>
+1. KOMPAKTOWY "DZIENNIK NAUKI" (AKORDEON):
+   - Zmień układ 5 ręcznych aktywności (Czytanie, Journaling, Oglądanie/słuchanie, Aktywna gramatyka, Lekcja z nauczycielem) tak, aby domyślnie każda zajmowała jedną, kompaktową linię (tak jak "Fiszki (SRS)"): kolorowy pasek boczny, checkbox, nazwa aktywności, a po prawej stronie zapisany czas (np. `0 min` / `45 min`) oraz dyskretny przycisk Play (▶) do uruchomienia stopera.
+   - Ukryj domyślnie wiersz z przyciskami `+10m`, `+15m`, `+30m`, polem `min` i przyciskiem `x`.
+   - Kliknięcie w wiersz aktywności (poza checkboxem i przyciskiem Play) płynnie rozwija panel ręcznego dodawania czasu dla tej jednej aktywności (pozostałe automatycznie się zwijają).
 
-                <div class="journal-date-nav mb-3">
-                    <button type="button" class="btn btn-outline btn-sm journal-nav-btn" id="btn-journal-prev" onclick="changeJournalDate(-1)" title="Poprzedni dzień">❮</button>
-                    <div class="journal-date-center">
-                        <span id="journal-date-label" class="journal-date-label">Dziś</span>
-                        <button type="button" id="btn-journal-today" class="journal-today-pill hidden" onclick="selectJournalDate(getLocalToday(), false)">Wróć do dziś</button>
-                    </div>
-                    <button type="button" class="btn btn-outline btn-sm journal-nav-btn" id="btn-journal-next" onclick="changeJournalDate(1)" title="Następny dzień">❯</button>
-                </div>
+2. ROZDZIELENIE JEDNOSTEK W KARCIE "CZAS NAUKI":
+   - Usuń pasek postępu dla "Fiszki (SRS)" z wykresu minutowego, aby nie mieszać dni z minutami na jednej skali.
+   - Wyświetl aktywność Fiszek jako osobny, subtelny kafelek/badge nad lub pod wykresem minutowym (z bursztynową kropką: `Fiszki (SRS): X / Y dni` dla wybranego okresu).
+   - Poziome paski postępu zostaw wyłącznie dla 5 aktywności mierzonych w minutach.
 
-                <div id="journal-activities-list" class="journal-activities-list"></div>
-            </div>
+3. CZYSTY KALENDARZ (USUNIĘCIE STARYCH RAMEK):
+   - Usuń stare, żółte obramowania z przeszłych dni w kalendarzu miesięcznym.
+   - Zostaw wyraźne obramowanie (fioletowe) wyłącznie dla aktualnie wybranego / dzisiejszego dnia. Informację o wykonanych aktywnościach w pozostałe dni mają przekazywać wyłącznie kolorowe kropki pod datą.
 
-            <!-- 2. Sekcja Hero: Twój Kapitał Wiedzy -->
-            <div class="knowledge-capital-section">
-                <h3 class="section-subtitle">Twój Kapitał Wiedzy</h3>
-                
-                <div class="capital-grid">
-                    <!-- Kafel 1: Opanowane Słówka -->
-                    <div class="capital-card">
-                        <div class="capital-header">🧠 Słówka</div>
-                        <div class="capital-main-value" id="statMasteredWords">0</div>
-                        <div class="capital-sub-label">Opanowane na stałe</div>
-                        <div class="capital-badge-positive" id="statMasteredDelta">+0 w tym mies.</div>
-                    </div>
+4. DOKOŃCZENIE MIGRACJI IKON NA SVG:
+   - Zamień pozostałe systemowe emoji w zakładce "Aktywność" na spójne, wektorowe ikony SVG (w stylu Lucide Icons, cienka linia, dopasowane kolorystycznie):
+     * Kafelki u góry: Seria dni (ogień), Rekord (puchar), Aktywne dni (ptaszek).
+     * Sekcja "Twój kapitał wiedzy": Słówka (mózg), Gramatyka (ekierka/warstwy), Przeczytane historie (otwarta książka).
 
-                    <!-- Kafel 2: Opanowana Gramatyka (Beginner + Intermediate) -->
-                    <div class="capital-card">
-                        <div class="capital-header">📐 Gramatyka</div>
-                        <div class="capital-main-value">
-                            <span id="statMasteredGrammar">0</span><span class="capital-fraction">/<span id="statTotalGrammar">0</span></span>
-                        </div>
-                        <div class="capital-sub-label" id="statGrammarBreakdown">Beg: 0/112 | Int: 0/0</div>
-                        <div class="capital-mini-bar">
-                            <div class="capital-mini-fill" id="statGrammarBar" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                </div>
+====================================================================
+CZĘŚĆ 2: RESPONSYWNY TRYB "FOLD / TABLET" (@media (min-width: 600px))
+====================================================================
 
-                <!-- Kafel 3: Przeczytane Historie -->
-                <div class="capital-card capital-card-wide">
-                    <div class="capital-wide-left">
-                        <div class="capital-header">📖 Przeczytane historie</div>
-                        <div class="capital-sub-label">Przerobiony tekst: <strong id="statWordsReadVolume">0</strong> słów KR</div>
-                    </div>
-                    <div class="capital-main-value" id="statStoriesRead">0</div>
-                </div>
-            </div>
+Dodaj układ adaptacyjny wyłącznie dla `@media (min-width: 600px)`, tak aby po rozłożeniu ekranu (Galaxy Z Fold / tablet) interfejs wykorzystywał szerokość i ułatwiał obsługę kciukiem:
 
-            <!-- 3. Pasek Dojrzałości Pamięci (Memory Maturity Bar) -->
-            <div class="maturity-card">
-                <div class="maturity-header">
-                    <span>Struktura Twojej Pamięci</span>
-                    <strong id="statMaturityPercent">0% Opanowane</strong>
-                </div>
-                <div class="maturity-stacked-bar">
-                    <div id="barMastered" class="bar-seg-mastered" style="width: 0%"></div>
-                    <div id="barLearning" class="bar-seg-learning" style="width: 0%"></div>
-                    <div id="barNew" class="bar-seg-new" style="width: 100%"></div>
-                </div>
-                <div class="maturity-legend">
-                    <span><i class="dot-mastered"></i> Opanowane (<b id="legMastered">0</b>)</span>
-                    <span><i class="dot-learning"></i> W nauce (<b id="legLearning">0</b>)</span>
-                    <span><i class="dot-new"></i> Nowe/Trudne (<b id="legNew">0</b>)</span>
-                </div>
-            </div>
+1. PRAWY PASEK NAWIGACJI (NAVIGATION RAIL):
+   - Przenieś dolny pasek nawigacji na prawą krawędź ekranu (`position: fixed; right: 0; top: 0; width: 76px; height: 100vh;` z delikatnym obramowaniem z lewej strony).
+   - Ułóż 5 ikon pionowo i wyrównaj je ku dolnej połowie paska (`justify-content: flex-end; padding-bottom: 32px; gap: 16px;`), aby były pod prawym kciukiem.
+   - Dodaj `padding-right: 76px` oraz `padding-bottom: 24px` do głównego kontenera aplikacji.
 
-            <!-- 4. Wykres tygodniowy (7 dni) + Skuteczność -->
-            <div class="card pb-0">
-                <div class="weekly-chart-header">
-                    <span>Powtórki (7 dni)</span>
-                    <span>Skuteczność: <strong id="statWeeklyRetention">0%</strong></span>
-                </div>
-                <div class="chart-container" id="chart-7days"></div>
-                <div class="chart-legend">
-                    <span><i class="dot-easy"></i> B. dobrze</span>
-                    <span><i class="dot-good"></i> Dobrze</span>
-                    <span><i class="dot-hard"></i> Słabo</span>
-                    <span><i class="dot-again"></i> Nie znam</span>
-                </div>
-            </div>
-            
-            <!-- 4B. Analityka czasu nauki -->
-            <div class="card mt-3 time-analytics-card" id="time-analytics-card">
-                <div class="flex-between mb-2">
-                    <h3 class="journal-card-title"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Czas nauki</h3>
-                    <span id="time-analytics-total" class="time-total-hero">0 min</span>
-                </div>
-                <div class="sub-tabs mb-3" id="time-range-tabs">
-                    <button type="button" class="sub-tab-btn active" data-range="7d" onclick="setTimeAnalyticsRange('7d')">7 dni</button>
-                    <button type="button" class="sub-tab-btn" data-range="30d" onclick="setTimeAnalyticsRange('30d')">30 dni</button>
-                    <button type="button" class="sub-tab-btn" data-range="all" onclick="setTimeAnalyticsRange('all')">Łącznie</button>
-                </div>
-                <div id="time-analytics-bars" class="time-analytics-bars"></div>
-            </div>
+2. ZAKŁADKA "AKTYWNOŚĆ" (SIATKA 2-KOLUMNOWA):
+   - Zastosuj układ 2-kolumnowy (`display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;`).
+   - Kolumna lewa: Kafelki serii (Seria dni / Rekord / Aktywne dni), Dziennik nauki, Twój kapitał wiedzy.
+   - Kolumna prawa: Kalendarz miesięczny, Powtórki (7 dni), Czas nauki.
 
-            <!-- 5. Kolorowy Kalendarz miesięczny -->
-            <div class="card mt-3">
-                <div class="flex-between">
-                    <button class="btn btn-outline btn-sm" onclick="changeMonth(-1)">❮</button>
-                    <h3 id="calendar-month-label" style="margin:0;">-</h3>
-                    <button class="btn btn-outline btn-sm" onclick="changeMonth(1)">❯</button>
-                </div>
-                <div id="calendar-grid" class="calendar-grid mt-4"></div>
-                <div id="calendar-day-preview" class="cal-day-preview hidden mt-3"></div>
-                <div id="calendar-color-legend" class="cal-color-legend mt-3">
-                    <span><i style="background:#F59E0B;"></i> Fiszki</span>
-                    <span><i style="background:#3B82F6;"></i> Czytanie</span>
-                    <span><i style="background:#10B981;"></i> Journaling</span>
-                    <span><i style="background:#8B5CF6;"></i> Oglądanie/słuchanie</span>
-                    <span><i style="background:#06B6D4;"></i> Gramatyka</span>
-                    <span><i style="background:#F43F5E;"></i> Lekcja</span>
-                </div>
-            </div>
-        </section>
+3. ZAKŁADKA "CZYTELNIA":
+   - W widoku "Teksty i Historie" ułóż "Generator AI" oraz "Ostatnie historie" obok siebie (`grid-template-columns: 1.2fr 1fr; gap: 16px;`).
+   - W widoku czytania ogranicz szerokość kolumny z tekstem koreańskim do `max-width: 640px` i wyśrodkuj ją.
 
-        <!-- ZAKŁADKA 2: CZYTELNIA I SŁÓWKA -->
-        <section id="tab-czytelnia" class="tab-content active">
-            <header class="section-header">
-                <h2>Czytelnia i Słownik</h2>
-                <div class="sub-tabs mt-2">
-                    <button id="sub-tab-reader" class="sub-tab-btn active" onclick="switchCzytelniaTab('reader')">Teksty i Historie</button>
-                    <button id="sub-tab-words" class="sub-tab-btn" onclick="switchCzytelniaTab('words')">Wyłapane Słówka</button>
-                </div>
-            </header>
-            
-            <!-- PODZAKŁADKA: TEKSTY -->
-            <div id="czytelnia-reader-container">
-                <div class="flex-between mb-3">
-                    <h3 id="reader-section-heading" style="margin:0;">Generator AI</h3>
-                    <button id="btn-toggle-library" class="btn btn-outline btn-sm" onclick="toggleLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> Biblioteka</button>
-                </div>
+4. ZAKŁADKA "GRAMATYKA":
+   - Listę kart działów wyświetl w siatce 2-kolumnowej (`grid-template-columns: 1fr 1fr; gap: 12px;`).
 
-                <div id="library-view" class="card hidden">
-                    <div id="library-list"></div>
-                    <button class="btn btn-primary w-100 mt-3" onclick="toggleLibrary()">Wróć do czytelni</button>
-                </div>
+5. ZAKŁADKA "FISZKI" I "TRENING GRAMATYKI (CLOZE)":
+   - Ogranicz szerokość aktywnej karty nauki oraz paska postępu do `max-width: 540px` i wyśrodkuj je (`margin: 0 auto;`).
 
-                <div id="reader-setup" class="card">
-                    <textarea id="custom-text" rows="5" placeholder="Wklej własny tekst po koreańsku..."></textarea>
-                    <div class="btn-group">
-                        <button class="btn btn-primary" onclick="startReadingCustom()">START - Czytaj tekst</button>
-                        <button class="btn btn-ai" onclick="generateAIStory()">Generuj historię AI (Gemini)</button>
-                    </div>
-                    <div id="ai-loader" class="loader"></div>
-                    <p id="ai-error" class="error-msg"></p>
-                </div>
+====================================================================
+CZĘŚĆ 3: STOPER AKTYWNOŚCI (FOCUS TIMER)
+====================================================================
 
-                <div id="recent-stories-section" class="card hidden">
-                    <div class="flex-between mb-2">
-                        <h3 style="margin:0;">Ostatnie historie</h3>
-                        <button type="button" class="btn-text-only" onclick="toggleLibrary()">Zobacz wszystkie</button>
-                    </div>
-                    <div id="recent-stories-list"></div>
-                </div>
+Dodaj stoper (liczący czas w górę) dla 5 ręcznych aktywności z "Dziennika nauki".
 
-                <div id="reader-view" class="card hidden">
-                    <div class="flex-between mb-3">
-                        <input type="text" id="story-title" placeholder="Tytuł historii" style="margin-bottom:0; width: 65%;">
-                        <button class="btn btn-success btn-sm" onclick="saveStoryToLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Zapisz</button>
-                    </div>
-                    <div class="reader-toolbar mb-3">
-                        <button type="button" id="btn-reader-tts" class="btn btn-outline btn-sm" onclick="toggleReaderTTS()"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Odsłuchaj tekst</button>
-                    </div>
-                    <p class="hint">Klikaj nieznane słowa (żółte). Znane fiszki są zielone, a uczone niebieskie. Wybrane struktury będą <b>pogrubione</b>.</p>
-                    <div id="reader-content" class="reader-text"></div>
-                    <div id="reader-actions" class="mt-4">
-                        <button id="btnMarkStoryRead" class="btn btn-success w-100 mb-2">✅ Oznacz historię jako przeczytaną</button>
-                        <button class="btn btn-primary w-100 mb-2" onclick="sumUpWords()">Wyodrębnij zaznaczone do słownika</button>
-                        <button class="btn btn-outline w-100" onclick="closeReader()">Zakończ czytanie</button>
-                    </div>
-                    <div id="sumup-result" class="success-msg"></div>
-                </div>
-            </div>
+1. MECHANIKA ODPORNA NA TŁO (TIMESTAMP):
+   - NIE polegaj wyłącznie na `setInterval` (przeglądarki mobilne usypiają go po wygaszeniu ekranu).
+   - Zapisuj w `localStorage` pod kluczem `active_study_timer` obiekt: `{ activityId, startTime: Date.now(), accumulatedMs: 0, isPaused: false }`.
+   - Wyświetlany czas zawsze obliczaj na bieżąco z `Date.now() - startTime + accumulatedMs`. Po odświeżeniu strony lub odblokowaniu telefonu stoper musi natychmiast pokazać dokładny czas i działać dalej.
 
-            <!-- PODZAKŁADKA: WYŁAPANE SŁÓWKA -->
-            <div id="czytelnia-words-container" class="hidden">
-                <div class="card">
-                    <div class="flex-between mb-2">
-                        <h3 style="margin:0;">Skrzynka Wyłapanych Słówek</h3>
-                        <span id="words-inbox-count" class="badge">0</span>
-                    </div>
-                    <p class="hint">Przejrzyj wyłapane słówka w kontekście zdania, doprecyzuj formę słownikową i utwórz fiszkę klasyczną lub Cloze.</p>
-                    <button type="button" id="btn-batch-ai-inbox" class="btn btn-ai w-100 mb-3" onclick="batchTranslateInboxWithAI()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Uzupełnij wszystkie przez AI</button>
-                    <div id="words-inbox-list" class="words-inbox-list mt-2"></div>
-                </div>
-            </div>
-        </section>
+2. EKRAN "TRYB SKUPENIA" (FULLSCREEN OVERLAY):
+   - Kliknięcie przycisku Play (▶) przy aktywności w Dzienniku uruchamia stoper i otwiera pełnoekranowy, minimalistyczny widok z akcentem kolorystycznym danej aktywności (zgodnie z color codingiem).
+   - Zawiera:
+     * Dużą etykietę aktywności u góry (np. "CZYTANIE", "JOURNALING").
+     * Duży, czytelny zegar `MM:SS` (lub `HH:MM:SS` powyżej godziny) z `font-variant-numeric: tabular-nums`.
+     * Przyciski: "Pauza / Wznów", główny przycisk "Zakończ i zapisz" oraz dyskretny przycisk "Anuluj" (z potwierdzeniem).
+     * W prawym górnym rogu przycisk "Minimalizuj" (ikona strzałki w dół), pozwalający wrócić do aplikacji podczas gdy stoper liczy w tle.
 
-        <!-- ZAKŁADKA 3: GRAMATYKA -->
-        <section id="tab-gramatyka" class="tab-content">
-            <header class="section-header">
-                <h2>Gramatyka (KGIU)</h2>
-            </header>
-            
-            <div class="grammar-widget card mb-3">
-                <h3 style="margin-bottom: 5px;">Trening Gramatyki</h3>
-                <p>Opanowane karty: <span id="grammar-mastered-count" style="font-weight: bold; color: #FFF;">0 / 0</span></p>
-                <div class="progress-bar-bg mb-3">
-                    <div id="grammar-progress-bar" style="background: var(--success); width: 0%; height: 100%;"></div>
-                </div>
-                <button class="btn btn-primary w-100" onclick="startSession('grammar')"><span>Ucz się: <span id="grammar-due-count">0</span> kart</span></button>
-            </div>
+3. ZMINIMALIZOWANY PASEK (FLOATING BAR):
+   - Gdy stoper działa w tle, wyświetlaj kompaktową, klikalną pigułkę na górze ekranu (wyśrodkowaną, z uwzględnieniem prawego paska nawigacji na ekranach `>= 600px`) z kolorową kropką aktywności, nazwą, bieżącym czasem i małym przyciskiem Stop. Kliknięcie w pigułkę przywraca pełny ekran "Trybu Skupienia".
 
-            <!-- Przełącznik poziomów Beginner / Intermediate / Produkcja -->
-            <div class="grammar-level-tabs">
-                <button type="button" class="level-tab-btn active" data-level="beginner" id="tabGrammarBeginner">
-                    Beginner <span class="level-tab-counter" id="countBeginner">0/112</span>
-                </button>
-                <button type="button" class="level-tab-btn" data-level="intermediate" id="tabGrammarIntermediate">
-                    Interm. <span class="level-tab-counter" id="countIntermediate">0/0</span>
-                </button>
-                <button type="button" class="level-tab-btn" data-level="production" id="tabGrammarProduction">
-                    ✍️ Produkcja <span class="level-tab-counter" id="countProduction">0</span>
-                </button>
-            </div>
+4. ZAKOŃCZENIE I ZAPIS:
+   - Kliknięcie "Zakończ i zapisz" przelicza czas na minuty (zaokrąglając w górę do pełnych minut; jeśli sesja trwała poniżej 1 minuty, zapytaj czy zapisać 1 min czy odrzucić).
+   - Automatycznie dodaje czas do dzisiejszego wpisu w `daily_study_log`, odhacza checkbox aktywności, odświeża wykresy/kalendarz i czyści `active_study_timer` z `localStorage`.
+   - Wyświetla krótkie podsumowanie (toast lub kompaktowy modal), np.: "Dodano +25 min do: Czytanie (łącznie dziś: 40 min)".
 
-            <!-- KONTENER KGIU (Beginner & Intermediate) -->
-            <div id="grammar-kgiu-container">
-                <div class="card mb-3">
-                    <h4 style="color: var(--text-dark);">Baza struktur (Filtruj status):</h4>
-                    <div class="grammar-filters">
-                        <label class="grammar-filter-pill"><input type="checkbox" id="filter-g0" checked onchange="renderGrammarTab()"><span class="pill-inner"><span class="status-dot status-0"></span> Nie umiem</span></label>
-                        <label class="grammar-filter-pill"><input type="checkbox" id="filter-g1" checked onchange="renderGrammarTab()"><span class="pill-inner"><span class="status-dot status-1"></span> Średnio</span></label>
-                        <label class="grammar-filter-pill"><input type="checkbox" id="filter-g2" checked onchange="renderGrammarTab()"><span class="pill-inner"><span class="status-dot status-2"></span> Dobrze</span></label>
-                    </div>
-                </div>
-
-                <div id="grammar-list-container"></div>
-            </div>
-
-            <!-- KONTENER PRODUKCJI ZDAŃ (Nowy rodzaj fiszek) -->
-            <div id="grammar-production-container" class="hidden">
-                <div class="card">
-                    <h3>Trening Produkcji Zdań</h3>
-                    <p class="hint">Wylosuj parę lub konstrukcję gramatyczną i napisz własne zdanie po koreańsku.</p>
-                    
-                    <div id="prod-card-display" class="prod-prompt-card">
-                        <div id="prod-current-prompt" class="prod-prompt-text">Kliknij „Losuj”, aby zacząć</div>
-                        <div id="prod-current-note" class="prod-prompt-note hidden"></div>
-                    </div>
-
-                    <textarea id="prod-sentence-input" rows="3" placeholder="Wpisz własne zdanie po koreańsku z wylosowaną konstrukcją..."></textarea>
-                    <button type="button" id="btnDrawProduction" class="btn btn-primary w-100" onclick="drawProductionCard()">🎲 Losuj konstrukcję</button>
-                </div>
-
-                <div class="card">
-                    <h3>Dodaj fiszkę do produkcji</h3>
-                    <input type="text" id="prod-new-prompt" placeholder="Para / konstrukcja po koreańsku (np. -느라고 / -는 바람에)">
-                    <input type="text" id="prod-new-note" placeholder="Krótka wskazówka / znaczenie (opcjonalnie)">
-                    <button type="button" class="btn btn-success w-100" onclick="addProductionCard()">+ Dodaj do bazy</button>
-                </div>
-
-                <div class="card">
-                    <div class="flex-between mb-3">
-                        <h3 style="margin:0;">Twoja baza (<span id="prod-total-count">0</span>)</h3>
-                    </div>
-                    <div id="prod-cards-list" class="deck-cards-list"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ZAKŁADKA 4: FISZKI -->
-        <section id="tab-fiszki" class="tab-content">
-            <header class="section-header">
-                <div class="flex-between mb-2">
-                    <h2 id="srs-session-title">Fiszki</h2>
-                    <span id="study-stats" class="badge">Do powtórki: 0</span>
-                </div>
-                <div id="fiszki-sub-tabs" class="sub-tabs mt-2">
-                    <button id="sub-tab-srs-study" class="sub-tab-btn active" onclick="switchFiszkiTab('study')">Sesja SRS</button>
-                    <button id="sub-tab-srs-deck" class="sub-tab-btn" onclick="switchFiszkiTab('deck')">Baza fiszek (<span id="sub-tab-deck-count">0</span>)</button>
-                </div>
-            </header>
-
-            <!-- PODZAKŁADKA 1: SESJA SRS (wyłącznie aktywna powtórka) -->
-            <div id="fiszki-study-container">
-                <div class="mb-3">
-                    <div id="session-progress" class="session-progress" onclick="openStatsModal()">
-                        <div class="progress-bar again" id="prog-again" style="width: 0%"></div>
-                        <div class="progress-bar hard" id="prog-hard" style="width: 0%"></div>
-                        <div class="progress-bar good" id="prog-good" style="width: 0%"></div>
-                        <div class="progress-bar easy" id="prog-easy" style="width: 0%"></div>
-                    </div>
-                    <div class="text-center mt-2 hint" style="font-size: 12px; cursor:pointer; margin-bottom:0;" onclick="openStatsModal()">
-                        Kliknij pasek, aby zobaczyć szczegóły (Skuteczność: <span id="prog-percent" style="font-weight:bold; color:var(--primary);">0</span>%)
-                    </div>
-                    <!-- Przycisk powtórki wewnątrz-dziennej (Intra-day Learning Step) -->
-                    <button id="btn-intraday-review" class="btn btn-intraday w-100 mt-3 hidden" onclick="startIntraDaySession()">
-                        🌙 Dzisiejsze nowe – powtórka przed snem (0)
-                    </button>
-                </div>
-
-                <div class="card" id="study-panel">
-                <div id="study-active" class="study-container hidden">
-                    <div class="flex-between w-100 mb-2">
-                        <span id="active-card-badge" class="card-type-tag">KLASYCZNA</span>
-                        <button class="btn btn-outline btn-sm" onclick="openCardModal(currentCard ? currentCard.id : null)"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> Edytuj kartę</button>
-                    </div>
-                    
-                    <!-- KONTENER 1: Klasyczne Fiszki & Hard Mode -->
-                    <div id="study-vocab-container" class="w-100">
-                        <div class="study-card" id="study-front"></div>
-                        <div class="study-card hidden" id="study-back"></div>
-                        
-                        <button class="btn btn-primary w-100" id="btn-show-answer" onclick="showAnswer()">Pokaż odpowiedź</button>
-                        
-                        <div id="hard-mode-container" class="hidden mt-3">
-                            <input type="text" id="hardModeInput" placeholder="Wpisz po koreańsku..." autocomplete="off">
-                            <button id="btnCheckHardMode" class="btn btn-primary w-100" onclick="checkHardMode()">Sprawdź</button>
-                            <div id="hard-mode-footer" class="study-input-footer mt-2">
-                                <button type="button" id="btnGiveUp" class="btn-text-only" onclick="giveUpHardMode()">Poddaję się</button>
-                                <div id="attemptCounterStandard" class="attempt-counter" style="margin:0;">Próba: 1 / 4</div>
-                            </div>
-                            <button id="btnNextCardStandard" class="btn btn-primary w-100 mt-2 hidden" onclick="advanceStudyView()">Dalej ➔</button>
-                        </div>
-                    </div>
-
-                    <!-- KONTENER 2: Moduł CLOZE DELETION (Ujednolicony układ przycisków z tradycyjnymi) -->
-                    <div id="study-cloze-container" class="hidden w-100">
-                        <div class="study-card cloze-card">
-                            <div id="cloze-sentence-display" class="cloze-sentence"></div>
-                            <div id="cloze-hint-popup" class="cloze-hint-popup hidden"></div>
-                            <div id="cloze-full-translation" class="cloze-translation mt-3"></div>
-                            <div id="cloze-note-container" class="cloze-note-box hidden mt-3"></div>
-                        </div>
-
-                        <div id="cloze-input-section" class="mt-3">
-                            <input type="text" id="clozeInput" placeholder="Wpisz brakujący fragment..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
-                            <button id="btnCheckCloze" class="btn btn-primary w-100" onclick="checkCloze()">Sprawdź</button>
-                            <div class="study-input-footer mt-2">
-                                <button type="button" id="btnGiveUpCloze" class="btn-text-only" onclick="giveUpCloze()">Poddaję się</button>
-                                <div id="attemptCounter" class="attempt-counter" style="margin:0;">Próba: 1 / 4</div>
-                            </div>
-                        </div>
-
-                        <button id="btnNextCard" class="btn btn-primary w-100 mt-3 hidden" onclick="advanceStudyView()">Dalej ➔</button>
-                    </div>
-
-                    <!-- Przyciski oceny widoczne tylko po odsłonięciu dla kart standardowych (bez Hard Mode) -->
-                    <div class="srs-buttons hidden mt-3" id="srs-actions">
-                        <button class="btn-srs again" onclick="processAnswer(0)">Nie znam<small>mniej niż 1m</small></button>
-                        <button class="btn-srs hard" onclick="processAnswer(3)">Słabo<small id="time-hard"></small></button>
-                        <button class="btn-srs good" onclick="processAnswer(4)">Dobrze<small id="time-good"></small></button>
-                        <button class="btn-srs easy" onclick="processAnswer(5)">Bardzo dobrze<small id="time-easy"></small></button>
-                    </div>
-                </div>
-
-                <div id="study-empty" class="study-container text-center">
-                    <h3>Brak fiszek do powtórki! 🎉</h3>
-                    <p class="hint">Wszystkie zaplanowane na teraz karty w tej talii zostały przerobione.</p>
-                    <button id="btn-intraday-empty" class="btn btn-intraday w-100 mt-3 hidden" onclick="startIntraDaySession()">
-                        🌙 Dzisiejsze nowe – powtórka przed snem (0)
-                    </button>
-                    <button id="btn-practice-mistakes" class="btn btn-warning w-100 mt-3 hidden" onclick="startMatchingGame()" style="background-color: var(--warning); color: #FFF; font-weight:bold;">Przećwicz dzisiejsze błędy (0)</button>
-                    <button class="btn btn-outline mt-3 w-100" onclick="refreshStudySession()">Odśwież sesję</button>
-                </div>
-            </div>
-
-            </div>
-
-            <!-- PODZAKŁADKA 2: BAZA FISZEK (Karty mobilne, wyszukiwarka, filtry, CSV) -->
-            <div id="deck-management-section" class="hidden">
-                <div class="card">
-                    <div class="flex-between mb-3">
-                        <div>
-                            <h3 style="margin:0;">Baza fiszek (<span id="total-cards-count">0</span>)</h3>
-                            <span class="hint" style="font-size:12px;">Klasyczne i zdania Cloze</span>
-                        </div>
-                        <button id="btnOpenCreateModal" class="btn btn-primary btn-sm" onclick="openCardModal(null)">+ Dodaj fiszkę</button>
-                    </div>
-
-                    <div class="flex-wrap gap-2 mb-3">
-                        <button class="btn btn-outline btn-sm" onclick="exportCSV()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Eksport .csv</button>
-                        <input type="file" id="import-csv-file" style="position: absolute; left: -9999px; opacity: 0;" accept=".csv,.txt,*/*" onchange="importCSV(event)">
-                        <button class="btn btn-outline btn-sm" style="border-color: #8B5CF6; color: #8B5CF6;" onclick="document.getElementById('import-csv-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import .csv</button>
-                    </div>
-
-                    <div id="deck-list-container">
-                        <input type="search" id="searchFlashcards" placeholder="🔍 Szukaj (polski, koreański, zdanie)..." oninput="renderDeckList()">
-                        
-                        <div class="filter-pills mb-3">
-                            <button class="filter-pill active" data-filter="all" onclick="setDeckFilter('all')">Wszystkie</button>
-                            <button class="filter-pill" data-filter="standard" onclick="setDeckFilter('standard')">Klasyczne</button>
-                            <button class="filter-pill" data-filter="cloze" onclick="setDeckFilter('cloze')">Cloze</button>
-                            <button class="filter-pill" data-filter="learning" onclick="setDeckFilter('learning')">W nauce</button>
-                        </div>
-
-                        <div id="deck-cards-list" class="deck-cards-list"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ZAKŁADKA 5: USTAWIENIA -->
-        <section id="tab-ustawienia" class="tab-content">
-            <header class="section-header">
-                <h2>Ustawienia</h2>
-            </header>
-
-            <div class="card">
-                <h3>Tryby Nauki</h3>
-                <div class="mt-2 mb-2">
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; color: var(--text-dark);">
-                        <input type="checkbox" id="hard-mode-setting" style="width: 22px; height: 22px; margin: 0; accent-color: var(--primary);">
-                        <div><b>Włącz Hard Mode (Fiszki Klasyczne)</b> <br><span style="font-size: 12px; color: var(--text-light);">Wymuś wpisywanie odpowiedzi w fiszkach słownikowych (karty Cloze zawsze wymagają wpisywania)</span></div>
-                    </label>
-                </div>
-                <button class="btn btn-primary w-100 mt-2" onclick="saveSettings()">Zapisz tryb</button>
-            </div>
-            
-            <div class="card">
-                <h3>Synchronizacja (Cloud Sync)</h3>
-                <p class="hint" style="font-size: 13px;">Podaj wygenerowany PAT, aby nadpisywać bazę na GitHubie.</p>
-                <input type="password" id="gh-token" placeholder="GitHub PAT Token (ghp_...)">
-                <input type="text" id="gh-user" placeholder="Nazwa użytkownika GitHub">
-                <input type="text" id="gh-repo" placeholder="Nazwa repozytorium (np. korean-app)">
-                
-                <div class="mt-3 mb-3">
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; color: var(--text-dark);">
-                        <input type="checkbox" id="auto-sync" style="width: 20px; height: 20px; margin: 0; accent-color: var(--primary);">
-                        <b>Automatyczna synchronizacja w tle</b>
-                    </label>
-                </div>
-
-                <div class="flex-wrap gap-2 mt-2">
-                    <button class="btn btn-success w-100" onclick="syncToGitHub()">☁️ Wymuś wysłanie na GitHuba</button>
-                    <button class="btn btn-outline w-100" onclick="syncFromGitHub()">⬇️ Pobierz stan z GitHuba</button>
-                </div>
-                <div id="sync-loader" class="loader mt-3"></div>
-                <p id="sync-msg" class="text-center mt-2" style="font-weight: 600;"></p>
-            </div>
-
-            <div class="card">
-                <h3>Klucz Gemini API</h3>
-                <input type="password" id="api-key" placeholder="Wprowadź klucz API">
-                <div class="flex-wrap gap-2">
-                    <button class="btn btn-primary" onclick="saveSettings()">Zapisz ustawienia</button>
-                    <button class="btn btn-outline" onclick="deleteApiKey()">Usuń klucz API z pamięci</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Parametry Nauki</h3>
-                <label for="daily-limit">Dzienny limit nowych fiszek:</label>
-                <input type="number" id="daily-limit" min="1" max="100" value="5">
-                <button class="btn btn-primary" onclick="saveSettings()">Zapisz limit</button>
-            </div>
-
-            <div class="card">
-                <h3>Lokalna Kopia zapasowa</h3>
-                <div class="flex-wrap gap-2">
-                    <button class="btn btn-primary" onclick="exportData()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Eksport (JSON)</button>
-                    <input type="file" id="import-file" style="position: absolute; left: -9999px; opacity: 0;" accept=".json,application/json,text/plain,*/*" onchange="importData(event)">
-                    <button class="btn btn-outline" onclick="document.getElementById('import-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import (JSON)</button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- MODAL TWORZENIA / EDYCJI FISZKI (Segmented Control: Klasyczna | Cloze) -->
-    <div id="modal-card-editor" class="modal hidden">
-        <div class="modal-content modal-lg">
-            <div class="flex-between mb-3">
-                <h3 id="modal-editor-title" style="margin:0;">Dodaj fiszkę</h3>
-                <button class="btn btn-outline btn-sm" onclick="closeModal('modal-card-editor')">✕</button>
-            </div>
-
-            <!-- Segmented Control -->
-            <div class="segmented-control mb-3">
-                <button type="button" id="seg-btn-standard" class="seg-btn active" onclick="switchEditorMode('standard')">Fiszka Klasyczna</button>
-                <button type="button" id="seg-btn-cloze" class="seg-btn" onclick="switchEditorMode('cloze')">Zdanie Cloze</button>
-            </div>
-
-            <!-- WIDOK 1: FISZKA KLASYCZNA -->
-            <div id="editor-view-standard">
-                <label class="field-label">Awers (Polski - Hasło)</label>
-                <input type="text" id="edit-std-front" placeholder="np. umowa / kontrakt">
-                
-                <label class="field-label">Rewers (Koreański - Tłumaczenie)</label>
-                <input type="text" id="edit-std-back" placeholder="np. 계약">
-                
-                <label class="field-label">Zdanie przykładowe / Kontekst (opcjonalnie)</label>
-                <textarea id="edit-std-example" rows="3" placeholder="np. 오늘 계약을 체결했어요."></textarea>
-            </div>
-
-            <!-- WIDOK 2: ZDANIE CLOZE -->
-            <div id="editor-view-cloze" class="hidden">
-                <div class="flex-between mb-2">
-                    <label class="field-label" style="margin:0;">Zdanie koreańskie z lukami</label>
-                    <button type="button" id="btnWrapCloze" class="btn-tool-cloze" onclick="wrapSelectionInCloze()">{ } Zrób lukę z zaznaczenia</button>
-                </div>
-                <textarea id="edit-cloze-raw" rows="3" placeholder="Zaznacz słowo i kliknij przycisk powyżej lub wpisz: 밖에 비가 {{올 텐데|pewnie będzie padać::오다}} 우산을 챙기세요." oninput="updateClozeLivePreview()"></textarea>
-                
-                <div class="cloze-live-preview-box mb-3">
-                    <div class="flex-between mb-1">
-                        <span class="preview-title">Podgląd na żywo:</span>
-                        <span id="cloze-count-badge" class="badge">Wykryte luki: 0</span>
-                    </div>
-                    <div id="cloze-live-preview-content" class="preview-sentence">Wpisz zdanie ze znacznikiem {{odpowiedź|podpowiedź::forma_słownikowa}}...</div>
-                </div>
-
-                <label class="field-label">Tłumaczenie całego zdania na polski</label>
-                <input type="text" id="edit-cloze-translation" placeholder="np. Na zewnątrz pewnie będzie padać deszcz, więc weź parasolkę.">
-
-                <label class="field-label">Notatka / Hanja / Gramatyka (opcjonalnie)</label>
-                <textarea id="edit-cloze-note" rows="2" placeholder="np. -(으)ㄹ 텐데 wyraża przypuszczenie mówiącego..."></textarea>
-            </div>
-
-            <div class="flex-between mt-3 gap-2">
-                <button class="btn btn-outline w-100" onclick="closeModal('modal-card-editor')">Anuluj</button>
-                <button class="btn btn-primary w-100" onclick="saveCardFromModal()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Zapisz</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Statystyk Sesji -->
-    <div id="modal-stats" class="modal hidden">
-        <div class="modal-content">
-            <h3>Szczegóły bieżącej sesji</h3>
-            <div id="stats-details-container" style="max-height: 400px; overflow-y: auto; margin-top: 15px;"></div>
-            <button class="btn btn-primary w-100 mt-4" onclick="closeModal('modal-stats')">Zamknij</button>
-        </div>
-    </div>
-
-    <!-- Modal: GRAMATYKA SZCZEGÓŁY -->
-    <div id="modal-grammar" class="modal hidden">
-        <div class="modal-content" style="max-height: 90vh; display: flex; flex-direction: column;">
-            <div class="flex-between mb-2">
-                <h3 id="grammar-modal-title" style="margin:0; font-size: 22px; color: var(--primary);">Tytuł</h3>
-                <button class="btn btn-outline btn-sm" onclick="closeModal('modal-grammar')">✕</button>
-            </div>
-            
-            <div class="grammar-status-buttons grid-3 gap-2 mb-3 mt-2">
-                <button id="g-stat-0" class="btn btn-outline btn-sm status-btn-0" onclick="setGrammarStatus(0)">Nie umiem</button>
-                <button id="g-stat-1" class="btn btn-outline btn-sm status-btn-1" onclick="setGrammarStatus(1)">Średnio</button>
-                <button id="g-stat-2" class="btn btn-outline btn-sm status-btn-2" onclick="setGrammarStatus(2)">Dobrze</button>
-            </div>
-
-            <div class="flex-between gap-2 mb-3">
-                <button class="btn btn-ai w-100 btn-sm" onclick="explainGrammarWithGemini()">✨ Wyjaśnij z Gemini</button>
-                <button id="g-force-btn" class="btn btn-outline w-100 btn-sm" onclick="toggleForceGrammar()">Użyj w historii AI</button>
-            </div>
-            
-            <div id="grammar-ai-loader" class="loader mb-2"></div>
-            <div id="grammar-modal-body" style="overflow-y: auto; padding-right: 5px; flex-grow: 1;"></div>
-        </div>
-    </div>
-
-    <!-- Gra: ROZSYPANKI -->
-    <section id="matching-game-view" class="hidden matching-overlay">
-        <div class="flex-between mb-3">
-            <h2 style="margin:0;">Rozsypanki</h2>
-            <button class="btn btn-outline btn-sm" onclick="closeMatchingGame()">Zakończ</button>
-        </div>
-        <div id="matching-progress" class="mb-3 text-center" style="font-weight:bold; color:var(--primary); font-size: 18px;">
-            Runda 1 z X
-        </div>
-        <p class="text-center hint mb-4">Połącz koreańskie słowo z jego polskim odpowiednikiem.</p>
-        
-        <div class="matching-board">
-            <div id="match-col-ko" class="matching-col"></div>
-            <div id="match-col-pl" class="matching-col"></div>
-        </div>
-    </section>
-
-    <!-- DOLNE MENU NAWIGACJI -->
-    <nav class="bottom-nav">
-        <button class="nav-btn" data-target="tab-aktywnosc"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>Aktywność</button>
-        <button class="nav-btn active" data-target="tab-czytelnia"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Czytelnia</button>
-        <button class="nav-btn" data-target="tab-gramatyka"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-9 4.5 9 4.5 9-4.5-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span>Gramatyka</button>
-        <button class="nav-btn" data-target="tab-fiszki" onclick="startSession('vocab')"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>Fiszki</button>
-        <button class="nav-btn" data-target="tab-ustawienia"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ustaw.</button>
-    </nav>
-
-    <script src="app.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
-            });
-        }
-    </script>
-</body>
-</html>
+Wdróż wszystkie 3 części w jednym, spójnym wydaniu, dbając o czysty kod HTML/CSS/JS.
