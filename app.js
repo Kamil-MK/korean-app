@@ -4058,9 +4058,11 @@ const STUDY_ACTIVITIES = [
 
 const SVG_CHECK_MARK = '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
 const SVG_RESET_X = '<svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>';
+const SVG_PLAY_ICON = '<svg class="svg-icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
 
 let selectedJournalDate = getLocalToday();
 let activeTimeRange = '7d'; // '7d' | '30d' | 'all'
+let expandedJournalActivityId = null;
 
 function loadStudyLog() {
     try {
@@ -4253,6 +4255,11 @@ window.resetStudyMinutes = function(actId) {
     renderCalendarDayPreview(selectedJournalDate);
 };
 
+window.toggleJournalActivityExpand = function(actId) {
+    expandedJournalActivityId = (expandedJournalActivityId === actId) ? null : actId;
+    renderStudyJournal();
+};
+
 function renderStudyJournal() {
     const listEl = document.getElementById('journal-activities-list');
     const dateLabelEl = document.getElementById('journal-date-label');
@@ -4285,7 +4292,7 @@ function renderStudyJournal() {
             if (srsDone) row.classList.add('is-done');
 
             row.innerHTML = `
-                <div class="journal-row-top">
+                <div class="journal-row-top" style="cursor:default;">
                     <div class="journal-row-left">
                         <button type="button" class="journal-check-btn is-auto ${srsDone ? 'checked' : ''}" title="Oznaczane automatycznie po powtórkach SRS" disabled>
                             ${srsDone ? SVG_CHECK_MARK : ''}
@@ -4302,26 +4309,33 @@ function renderStudyJournal() {
             const rec = dayEntry[act.id] || { done: false, minutes: 0 };
             const mins = parseInt(rec.minutes, 10) || 0;
             const isDone = Boolean(rec.done || mins > 0);
+            const isExpanded = (expandedJournalActivityId === act.id);
             totalMinutesDay += mins;
 
             if (isDone) row.classList.add('is-done');
+            if (isExpanded) row.classList.add('is-expanded');
 
             row.innerHTML = `
-                <div class="journal-row-top">
-                    <div class="journal-row-left" onclick="toggleStudyActivity('${act.id}')" style="cursor:pointer;">
-                        <button type="button" class="journal-check-btn ${isDone ? 'checked' : ''}" aria-label="Oznacz ${escapeHtml(act.label)}">
+                <div class="journal-row-top" onclick="toggleJournalActivityExpand('${act.id}')">
+                    <div class="journal-row-left">
+                        <button type="button" class="journal-check-btn ${isDone ? 'checked' : ''}" aria-label="Oznacz ${escapeHtml(act.label)}" onclick="event.stopPropagation(); toggleStudyActivity('${act.id}')">
                             ${isDone ? SVG_CHECK_MARK : ''}
                         </button>
                         <span class="journal-act-name">${escapeHtml(act.label)}</span>
                     </div>
-                    <span class="journal-time-value ${mins > 0 ? 'has-time' : ''}">${mins > 0 ? formatStudyDuration(mins) : (isDone ? '✓' : '0 min')}</span>
+                    <div class="journal-row-right">
+                        <span class="journal-time-value ${mins > 0 ? 'has-time' : ''}">${mins > 0 ? formatStudyDuration(mins) : (isDone ? '✓' : '0 min')}</span>
+                        <button type="button" class="journal-play-btn" title="Uruchom stoper: ${escapeHtml(act.label)}" onclick="event.stopPropagation(); startFocusTimer('${act.id}')">${SVG_PLAY_ICON}</button>
+                    </div>
                 </div>
-                <div class="journal-row-controls">
-                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 10)">+10m</button>
-                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 15)">+15m</button>
-                    <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 30)">+30m</button>
-                    <input type="number" class="journal-custom-input" min="0" max="600" inputmode="numeric" value="${mins > 0 ? mins : ''}" placeholder="min" onchange="setStudyMinutes('${act.id}', this.value)">
-                    ${(isDone || mins > 0) ? `<button type="button" class="journal-reset-btn" title="Wyzeruj" onclick="resetStudyMinutes('${act.id}')">${SVG_RESET_X}</button>` : ''}
+                <div class="journal-controls-collapse">
+                    <div class="journal-row-controls">
+                        <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 10)">+10m</button>
+                        <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 15)">+15m</button>
+                        <button type="button" class="time-pill-btn" onclick="addStudyMinutes('${act.id}', 30)">+30m</button>
+                        <input type="number" class="journal-custom-input" min="0" max="600" inputmode="numeric" value="${mins > 0 ? mins : ''}" placeholder="min" onchange="setStudyMinutes('${act.id}', this.value)">
+                        ${(isDone || mins > 0) ? `<button type="button" class="journal-reset-btn" title="Wyzeruj" onclick="resetStudyMinutes('${act.id}')">${SVG_RESET_X}</button>` : ''}
+                    </div>
                 </div>
             `;
         }
@@ -4400,24 +4414,19 @@ function renderTimeAnalytics() {
 
     barsEl.innerHTML = "";
 
-    STUDY_ACTIVITIES.forEach(act => {
-        if (act.auto) {
-            const rangeDaysMax = activeTimeRange === '7d' ? 7 : (activeTimeRange === '30d' ? 30 : Math.max(1, srsDaysInRange));
-            const srsPct = Math.min(100, (srsDaysInRange / rangeDaysMax) * 100);
-            const row = document.createElement('div');
-            row.className = 'time-bar-row';
-            row.innerHTML = `
-                <div class="time-bar-header">
-                    <span class="time-bar-label"><i class="time-bar-dot" style="background:${act.color};"></i> ${escapeHtml(act.label)}</span>
-                    <span class="time-bar-val">${srsDaysInRange} ${srsDaysInRange === 1 ? 'dzień' : 'dni'}</span>
-                </div>
-                <div class="time-bar-track">
-                    <div class="time-bar-fill" style="width:${srsDaysInRange > 0 ? Math.max(6, srsPct) : 0}%; background:${act.color};"></div>
-                </div>
-            `;
-            barsEl.appendChild(row);
-            return;
+    const srsValEl = document.getElementById('time-analytics-srs-val');
+    if (srsValEl) {
+        if (activeTimeRange === '7d') {
+            srsValEl.textContent = `${srsDaysInRange} / 7 dni`;
+        } else if (activeTimeRange === '30d') {
+            srsValEl.textContent = `${srsDaysInRange} / 30 dni`;
+        } else {
+            srsValEl.textContent = `${srsDaysInRange} ${srsDaysInRange === 1 ? 'dzień' : 'dni'}`;
         }
+    }
+
+    STUDY_ACTIVITIES.forEach(act => {
+        if (act.auto) return; // Fiszki (SRS) wyświetlane są w osobnym badge powyżej
 
         const mins = totalsByAct[act.id];
         const pct = grandTotalMinutes > 0 ? (mins / maxActMinutes) * 100 : 0;
@@ -4538,9 +4547,7 @@ function renderCalendar() {
         const el = document.createElement('div');
         el.className = "cal-day";
 
-        if (appState.history && appState.history[dateStr] && appState.history[dateStr].completedAll) {
-            el.classList.add('completed');
-        }
+
         if (dateStr === todayStr) {
             el.classList.add('today-day');
         }
@@ -4763,12 +4770,268 @@ function closeMatchingGame() {
     refreshStudySession();
 }
 
+
+// ==========================================
+// 16B. STOPER AKTYWNOŚCI (FOCUS TIMER) I TOAST
+// ==========================================
+const ACTIVE_TIMER_KEY = "active_study_timer";
+let focusTimerInterval = null;
+let appToastTimeout = null;
+
+function showToast(message) {
+    const toast = document.getElementById('app-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    if (appToastTimeout) clearTimeout(appToastTimeout);
+    appToastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+    }, 3800);
+}
+
+function loadActiveTimer() {
+    try {
+        const raw = localStorage.getItem(ACTIVE_TIMER_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && parsed.activityId) ? parsed : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+function saveActiveTimer(timerObj) {
+    if (!timerObj) {
+        localStorage.removeItem(ACTIVE_TIMER_KEY);
+    } else {
+        localStorage.setItem(ACTIVE_TIMER_KEY, JSON.stringify(timerObj));
+    }
+}
+
+function getTimerElapsedMs(timerObj) {
+    if (!timerObj) return 0;
+    const acc = Number(timerObj.accumulatedMs) || 0;
+    if (timerObj.isPaused) return acc;
+    const start = Number(timerObj.startTime) || Date.now();
+    return Math.max(0, acc + (Date.now() - start));
+}
+
+function formatTimerClock(ms) {
+    const totalSec = Math.floor(Math.max(0, ms) / 1000);
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const mm = String(mins).padStart(2, '0');
+    const ss = String(secs).padStart(2, '0');
+    if (hrs > 0) {
+        return `${String(hrs).padStart(2, '0')}:${mm}:${ss}`;
+    }
+    return `${mm}:${ss}`;
+}
+
+function updateFocusTimerUI() {
+    const timer = loadActiveTimer();
+    const overlay = document.getElementById('focus-timer-overlay');
+    const pill = document.getElementById('floating-timer-pill');
+
+    if (!timer) {
+        if (overlay) overlay.classList.add('hidden');
+        if (pill) pill.classList.add('hidden');
+        if (focusTimerInterval) {
+            clearInterval(focusTimerInterval);
+            focusTimerInterval = null;
+        }
+        return;
+    }
+
+    const act = STUDY_ACTIVITIES.find(a => a.id === timer.activityId);
+    if (!act) {
+        saveActiveTimer(null);
+        return;
+    }
+
+    const elapsedMs = getTimerElapsedMs(timer);
+    const formatted = formatTimerClock(elapsedMs);
+
+    if (overlay) {
+        overlay.style.setProperty('--timer-color', act.color);
+        const badge = document.getElementById('focus-timer-badge');
+        const clock = document.getElementById('focus-timer-clock');
+        const status = document.getElementById('focus-timer-status');
+        const btnPause = document.getElementById('btn-focus-pause');
+
+        if (badge) badge.textContent = act.label.toUpperCase();
+        if (clock) clock.textContent = formatted;
+        if (status) status.textContent = timer.isPaused ? "Wstrzymano" : "Sesja w toku";
+        if (btnPause) btnPause.textContent = timer.isPaused ? "Wznów" : "Pauza";
+
+        overlay.classList.toggle('hidden', Boolean(timer.isMinimized));
+    }
+
+    if (pill) {
+        pill.style.setProperty('--timer-color', act.color);
+        pill.classList.toggle('is-paused', Boolean(timer.isPaused));
+        const pName = document.getElementById('floating-timer-name');
+        const pClock = document.getElementById('floating-timer-clock');
+        if (pName) pName.textContent = act.label;
+        if (pClock) pClock.textContent = formatted;
+
+        pill.classList.toggle('hidden', !timer.isMinimized);
+    }
+}
+
+function ensureFocusTimerLoop() {
+    if (focusTimerInterval) clearInterval(focusTimerInterval);
+    focusTimerInterval = setInterval(() => {
+        const timer = loadActiveTimer();
+        if (!timer) {
+            clearInterval(focusTimerInterval);
+            focusTimerInterval = null;
+            return;
+        }
+        updateFocusTimerUI();
+    }, 250);
+}
+
+window.startFocusTimer = function(activityId) {
+    const existing = loadActiveTimer();
+    if (existing) {
+        if (existing.activityId === activityId) {
+            existing.isMinimized = false;
+            saveActiveTimer(existing);
+            updateFocusTimerUI();
+            ensureFocusTimerLoop();
+            return;
+        }
+        const existingAct = STUDY_ACTIVITIES.find(a => a.id === existing.activityId);
+        const name = existingAct ? existingAct.label : "inna aktywność";
+        if (!confirm(`Trwa już stoper dla: "${name}". Czy chcesz go anulować i uruchomić nowy?`)) {
+            return;
+        }
+    }
+
+    const newTimer = {
+        activityId: activityId,
+        startTime: Date.now(),
+        accumulatedMs: 0,
+        isPaused: false,
+        isMinimized: false
+    };
+
+    saveActiveTimer(newTimer);
+    if ('vibrate' in navigator) navigator.vibrate(30);
+    updateFocusTimerUI();
+    ensureFocusTimerLoop();
+};
+
+window.togglePauseFocusTimer = function() {
+    const timer = loadActiveTimer();
+    if (!timer) return;
+
+    if (timer.isPaused) {
+        timer.startTime = Date.now();
+        timer.isPaused = false;
+    } else {
+        timer.accumulatedMs = getTimerElapsedMs(timer);
+        timer.isPaused = true;
+    }
+
+    saveActiveTimer(timer);
+    updateFocusTimerUI();
+};
+
+window.minimizeFocusTimer = function() {
+    const timer = loadActiveTimer();
+    if (!timer) return;
+    timer.isMinimized = true;
+    saveActiveTimer(timer);
+    updateFocusTimerUI();
+};
+
+window.restoreFocusTimer = function() {
+    const timer = loadActiveTimer();
+    if (!timer) return;
+    timer.isMinimized = false;
+    saveActiveTimer(timer);
+    updateFocusTimerUI();
+};
+
+window.cancelFocusTimer = function() {
+    if (!confirm("Anulować bieżącą sesję stopera bez zapisywania czasu?")) return;
+    saveActiveTimer(null);
+    updateFocusTimerUI();
+};
+
+window.stopAndSaveFocusTimer = function(event) {
+    if (event) event.stopPropagation();
+    const timer = loadActiveTimer();
+    if (!timer) return;
+
+    const elapsedMs = getTimerElapsedMs(timer);
+    const act = STUDY_ACTIVITIES.find(a => a.id === timer.activityId);
+    const actLabel = act ? act.label : "Aktywność";
+
+    let minutesToAdd = Math.ceil(elapsedMs / 60000);
+    if (elapsedMs < 60000) {
+        const saveOne = confirm("Sesja trwała krócej niż 1 minutę.\nKliknij OK, aby zapisać 1 min, lub Anuluj, aby odrzucić sesję.");
+        if (!saveOne) {
+            saveActiveTimer(null);
+            updateFocusTimerUI();
+            return;
+        }
+        minutesToAdd = 1;
+    }
+
+    const todayStr = getLocalToday();
+    const log = loadStudyLog();
+    if (!log[todayStr]) log[todayStr] = {};
+    const cur = log[todayStr][timer.activityId] || { done: false, minutes: 0 };
+    const newTotalToday = (parseInt(cur.minutes, 10) || 0) + minutesToAdd;
+
+    log[todayStr][timer.activityId] = {
+        done: true,
+        minutes: newTotalToday
+    };
+    saveStudyLog(log);
+
+    saveActiveTimer(null);
+    updateFocusTimerUI();
+
+    if ('vibrate' in navigator) navigator.vibrate([30, 50, 30]);
+
+    renderStudyJournal();
+    renderTimeAnalytics();
+    renderCalendar();
+    renderCalendarDayPreview(selectedJournalDate);
+
+    showToast(`Dodano +${minutesToAdd} min do: ${actLabel} (łącznie dziś: ${formatStudyDuration(newTotalToday)})`);
+};
+
+function resumeActiveTimerOnLoad() {
+    const timer = loadActiveTimer();
+    if (timer) {
+        updateFocusTimerUI();
+        ensureFocusTimerLoop();
+    }
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        const timer = loadActiveTimer();
+        if (timer) {
+            updateFocusTimerUI();
+            ensureFocusTimerLoop();
+        }
+    }
+});
+
 // ==========================================
 // 17. START APLIKACJI I NASŁUCHIWANIE KLAWISZY
 // ==========================================
 window.addEventListener('DOMContentLoaded', () => {
     setupNavigation();
     loadState();
+    resumeActiveTimerOnLoad();
 
     const hmInput = document.getElementById('hardModeInput');
     if (hmInput) {
