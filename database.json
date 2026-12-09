@@ -724,14 +724,15 @@
       "id": 1790781445791.6377,
       "front": "Expert",
       "back": "전문가",
-      "rep": 2,
-      "interval": 8,
-      "ef": 1.5000000000000002,
-      "nextReview": "2026-12-08T23:00:00.000Z",
+      "rep": 3,
+      "interval": 14,
+      "ef": 1.6000000000000003,
+      "nextReview": "2026-12-22T23:00:00.000Z",
       "exampleSentence": "토핔 후에 한국어 전문가가 되고 싶어요",
       "type": "standard",
       "learningStep": 2,
-      "intraDayDue": null
+      "intraDayDue": null,
+      "masteredAt": "2026-12-09"
     },
     {
       "id": 1790781445791.9622,
@@ -9384,7 +9385,7 @@
       "again": 0,
       "hard": 0,
       "good": 0,
-      "easy": 0,
+      "easy": 1,
       "completedAll": false,
       "newCardsDone": 0,
       "newGrammarDone": 0,
@@ -9396,6 +9397,20 @@
     "again": [],
     "hard": [],
     "good": [],
-    "easy": []
+    "easy": [
+      {
+        "id": 1790781445791.6377,
+        "front": "Expert",
+        "back": "전문가",
+        "rep": 2,
+        "interval": 8,
+        "ef": 1.5000000000000002,
+        "nextReview": "2026-12-08T23:00:00.000Z",
+        "exampleSentence": "토핔 후에 한국어 전문가가 되고 싶어요",
+        "type": "standard",
+        "learningStep": 2,
+        "intraDayDue": null
+      }
+    ]
   }
 }
