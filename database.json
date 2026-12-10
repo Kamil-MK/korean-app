@@ -6219,13 +6219,13 @@
       "front": "Alarm dzwoni",
       "back": "알람이 울리다",
       "exampleSentence": "알람이 울리지 않는 발암에 늦잠을 잤어요",
-      "rep": 0,
-      "interval": 1,
-      "ef": 1.3,
+      "rep": 1,
+      "interval": 5,
+      "ef": 1.4000000000000001,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-09T23:00:00.000Z"
+      "nextReview": "2026-12-14T23:00:00.000Z"
     },
     {
       "id": 1794765516081.796,
@@ -9415,7 +9415,7 @@
       "again": 6,
       "hard": 0,
       "good": 1,
-      "easy": 14,
+      "easy": 15,
       "completedAll": false,
       "newCardsDone": 0,
       "newGrammarDone": 0,
@@ -9717,6 +9717,20 @@
         "type": "standard",
         "learningStep": 0,
         "intraDayDue": null
+      },
+      {
+        "id": 1794744499787.404,
+        "type": "standard",
+        "front": "Alarm dzwoni",
+        "back": "알람이 울리다",
+        "exampleSentence": "알람이 울리지 않는 발암에 늦잠을 잤어요",
+        "rep": 0,
+        "interval": 1,
+        "ef": 1.3,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-09T23:00:00.000Z"
       }
     ]
   }
