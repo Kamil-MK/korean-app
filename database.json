@@ -6019,10 +6019,10 @@
       "exampleSentence": "",
       "clozeSentence": "",
       "clozeAnswer": "",
-      "rep": 1,
-      "interval": 5,
+      "rep": 2,
+      "interval": 6,
       "ef": 1.4000000000000001,
-      "nextReview": "2026-12-09T23:00:00.000Z",
+      "nextReview": "2026-12-15T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -6050,10 +6050,10 @@
       "exampleSentence": "밤을 꼬박 새웠다",
       "clozeSentence": "",
       "clozeAnswer": "",
-      "rep": 1,
-      "interval": 5,
-      "ef": 1.4000000000000001,
-      "nextReview": "2026-12-09T23:00:00.000Z",
+      "rep": 2,
+      "interval": 8,
+      "ef": 1.5000000000000002,
+      "nextReview": "2026-12-17T23:00:00.000Z",
       "type": "standard",
       "learningStep": 0,
       "intraDayDue": null
@@ -9414,8 +9414,8 @@
     "2026-12-10": {
       "again": 6,
       "hard": 0,
-      "good": 0,
-      "easy": 12,
+      "good": 1,
+      "easy": 13,
       "completedAll": false,
       "newCardsDone": 0,
       "newGrammarDone": 0,
@@ -9507,7 +9507,23 @@
       }
     ],
     "hard": [],
-    "good": [],
+    "good": [
+      {
+        "id": 1792925200590.9148,
+        "front": "Ponieść porażkę",
+        "back": "실패하다",
+        "exampleSentence": "",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 1,
+        "interval": 5,
+        "ef": 1.4000000000000001,
+        "nextReview": "2026-12-09T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
+      }
+    ],
     "easy": [
       {
         "id": 1790781445795.4116,
@@ -9671,6 +9687,21 @@
         "intraDayDue": null,
         "exampleSentence": "",
         "masteredAt": "2026-11-16"
+      },
+      {
+        "id": 1792925525160.6768,
+        "front": "Od początku do konća",
+        "back": "꼬박",
+        "exampleSentence": "밤을 꼬박 새웠다",
+        "clozeSentence": "",
+        "clozeAnswer": "",
+        "rep": 1,
+        "interval": 5,
+        "ef": 1.4000000000000001,
+        "nextReview": "2026-12-09T23:00:00.000Z",
+        "type": "standard",
+        "learningStep": 0,
+        "intraDayDue": null
       }
     ]
   }
