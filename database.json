@@ -9416,7 +9416,7 @@
       "hard": 0,
       "good": 1,
       "easy": 22,
-      "completedAll": false,
+      "completedAll": true,
       "newCardsDone": 0,
       "newGrammarDone": 0,
       "practicedMistakes": []
