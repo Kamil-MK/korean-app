@@ -7232,6 +7232,104 @@
       "intraDayDue": null,
       "masteredAt": null,
       "nextReview": "2026-12-11T18:03:25.166Z"
+    },
+    {
+      "id": 1797013085928.517,
+      "type": "standard",
+      "front": "Krzyczeć / To shout",
+      "back": "소리치다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:18:05.928Z"
+    },
+    {
+      "id": 1797013119982.629,
+      "type": "standard",
+      "front": "być dobrze zbudowanym",
+      "back": "몸집이 좋다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:18:39.982Z"
+    },
+    {
+      "id": 1797013144880.958,
+      "type": "standard",
+      "front": "to be strong / to be sturdy",
+      "back": "튼튼하다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:19:04.880Z"
+    },
+    {
+      "id": 1797013167278.3103,
+      "type": "standard",
+      "front": "electrician",
+      "back": "전기 기술자",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:19:27.278Z"
+    },
+    {
+      "id": 1797013190669.8906,
+      "type": "standard",
+      "front": "writer / author",
+      "back": "작가",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:19:50.669Z"
+    },
+    {
+      "id": 1797013233926.1162,
+      "type": "standard",
+      "front": "to run a company",
+      "back": "회사를 운영하다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:20:33.926Z"
+    },
+    {
+      "id": 1797013266846.3936,
+      "type": "standard",
+      "front": "science fiction novel",
+      "back": "공상 과학 소설",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:21:06.846Z"
     }
   ],
   "grammarFlashcards": [
@@ -7350,7 +7448,6 @@
       "intraDayDue": null
     }
   ],
-  "grammarProductionCards": [],
   "library": [
     {
       "id": "1790954629165",
