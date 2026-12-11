@@ -7330,6 +7330,20 @@
       "intraDayDue": null,
       "masteredAt": null,
       "nextReview": "2026-12-11T18:21:06.846Z"
+    },
+    {
+      "id": 1797013288617.5999,
+      "type": "standard",
+      "front": "novel",
+      "back": "소설",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T18:21:28.617Z"
     }
   ],
   "grammarFlashcards": [
