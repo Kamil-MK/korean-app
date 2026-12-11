@@ -6896,6 +6896,62 @@
       "intraDayDue": null,
       "masteredAt": null,
       "nextReview": "2026-12-11T17:47:19.981Z"
+    },
+    {
+      "id": 1797011646165.6992,
+      "type": "standard",
+      "front": "być wprawnym / umiejętnym",
+      "back": "능숙하다",
+      "exampleSentence": "능숙하게도 변신했어요 / przeobraziłeś się umiejętnie",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:54:06.165Z"
+    },
+    {
+      "id": 1797011663384.2344,
+      "type": "standard",
+      "front": "być interesującym",
+      "back": "흥미롭다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:54:23.384Z"
+    },
+    {
+      "id": 1797011678056.077,
+      "type": "standard",
+      "front": "być właściwym / odpowiednim",
+      "back": "적절하다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:54:38.056Z"
+    },
+    {
+      "id": 1797011696195.167,
+      "type": "standard",
+      "front": "być komfortowym, przyjemnym (o miejscu / powietrzu)",
+      "back": "쾌적하다",
+      "exampleSentence": "",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:54:56.195Z"
     }
   ],
   "grammarFlashcards": [
