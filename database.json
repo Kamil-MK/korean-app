@@ -6477,13 +6477,13 @@
       "note": "",
       "front": "film byl straszny, wiec w trakcie wylaczylem TV",
       "back": "중간에",
-      "rep": 0,
-      "interval": 0,
+      "rep": 1,
+      "interval": 1,
       "ef": 2.5,
-      "learningStep": 1,
-      "intraDayDue": 1796919282054,
+      "learningStep": 2,
+      "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-09T23:00:00.000Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1795962926781.5374,
@@ -9425,8 +9425,8 @@
       "again": 7,
       "hard": 0,
       "good": 3,
-      "easy": 18,
-      "completedAll": false,
+      "easy": 19,
+      "completedAll": true,
       "newCardsDone": 0,
       "newGrammarDone": 0,
       "practicedMistakes": []
@@ -9828,6 +9828,24 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-10T23:00:00.000Z"
+      },
+      {
+        "id": 1795300758222.4326,
+        "type": "cloze",
+        "parentId": "cloze_1795300758222_cza15",
+        "clozeIndex": 0,
+        "rawSentence": "영화는 무서워서 {{중간에|w trakcie::중간에}} TV를 껐어요",
+        "fullTranslation": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "note": "",
+        "front": "film byl straszny, wiec w trakcie wylaczylem TV",
+        "back": "중간에",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 1,
+        "intraDayDue": 1796919282054,
+        "masteredAt": null,
+        "nextReview": "2026-12-09T23:00:00.000Z"
       }
     ]
   }
