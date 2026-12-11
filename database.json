@@ -6868,6 +6868,34 @@
       "intraDayDue": null,
       "masteredAt": null,
       "nextReview": "2026-12-11T17:45:57.702Z"
+    },
+    {
+      "id": 1797011212351.6697,
+      "type": "standard",
+      "front": "wyburzać (w kontekście budynku)",
+      "back": "부수다",
+      "exampleSentence": "오래된 건물을 부수었어요",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:46:52.351Z"
+    },
+    {
+      "id": 1797011239981.8513,
+      "type": "standard",
+      "front": "zmierzać",
+      "back": "향하다",
+      "exampleSentence": "기차가 서울로 향하고 있어요 / pociąg zmierza w kierunku Seulu",
+      "rep": 0,
+      "interval": 0,
+      "ef": 2.5,
+      "learningStep": 0,
+      "intraDayDue": null,
+      "masteredAt": null,
+      "nextReview": "2026-12-11T17:47:19.981Z"
     }
   ],
   "grammarFlashcards": [
