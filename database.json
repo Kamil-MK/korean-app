@@ -6638,26 +6638,26 @@
       "back": "발견하다",
       "exampleSentence": "길에서 지갑을 발견했어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:34:48.000Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1797010554887.3088,
       "type": "standard",
       "front": "Działać / Funkcjonować (o sprzęcie)",
-      "back": "작동하",
+      "back": "작동하다",
       "exampleSentence": "컴퓨터가 갑자기 작동하지 않아요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:35:54.887Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1797010594622.358,
@@ -6666,12 +6666,12 @@
       "back": "실행하다",
       "exampleSentence": "이 앱을 실행해 보세요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:36:34.622Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1797010634330.848,
@@ -6680,12 +6680,12 @@
       "back": "감지하다",
       "exampleSentence": "센서가 움직임을 감지했어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:37:14.330Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1797010654978.2854,
@@ -6694,12 +6694,12 @@
       "back": "움직음",
       "exampleSentence": "센서가 움직임을 감지했어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:37:34.978Z"
+      "nextReview": "2026-12-11T23:00:00.000Z"
     },
     {
       "id": 1797010683941.9546,
@@ -10024,12 +10024,12 @@
       "practicedMistakes": []
     },
     "2026-12-11": {
-      "again": 7,
+      "again": 12,
       "hard": 0,
       "good": 3,
       "easy": 19,
-      "completedAll": false,
-      "newCardsDone": 0,
+      "completedAll": true,
+      "newCardsDone": 5,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -10130,6 +10130,76 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-10T23:00:00.000Z"
+      },
+      {
+        "id": 1797010488000.983,
+        "type": "standard",
+        "front": "odkryć coś",
+        "back": "발견하다",
+        "exampleSentence": "길에서 지갑을 발견했어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:34:48.000Z"
+      },
+      {
+        "id": 1797010554887.3088,
+        "type": "standard",
+        "front": "Działać / Funkcjonować (o sprzęcie)",
+        "back": "작동하",
+        "exampleSentence": "컴퓨터가 갑자기 작동하지 않아요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:35:54.887Z"
+      },
+      {
+        "id": 1797010594622.358,
+        "type": "standard",
+        "front": "Uruchamiać (np. appkę)",
+        "back": "실행하다",
+        "exampleSentence": "이 앱을 실행해 보세요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:36:34.622Z"
+      },
+      {
+        "id": 1797010634330.848,
+        "type": "standard",
+        "front": "wykryć (np. ruch)",
+        "back": "감지하다",
+        "exampleSentence": "센서가 움직임을 감지했어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:37:14.330Z"
+      },
+      {
+        "id": 1797010654978.2854,
+        "type": "standard",
+        "front": "ruch (w rozumieniu movement)",
+        "back": "움직음",
+        "exampleSentence": "센서가 움직임을 감지했어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:37:34.978Z"
       }
     ],
     "hard": [],
