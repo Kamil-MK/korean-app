@@ -6712,13 +6712,13 @@
       "front": "podnieść coś",
       "back": "줍다",
       "exampleSentence": "바닥에 떨어진 동전을 주웠어요",
-      "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "rep": 1,
+      "interval": 5,
+      "ef": 2.6,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:38:03.941Z"
+      "nextReview": "2026-12-19T23:00:00.000Z"
     },
     {
       "id": 1797010708213.5854,
@@ -6727,12 +6727,12 @@
       "back": "붙이다",
       "exampleSentence": "벽에 포스터를 붙였어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:38:28.213Z"
+      "nextReview": "2026-12-15T23:00:00.000Z"
     },
     {
       "id": 1797010734430.7349,
@@ -6741,12 +6741,12 @@
       "back": "숨다",
       "exampleSentence": "고양이가 침대 밑에 숨었어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:38:54.430Z"
+      "nextReview": "2026-12-15T23:00:00.000Z"
     },
     {
       "id": 1797010766796.995,
@@ -6755,12 +6755,12 @@
       "back": "감추다",
       "exampleSentence": "슬픈 마음을 감추고 웃었어요",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:39:26.796Z"
+      "nextReview": "2026-12-15T23:00:00.000Z"
     },
     {
       "id": 1797010802075.5408,
@@ -6769,12 +6769,12 @@
       "back": "지키다",
       "exampleSentence": "약속을 꼭 지킬게요 / Na pewno dotrzymam obietnicy",
       "rep": 0,
-      "interval": 0,
-      "ef": 2.5,
+      "interval": 1,
+      "ef": 1.7000000000000002,
       "learningStep": 0,
       "intraDayDue": null,
       "masteredAt": null,
-      "nextReview": "2026-12-11T17:40:02.075Z"
+      "nextReview": "2026-12-15T23:00:00.000Z"
     },
     {
       "id": 1797010848891.181,
@@ -10069,12 +10069,12 @@
       "practicedMistakes": []
     },
     "2026-12-15": {
-      "again": 18,
+      "again": 22,
       "hard": 1,
       "good": 3,
-      "easy": 35,
-      "completedAll": false,
-      "newCardsDone": 0,
+      "easy": 36,
+      "completedAll": true,
+      "newCardsDone": 5,
       "newGrammarDone": 0,
       "practicedMistakes": []
     }
@@ -10333,6 +10333,62 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-11T23:00:00.000Z"
+      },
+      {
+        "id": 1797010708213.5854,
+        "type": "standard",
+        "front": "przykleić coś",
+        "back": "붙이다",
+        "exampleSentence": "벽에 포스터를 붙였어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:38:28.213Z"
+      },
+      {
+        "id": 1797010734430.7349,
+        "type": "standard",
+        "front": "schować się",
+        "back": "숨다",
+        "exampleSentence": "고양이가 침대 밑에 숨었어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:38:54.430Z"
+      },
+      {
+        "id": 1797010766796.995,
+        "type": "standard",
+        "front": "ukryć",
+        "back": "감추다",
+        "exampleSentence": "슬픈 마음을 감추고 웃었어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:39:26.796Z"
+      },
+      {
+        "id": 1797010802075.5408,
+        "type": "standard",
+        "front": "Dotrzymać",
+        "back": "지키다",
+        "exampleSentence": "약속을 꼭 지킬게요 / Na pewno dotrzymam obietnicy",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:40:02.075Z"
       }
     ],
     "hard": [
@@ -10892,6 +10948,20 @@
         "intraDayDue": null,
         "masteredAt": null,
         "nextReview": "2026-12-13T23:00:00.000Z"
+      },
+      {
+        "id": 1797010683941.9546,
+        "type": "standard",
+        "front": "podnieść coś",
+        "back": "줍다",
+        "exampleSentence": "바닥에 떨어진 동전을 주웠어요",
+        "rep": 0,
+        "interval": 0,
+        "ef": 2.5,
+        "learningStep": 0,
+        "intraDayDue": null,
+        "masteredAt": null,
+        "nextReview": "2026-12-11T17:38:03.941Z"
       }
     ]
   }
