@@ -475,25 +475,27 @@
             </div>
             
             <div class="card">
-                <h3>Synchronizacja (Cloud Sync)</h3>
-                <p class="hint" style="font-size: 13px;">Podaj wygenerowany PAT, aby nadpisywać bazę na GitHubie.</p>
-                <input type="password" id="gh-token" placeholder="GitHub PAT Token (ghp_...)">
-                <input type="text" id="gh-user" placeholder="Nazwa użytkownika GitHub">
-                <input type="text" id="gh-repo" placeholder="Nazwa repozytorium (np. korean-app)">
-                
-                <div class="mt-3 mb-3">
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; color: var(--text-dark);">
-                        <input type="checkbox" id="auto-sync" style="width: 20px; height: 20px; margin: 0; accent-color: var(--primary);">
-                        <b>Automatyczna synchronizacja w tle</b>
-                    </label>
+                <h3>Konto i Chmura (Firebase)</h3>
+                <div id="auth-logged-out">
+                    <p class="hint" style="font-size: 13px;">Zaloguj się, aby bezpiecznie synchronizować swoje fiszki, gramatykę i dziennik nauki między urządzeniami.</p>
+                    <button type="button" class="btn btn-primary w-100 mb-3" onclick="window.firebaseSync?.loginWithGoogle()">Zaloguj się przez Google</button>
+                    <input type="email" id="auth-email" placeholder="Adres e-mail">
+                    <input type="password" id="auth-password" placeholder="Hasło (min. 6 znaków)">
+                    <div class="flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline" style="flex:1;" onclick="window.firebaseSync?.loginWithEmail()">Zaloguj e-mailem</button>
+                        <button type="button" class="btn btn-outline" style="flex:1;" onclick="window.firebaseSync?.registerWithEmail()">Załóż konto</button>
+                    </div>
                 </div>
 
-                <div class="flex-wrap gap-2 mt-2">
-                    <button class="btn btn-success w-100" onclick="syncToGitHub()">☁️ Wymuś wysłanie na GitHuba</button>
-                    <button class="btn btn-outline w-100" onclick="syncFromGitHub()">⬇️ Pobierz stan z GitHuba</button>
+                <div id="auth-logged-in" class="hidden">
+                    <p class="mb-2" style="font-size: 14px;">Zalogowano jako: <strong id="auth-user-email">-</strong></p>
+                    <div class="flex-wrap gap-2">
+                        <button type="button" class="btn btn-success" style="flex:1;" onclick="window.firebaseSync?.syncNow()">☁️ Synchronizuj teraz</button>
+                        <button type="button" class="btn btn-outline" style="flex:1;" onclick="window.firebaseSync?.logout()">Wyloguj się</button>
+                    </div>
                 </div>
-                <div id="sync-loader" class="loader mt-3"></div>
-                <p id="sync-msg" class="text-center mt-2" style="font-weight: 600;"></p>
+
+                <p id="firebase-sync-status" class="hint mt-2" style="margin-bottom:0; font-weight:600;"></p>
             </div>
 
             <div class="card">
@@ -670,6 +672,7 @@
     </nav>
 
     <script src="app.js"></script>
+    <script type="module" src="firebase-sync.js"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
