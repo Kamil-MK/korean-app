@@ -298,23 +298,12 @@ function escapeHtml(str) {
         .replace(/'/g, "&#039;");
 }
 
-function encodeBase64Unicode(str) {
-    return btoa(unescape(encodeURIComponent(str)));
-}
-
-function decodeBase64Unicode(str) {
-    return decodeURIComponent(escape(atob(str)));
-}
 
 // ==========================================
 // 2. STAN GLOBALNY APLIKACJI (appState)
 // ==========================================
 let appState = {
     apiKey: DEFAULT_API_KEY,
-    ghToken: "",
-    ghUser: "",
-    ghRepo: "",
-    autoSync: false,
     dailyLimit: 5,
     settings: {
         hardMode: false
@@ -609,7 +598,7 @@ function loadState() {
                         }
                     });
                     ensureDataStructures();
-                    saveState();
+                    saveState(true);
                     renderGrammarTab();
                     updateActivityStats();
                 }
@@ -627,7 +616,7 @@ function loadState() {
             good: [],
             easy: []
         };
-        saveState();
+        saveState(true);
     } else {
         if (!appState.history[today]) {
             appState.history[today] = {
@@ -658,11 +647,11 @@ function loadState() {
             hist.hard = sess.hard?.length || 0;
             hist.good = sess.good?.length || 0;
             hist.easy = sess.easy?.length || 0;
-            saveState();
+            saveState(true);
         }
     }
 
-    saveState();
+    saveState(true);
     updateSettingsUI();
     renderWordsTable();
     renderRecentStories();
@@ -673,11 +662,30 @@ function loadState() {
     refreshStudySession();
 }
 
-function saveState() {
+function saveState(skipCloud = false) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!skipCloud && window.firebaseSync) {
+            window.firebaseSync.scheduleCloudSave();
+        }
     } catch (err) {
         console.error("Błąd zapisu stanu do localStorage:", err);
+    }
+}
+
+function refreshAllViewsAfterSync() {
+    updateSettingsUI();
+    renderWordsTable();
+    renderRecentStories();
+    renderDeckList();
+    updateGrammarWidget();
+    renderGrammarTab();
+    updateActivityStats();
+    refreshStudySession();
+
+    const previewEl = document.getElementById('calendar-day-preview');
+    if (previewEl && !previewEl.classList.contains('hidden') && typeof selectedJournalDate === 'string') {
+        renderCalendarDayPreview(selectedJournalDate);
     }
 }
 
@@ -733,221 +741,14 @@ function setupNavigation() {
 }
 
 // ==========================================
-// 5. GITHUB CLOUD SYNC (Z ZABEZPIECZENIEM 64 KB KEEPALIVE) & BACKUP
+// 5. LOKALNA KOPIA ZAPASOWA (JSON + daily_study_log) ORAZ CSV
 // ==========================================
-function buildSafeStateForCloud() {
-    return {
-        dailyLimit: appState.dailyLimit,
-        autoSync: appState.autoSync || false,
-        settings: appState.settings || { hardMode: false },
-        stats: appState.stats || { storiesReadCount: 0, totalWordsRead: 0 },
-        words: appState.words || [],
-        flashcards: appState.flashcards || [],
-        grammarFlashcards: appState.grammarFlashcards || [],
-        grammarProductionCards: appState.grammarProductionCards || [],
-        library: appState.library || [],
-        grammarTree: appState.grammarTree || [],
-        history: appState.history || {},
-        sessionStats: appState.sessionStats || {
-            date: getLocalToday(),
-            again: [],
-            hard: [],
-            good: [],
-            easy: []
-        }
-    };
-}
-
-async function silentSyncToGitHub() {
-    if (!appState.autoSync || !appState.ghToken || !appState.ghUser || !appState.ghRepo) {
-        return;
-    }
-
-    const url = `https://api.github.com/repos/${appState.ghUser}/${appState.ghRepo}/contents/database.json`;
-    try {
-        let sha = "";
-        const getRes = await fetch(url, {
-            headers: { "Authorization": `token ${appState.ghToken}` }
-        });
-
-        if (getRes.ok) {
-            const getData = await getRes.json();
-            sha = getData.sha;
-        }
-
-        const safeState = buildSafeStateForCloud();
-        const bodyObj = {
-            message: `Auto-sync w tle (${getLocalToday()} ${new Date().toLocaleTimeString('pl-PL')})`,
-            content: encodeBase64Unicode(JSON.stringify(safeState, null, 2))
-        };
-        if (sha) {
-            bodyObj.sha = sha;
-        }
-
-        const bodyStr = JSON.stringify(bodyObj);
-        const fetchOptions = {
-            method: 'PUT',
-            headers: {
-                "Authorization": `token ${appState.ghToken}`,
-                "Content-Type": "application/json"
-            },
-            body: bodyStr
-        };
-
-        if (bodyStr.length < 60000) {
-            fetchOptions.keepalive = true;
-        }
-
-        await fetch(url, fetchOptions);
-
-        const msg = document.getElementById('sync-msg');
-        if (msg) {
-            msg.textContent = "⏱️ Ostatnia automatyczna kopia zapasowa: " + new Date().toLocaleTimeString('pl-PL');
-            msg.style.color = "var(--text-light)";
-        }
-    } catch (err) {
-        console.error("Auto-sync error:", err);
-    }
-}
-
-async function syncToGitHub() {
-    appState.ghToken = document.getElementById('gh-token').value.trim();
-    appState.ghUser = document.getElementById('gh-user').value.trim();
-    appState.ghRepo = document.getElementById('gh-repo').value.trim();
-    appState.autoSync = document.getElementById('auto-sync').checked;
-    saveState();
-
-    if (!appState.ghToken || !appState.ghUser || !appState.ghRepo) {
-        return alert("Wypełnij najpierw wszystkie 3 pola synchronizacji (Token, Użytkownik, Repozytorium)!");
-    }
-
-    const msg = document.getElementById('sync-msg');
-    const loader = document.getElementById('sync-loader');
-    loader.style.display = 'block';
-    msg.textContent = "Wysyłanie...";
-    msg.style.color = 'var(--text-dark)';
-
-    const url = `https://api.github.com/repos/${appState.ghUser}/${appState.ghRepo}/contents/database.json`;
-    let sha = "";
-
-    try {
-        const getRes = await fetch(url, {
-            headers: { "Authorization": `token ${appState.ghToken}` }
-        });
-        if (getRes.ok) {
-            const getData = await getRes.json();
-            sha = getData.sha;
-        }
-
-        const safeState = buildSafeStateForCloud();
-        const bodyObj = {
-            message: `Zapis postępów z aplikacji (${getLocalToday()})`,
-            content: encodeBase64Unicode(JSON.stringify(safeState, null, 2))
-        };
-        if (sha) {
-            bodyObj.sha = sha;
-        }
-
-        const putRes = await fetch(url, {
-            method: 'PUT',
-            headers: {
-                "Authorization": `token ${appState.ghToken}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(bodyObj)
-        });
-
-        if (putRes.ok) {
-            msg.textContent = "✅ Postępy pomyślnie zapisane w repozytorium GitHub!";
-            msg.style.color = "var(--success)";
-        } else {
-            const errData = await putRes.json();
-            throw new Error(errData.message || "Błąd zapisu na GitHubie.");
-        }
-    } catch (err) {
-        msg.textContent = `❌ Błąd: ${err.message}`;
-        msg.style.color = "var(--danger)";
-    } finally {
-        loader.style.display = 'none';
-    }
-}
-
-async function syncFromGitHub() {
-    appState.ghToken = document.getElementById('gh-token').value.trim();
-    appState.ghUser = document.getElementById('gh-user').value.trim();
-    appState.ghRepo = document.getElementById('gh-repo').value.trim();
-    saveState();
-
-    if (!appState.ghToken || !appState.ghUser || !appState.ghRepo) {
-        return alert("Wypełnij najpierw wszystkie 3 pola synchronizacji (Token, Użytkownik, Repozytorium)!");
-    }
-
-    const msg = document.getElementById('sync-msg');
-    const loader = document.getElementById('sync-loader');
-    loader.style.display = 'block';
-    msg.textContent = "Pobieranie...";
-    msg.style.color = 'var(--text-dark)';
-
-    const url = `https://api.github.com/repos/${appState.ghUser}/${appState.ghRepo}/contents/database.json`;
-
-    try {
-        const getRes = await fetch(url, {
-            headers: { "Authorization": `token ${appState.ghToken}` }
-        });
-        if (!getRes.ok) {
-            throw new Error("Nie znaleziono pliku database.json w tym repozytorium.");
-        }
-
-        const data = await getRes.json();
-        const jsonStr = decodeBase64Unicode(data.content);
-        const imported = JSON.parse(jsonStr);
-
-        if (imported && Array.isArray(imported.flashcards)) {
-            const currentApiKey = appState.apiKey;
-            const currentGhToken = appState.ghToken;
-            const currentGhUser = appState.ghUser;
-            const currentGhRepo = appState.ghRepo;
-
-            appState = {
-                ...appState,
-                ...imported,
-                apiKey: currentApiKey,
-                ghToken: currentGhToken,
-                ghUser: currentGhUser,
-                ghRepo: currentGhRepo
-            };
-
-            ensureDataStructures();
-            saveState();
-
-            msg.textContent = "✅ Postępy pobrane i zaktualizowane!";
-            msg.style.color = "var(--success)";
-            setTimeout(() => location.reload(), 1200);
-        } else {
-            throw new Error("Pobrany plik database.json ma nieprawidłowy format.");
-        }
-    } catch (err) {
-        msg.textContent = `❌ Błąd: ${err.message}`;
-        msg.style.color = "var(--danger)";
-    } finally {
-        loader.style.display = 'none';
-    }
-}
-
-setInterval(() => {
-    if (document.visibilityState === 'visible') {
-        silentSyncToGitHub();
-    }
-}, 5 * 60 * 1000);
-
-document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-        silentSyncToGitHub();
-    }
-});
-
 function exportData() {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+    const backupPayload = {
+        ...appState,
+        daily_study_log: loadStudyLog()
+    };
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupPayload, null, 2));
     const dl = document.createElement('a');
     dl.setAttribute("href", dataStr);
     dl.setAttribute("download", `korean_fiszki_backup_${getLocalToday()}.json`);
@@ -963,16 +764,22 @@ function importData(event) {
         try {
             const imported = JSON.parse(e.target.result);
             if (imported && Array.isArray(imported.flashcards)) {
+                const importedStudyLog = imported.daily_study_log;
+                const cleanImportedState = { ...imported };
+                delete cleanImportedState.daily_study_log;
+
                 const preservedApiKey = appState.apiKey;
-                const preservedGhToken = appState.ghToken;
-                appState = { ...appState, ...imported };
+                appState = { ...appState, ...cleanImportedState };
                 if (!appState.apiKey && preservedApiKey) appState.apiKey = preservedApiKey;
-                if (!appState.ghToken && preservedGhToken) appState.ghToken = preservedGhToken;
+
+                if (importedStudyLog && typeof importedStudyLog === 'object' && !Array.isArray(importedStudyLog)) {
+                    saveStudyLog(importedStudyLog);
+                }
 
                 ensureDataStructures();
                 saveState();
-                alert("Pomyślnie wgrano kopię zapasową JSON!");
-                location.reload();
+                refreshAllViewsAfterSync();
+                alert("Pomyślnie wgrano kopię zapasową JSON (wraz z Dziennikiem nauki)!");
             } else {
                 alert("Nieprawidłowy format pliku JSON z postępami.");
             }
@@ -1088,28 +895,17 @@ function importCSV(event) {
 // ==========================================
 function updateSettingsUI() {
     const apiKeyInput = document.getElementById('api-key');
-    const ghTokenInput = document.getElementById('gh-token');
-    const ghUserInput = document.getElementById('gh-user');
-    const ghRepoInput = document.getElementById('gh-repo');
-    const autoSyncCheck = document.getElementById('auto-sync');
     const dailyLimitInput = document.getElementById('daily-limit');
     const hardModeToggle = document.getElementById('hard-mode-setting');
 
     if (apiKeyInput) apiKeyInput.value = appState.apiKey || "";
-    if (ghTokenInput) ghTokenInput.value = appState.ghToken || "";
-    if (ghUserInput) ghUserInput.value = appState.ghUser || "";
-    if (ghRepoInput) ghRepoInput.value = appState.ghRepo || "";
-    if (autoSyncCheck) autoSyncCheck.checked = Boolean(appState.autoSync);
     if (dailyLimitInput) dailyLimitInput.value = appState.dailyLimit || 5;
     if (hardModeToggle) hardModeToggle.checked = Boolean(appState.settings && appState.settings.hardMode);
 }
 
 function saveSettings() {
-    appState.apiKey = document.getElementById('api-key').value.trim();
-    appState.ghToken = document.getElementById('gh-token').value.trim();
-    appState.ghUser = document.getElementById('gh-user').value.trim();
-    appState.ghRepo = document.getElementById('gh-repo').value.trim();
-    appState.autoSync = document.getElementById('auto-sync').checked;
+    const apiKeyInput = document.getElementById('api-key');
+    if (apiKeyInput) appState.apiKey = apiKeyInput.value.trim();
 
     if (!appState.settings) appState.settings = {};
     const hardModeToggle = document.getElementById('hard-mode-setting');
@@ -1117,9 +913,12 @@ function saveSettings() {
         appState.settings.hardMode = hardModeToggle.checked;
     }
 
-    const lim = parseInt(document.getElementById('daily-limit').value, 10);
-    if (lim > 0) {
-        appState.dailyLimit = lim;
+    const dailyLimitInput = document.getElementById('daily-limit');
+    if (dailyLimitInput) {
+        const lim = parseInt(dailyLimitInput.value, 10);
+        if (lim > 0) {
+            appState.dailyLimit = lim;
+        }
     }
 
     saveState();
@@ -1130,7 +929,7 @@ function saveSettings() {
 function deleteApiKey() {
     appState.apiKey = DEFAULT_API_KEY;
     updateSettingsUI();
-    saveState();
+    saveState(true);
     alert("Klucz API został usunięty z pamięci lokalnej.");
 }
 
@@ -4076,9 +3875,12 @@ function loadStudyLog() {
     }
 }
 
-function saveStudyLog(logObj) {
+function saveStudyLog(logObj, skipCloud = false) {
     try {
         localStorage.setItem(STUDY_LOG_KEY, JSON.stringify(logObj));
+        if (!skipCloud && window.firebaseSync) {
+            window.firebaseSync.scheduleCloudSave();
+        }
     } catch (e) {
         console.error("Błąd zapisu daily_study_log:", e);
     }
@@ -5026,8 +4828,17 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ==========================================
-// 17. START APLIKACJI I NASŁUCHIWANIE KLAWISZY
+// 17. MOSTEK DLA FIREBASE-SYNC.JS ORAZ START APLIKACJI
 // ==========================================
+window.__getAppState = () => appState;
+window.__setAppState = (nextState) => { appState = nextState; };
+window.loadStudyLog = loadStudyLog;
+window.saveStudyLog = saveStudyLog;
+window.ensureDataStructures = ensureDataStructures;
+window.saveState = saveState;
+window.getLocalToday = getLocalToday;
+window.refreshAllViewsAfterSync = refreshAllViewsAfterSync;
+
 window.addEventListener('DOMContentLoaded', () => {
     setupNavigation();
     loadState();
