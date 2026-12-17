@@ -1,11 +1,12 @@
-const CACHE_NAME = 'korean-app-v23';
+const CACHE_NAME = 'korean-app-v24';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
-  './grammar.json'
+  './grammar.json',
+  './firebase-sync.js'
 ];
 
 self.addEventListener('install', (event) => {
