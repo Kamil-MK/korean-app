@@ -52,15 +52,18 @@ function updateAuthUI(user) {
   const loggedOutBox = document.getElementById("auth-logged-out");
   const loggedInBox = document.getElementById("auth-logged-in");
   const emailLabel = document.getElementById("auth-user-email");
+  const guestBanner = document.getElementById("guest-login-banner");
 
   if (user) {
     if (loggedOutBox) loggedOutBox.classList.add("hidden");
     if (loggedInBox) loggedInBox.classList.remove("hidden");
     if (emailLabel) emailLabel.textContent = user.email || user.displayName || user.uid;
+    if (guestBanner) guestBanner.classList.add("hidden");
   } else {
     if (loggedInBox) loggedInBox.classList.add("hidden");
     if (loggedOutBox) loggedOutBox.classList.remove("hidden");
     if (emailLabel) emailLabel.textContent = "";
+    if (guestBanner) guestBanner.classList.remove("hidden");
     setSyncStatus("Tryb lokalny (zaloguj się, aby synchronizować w chmurze).");
   }
 }
@@ -144,16 +147,15 @@ async function pullFromCloud(user) {
       }
 
       if (data.dailyStudyLog && typeof window.saveStudyLog === "function") {
-        window.saveStudyLog(data.dailyStudyLog, true); // true = nie wywołuj ponownego zapisu do chmury
+        window.saveStudyLog(data.dailyStudyLog, true);
       }
 
       if (typeof window.ensureDataStructures === "function") window.ensureDataStructures();
-      if (typeof window.saveState === "function") window.saveState(true); // true = tylko lokalnie
+      if (typeof window.saveState === "function") window.saveState(true);
       if (typeof window.refreshAllViewsAfterSync === "function") window.refreshAllViewsAfterSync();
 
       setSyncStatus(`Dane konta wczytane (${new Date().toLocaleTimeString("pl-PL")})`, "var(--success)");
     } else {
-      // Nowe konto w chmurze: zapisz bieżący stan lokalny jako punkt startowy
       isHydratingFromCloud = false;
       await pushToCloudNow();
       return;
