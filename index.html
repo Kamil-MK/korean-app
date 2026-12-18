@@ -362,6 +362,10 @@
 
             <!-- PODZAKŁADKA 1: SESJA SRS (wyłącznie aktywna powtórka) -->
             <div id="fiszki-study-container">
+                <div id="study-deck-bar" class="study-deck-bar hidden mb-3">
+                    <label for="study-deck-select" class="study-deck-label">Talia:</label>
+                    <select id="study-deck-select" class="deck-select deck-select-sm" onchange="setStudyDeckFilter(this.value)"></select>
+                </div>
                 <div class="mb-3">
                     <div id="session-progress" class="session-progress" onclick="openStatsModal()">
                         <div class="progress-bar again" id="prog-again" style="width: 0%"></div>
@@ -463,6 +467,14 @@
                         <button class="btn btn-outline btn-sm" style="border-color: #7C3AED; color: #7C3AED;" onclick="document.getElementById('import-csv-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import .csv</button>
                     </div>
 
+                    <div class="decks-bar-wrapper mb-3">
+                        <div class="flex-between mb-2">
+                            <span class="field-label" style="margin:0;">Talie tematyczne</span>
+                            <button type="button" class="btn-tool-cloze" onclick="createNewDeckPrompt()">+ Nowa talia</button>
+                        </div>
+                        <div id="deck-selector-pills" class="filter-pills"></div>
+                    </div>
+
                     <div id="deck-list-container">
                         <input type="search" id="searchFlashcards" placeholder="🔍 Szukaj (polski, koreański, zdanie)..." oninput="renderDeckList()">
                         
@@ -561,6 +573,17 @@
                 <button type="button" id="seg-btn-cloze" class="seg-btn" onclick="switchEditorMode('cloze')">Zdanie Cloze</button>
             </div>
 
+            <!-- Wybór talii -->
+            <div id="editor-deck-row" class="mb-3">
+                <div class="flex-between mb-1">
+                    <label for="edit-card-deck" class="field-label" style="margin:0;">Talia</label>
+                    <button type="button" class="btn-tool-cloze" onclick="createNewDeckPrompt(true)">+ Nowa talia</button>
+                </div>
+                <select id="edit-card-deck" class="deck-select"></select>
+            </div>
+
+            <div id="modal-card-feedback" class="modal-card-feedback hidden mb-3"></div>
+
             <!-- WIDOK 1: FISZKA KLASYCZNA -->
             <div id="editor-view-standard">
                 <label class="field-label">Awers (Polski - Hasło)</label>
@@ -597,7 +620,7 @@
             </div>
 
             <div class="flex-between mt-3 gap-2">
-                <button class="btn btn-outline w-100" onclick="closeModal('modal-card-editor')">Anuluj</button>
+                <button id="btn-modal-card-cancel" class="btn btn-outline w-100" onclick="closeModal('modal-card-editor')">Zamknij</button>
                 <button class="btn btn-primary w-100" onclick="saveCardFromModal()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Zapisz</button>
             </div>
         </div>
