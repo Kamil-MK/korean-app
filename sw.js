@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hahangugeo-v27';
+const CACHE_NAME = 'hahangugeo-v28';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,12 +6,21 @@ const ASSETS_TO_CACHE = [
   './app.js',
   './firebase-sync.js',
   './manifest.json',
-  './grammar.json'
+  './grammar.json',
+  './icon-192.png',
+  './assets/mascots/haha-listening.png',
+  './assets/mascots/haha-reading.png',
+  './assets/mascots/haha-journaling.png',
+  './assets/mascots/haha-teacher.png',
+  './assets/mascots/haha-surprised.png',
+  './assets/mascots/haha-celebrate.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS_TO_CACHE.map((url) => cache.add(url)))
+    )
   );
   self.skipWaiting();
 });
