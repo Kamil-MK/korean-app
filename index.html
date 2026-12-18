@@ -3,14 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Korean SRS & AI Reader</title>
+    <title>HaHangugeo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Crect x='26' y='11' width='12' height='5' rx='2.5' fill='%230F172A'/%3E%3Crect x='15' y='19' width='34' height='6' rx='3' fill='%230F172A'/%3E%3Ccircle cx='32' cy='41' r='14' fill='%230F172A'/%3E%3Ccircle cx='27' cy='38' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='37' cy='38' r='2' fill='%23FFFFFF'/%3E%3Cpath d='M26 44 Q32 50 38 44' stroke='%23FBBF24' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json?v=6">
-    <meta name="theme-color" content="#4F46E5">
+    <link rel="manifest" href="manifest.json?v=7">
+    <meta name="theme-color" content="#2563EB">
 </head>
 <body>
 
     <main class="app-container">
+        <div class="brand-topbar">
+            <div class="brand-logo-wrap">
+                <span class="brand-mascot" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="32" height="32">
+                        <rect width="64" height="64" rx="16" fill="#2563EB"/>
+                        <rect x="26" y="11" width="12" height="5" rx="2.5" fill="#0F172A"/>
+                        <rect x="15" y="19" width="34" height="6" rx="3" fill="#0F172A"/>
+                        <circle cx="32" cy="41" r="14" fill="#0F172A"/>
+                        <circle cx="27" cy="38" r="2" fill="#FFFFFF"/>
+                        <circle cx="37" cy="38" r="2" fill="#FFFFFF"/>
+                        <path d="M26 44 Q32 50 38 44" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </span>
+                <span class="brand-wordmark">Ha<span class="brand-accent">Hangugeo</span></span>
+            </div>
+            <span class="brand-tagline">Radosny koreański</span>
+        </div>
         
         <!-- ZAKŁADKA 1: AKTYWNOŚĆ (DASHBOARD KAPITAŁU WIEDZY) -->
         <section id="tab-aktywnosc" class="tab-content">
@@ -438,7 +456,7 @@
                     <div class="flex-wrap gap-2 mb-3">
                         <button class="btn btn-outline btn-sm" onclick="exportCSV()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Eksport .csv</button>
                         <input type="file" id="import-csv-file" style="position: absolute; left: -9999px; opacity: 0;" accept=".csv,.txt,*/*" onchange="importCSV(event)">
-                        <button class="btn btn-outline btn-sm" style="border-color: #8B5CF6; color: #8B5CF6;" onclick="document.getElementById('import-csv-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import .csv</button>
+                        <button class="btn btn-outline btn-sm" style="border-color: #7C3AED; color: #7C3AED;" onclick="document.getElementById('import-csv-file').click()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> Import .csv</button>
                     </div>
 
                     <div id="deck-list-container">
