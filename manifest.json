@@ -1,11 +1,11 @@
 {
-  "name": "Korean SRS & AI Reader",
-  "short_name": "Korean SRS",
-  "description": "Aplikacja do nauki języka koreańskiego z systemem SRS i czytelnią AI",
+  "name": "HaHangugeo",
+  "short_name": "HaHangugeo",
+  "description": "Radosna nauka języka koreańskiego — fiszki, zdania Cloze, gramatyka i Czytelnia",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#4F46E5",
+  "background_color": "#F4F7FB",
+  "theme_color": "#2563EB",
   "icons": [
     {
       "src": "icon-192.png",
