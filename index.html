@@ -13,7 +13,7 @@
 
     <main class="app-container">
         <div class="brand-topbar">
-            <div class="brand-logo-wrap">
+            <div class="brand-logo-wrap" id="brand-logo-trigger" onclick="handleBrandLogoTap()" style="cursor:pointer;">
                 <span class="brand-mascot" aria-hidden="true">
                     <svg viewBox="0 0 64 64" width="32" height="32">
                         <rect width="64" height="64" rx="16" fill="#2563EB"/>
@@ -27,7 +27,11 @@
                 </span>
                 <span class="brand-wordmark">Ha<span class="brand-accent">Hangugeo</span></span>
             </div>
-        
+        </div>
+
+        <div id="guest-login-banner" class="guest-login-banner hidden">
+            <span class="guest-banner-text">Zaloguj się, aby zapisywać postępy w chmurze</span>
+            <button type="button" class="btn btn-primary btn-sm guest-banner-btn" onclick="goToLogin()">Zaloguj się</button>
         </div>
         
         <!-- ZAKŁADKA 1: AKTYWNOŚĆ (DASHBOARD KAPITAŁU WIEDZY) -->
@@ -208,7 +212,7 @@
             <!-- PODZAKŁADKA: TEKSTY -->
             <div id="czytelnia-reader-container">
                 <div class="flex-between mb-3">
-                    <h3 id="reader-section-heading" style="margin:0;">Generator AI</h3>
+                    <h3 id="reader-section-heading" style="margin:0;">Nowy tekst</h3>
                     <button id="btn-toggle-library" class="btn btn-outline btn-sm" onclick="toggleLibrary()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg> Biblioteka</button>
                 </div>
 
@@ -222,7 +226,7 @@
                         <textarea id="custom-text" rows="5" placeholder="Wklej własny tekst po koreańsku..."></textarea>
                         <div class="btn-group">
                             <button class="btn btn-primary" onclick="startReadingCustom()">START - Czytaj tekst</button>
-                            <button class="btn btn-ai" onclick="generateAIStory()">Generuj historię AI (Gemini)</button>
+                            <button class="btn btn-ai ai-feature" onclick="generateAIStory()">Generuj historię AI (Gemini)</button>
                         </div>
                         <div id="ai-loader" class="loader"></div>
                         <p id="ai-error" class="error-msg"></p>
@@ -264,7 +268,7 @@
                         <span id="words-inbox-count" class="badge">0</span>
                     </div>
                     <p class="hint">Przejrzyj wyłapane słówka w kontekście zdania, doprecyzuj formę słownikową i utwórz fiszkę klasyczną lub Cloze.</p>
-                    <button type="button" id="btn-batch-ai-inbox" class="btn btn-ai w-100 mb-3" onclick="batchTranslateInboxWithAI()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Uzupełnij wszystkie przez AI</button>
+                    <button type="button" id="btn-batch-ai-inbox" class="btn btn-ai ai-feature w-100 mb-3" onclick="batchTranslateInboxWithAI()"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Uzupełnij wszystkie przez AI</button>
                     <div id="words-inbox-list" class="words-inbox-list mt-2"></div>
                 </div>
             </div>
@@ -492,7 +496,7 @@
                 <button class="btn btn-primary w-100 mt-2" onclick="saveSettings()">Zapisz tryb</button>
             </div>
             
-            <div class="card">
+            <div class="card" id="firebase-auth-card">
                 <h3>Konto i Chmura (Firebase)</h3>
                 <div id="auth-logged-out">
                     <p class="hint" style="font-size: 13px;">Zaloguj się, aby bezpiecznie synchronizować swoje fiszki, gramatykę i dziennik nauki między urządzeniami.</p>
@@ -516,7 +520,7 @@
                 <p id="firebase-sync-status" class="hint mt-2" style="margin-bottom:0; font-weight:600;"></p>
             </div>
 
-            <div class="card">
+            <div class="card ai-feature">
                 <h3>Klucz Gemini API</h3>
                 <input type="password" id="api-key" placeholder="Wprowadź klucz API">
                 <div class="flex-wrap gap-2">
@@ -622,7 +626,7 @@
                 <button id="g-stat-2" class="btn btn-outline btn-sm status-btn-2" onclick="setGrammarStatus(2)">Dobrze</button>
             </div>
 
-            <div class="flex-between gap-2 mb-3">
+            <div class="flex-between gap-2 mb-3 ai-feature">
                 <button class="btn btn-ai w-100 btn-sm" onclick="explainGrammarWithGemini()">✨ Wyjaśnij z Gemini</button>
                 <button id="g-force-btn" class="btn btn-outline w-100 btn-sm" onclick="toggleForceGrammar()">Użyj w historii AI</button>
             </div>
