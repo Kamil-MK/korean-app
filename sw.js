@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hahangugeo-v26';
+const CACHE_NAME = 'hahangugeo-v27';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
