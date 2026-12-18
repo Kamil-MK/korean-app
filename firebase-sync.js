@@ -78,6 +78,7 @@ function buildCloudPayload(user) {
     settings: state.settings || { hardMode: false },
     stats: state.stats || { storiesReadCount: 0, totalWordsRead: 0 },
     words: state.words || [],
+    decks: state.decks || [{ id: 'default', name: 'Ogólna' }],
     flashcards: state.flashcards || [],
     grammarFlashcards: state.grammarFlashcards || [],
     grammarProductionCards: state.grammarProductionCards || [],
