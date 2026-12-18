@@ -1,11 +1,11 @@
 {
   "name": "HaHangugeo",
   "short_name": "HaHangugeo",
-  "description": "Radosna nauka języka koreańskiego — fiszki, zdania Cloze, gramatyka i Czytelnia",
+  "description": "Radosna nauka języka koreańskiego — fiszki SRS, zdania Cloze, gramatyka i Czytelnia",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F4F7FB",
-  "theme_color": "#2563EB",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FFD400",
   "icons": [
     {
       "src": "icon-192.png",
