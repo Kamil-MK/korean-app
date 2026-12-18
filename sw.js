@@ -1,12 +1,12 @@
-const CACHE_NAME = 'korean-app-v24';
+const CACHE_NAME = 'hahangugeo-v25';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './firebase-sync.js',
   './manifest.json',
-  './grammar.json',
-  './firebase-sync.js'
+  './grammar.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,7 +37,8 @@ self.addEventListener('fetch', (event) => {
     url.includes('api.allorigins.win') ||
     url.includes('firestore.googleapis.com') ||
     url.includes('identitytoolkit.googleapis.com') ||
-    url.includes('securetoken.googleapis.com')
+    url.includes('securetoken.googleapis.com') ||
+    url.includes('gstatic.com/firebasejs')
   ) {
     return;
   }
