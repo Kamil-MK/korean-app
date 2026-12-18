@@ -2269,3 +2269,109 @@ body:not(.ai-enabled) .ai-feature {
     padding: 7px 14px !important;
     font-size: 13px !important;
 }
+
+
+/* ==========================================
+   TALIE FISZEK I CIĄGŁE DODAWANIE W MODALU
+   ========================================== */
+.decks-bar-wrapper {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.deck-pill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.deck-pill-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(15, 23, 42, 0.12);
+    color: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 2px;
+}
+
+.filter-pill.active .deck-pill-delete {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+}
+
+.deck-pill-delete:hover {
+    background: var(--danger) !important;
+    color: #FFFFFF !important;
+}
+
+.deck-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    background: #FFFFFF;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.deck-select:focus {
+    border-color: var(--primary);
+}
+
+.study-deck-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 12px;
+}
+
+.study-deck-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.deck-select-sm {
+    padding: 7px 10px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.deck-badge-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.modal-card-feedback {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 0.2s ease;
+}
