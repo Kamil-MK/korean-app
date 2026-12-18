@@ -299,6 +299,66 @@ function escapeHtml(str) {
 }
 
 
+
+// ==========================================
+// 1B. BRAMKA FUNKCJI AI (TYLKO DLA WŁAŚCICIELA) I PRZEJŚCIE DO LOGOWANIA
+// ==========================================
+const AI_UNLOCK_KEY = "hahangugeo_ai_unlocked";
+let brandTapCount = 0;
+let brandTapTimer = null;
+
+function isAiEnabled() {
+    const unlocked = localStorage.getItem(AI_UNLOCK_KEY) === "1";
+    const hasKey = Boolean(appState && appState.apiKey && appState.apiKey.trim().length > 0);
+    return unlocked || hasKey;
+}
+
+function getReaderDefaultHeading() {
+    return isAiEnabled() ? "Generator AI" : "Nowy tekst";
+}
+
+function applyAiVisibility() {
+    const enabled = isAiEnabled();
+    document.body.classList.toggle('ai-enabled', enabled);
+
+    const heading = document.getElementById('reader-section-heading');
+    const setupView = document.getElementById('reader-setup');
+    if (heading && setupView && !setupView.classList.contains('hidden')) {
+        heading.textContent = getReaderDefaultHeading();
+    }
+}
+
+window.handleBrandLogoTap = function() {
+    brandTapCount++;
+    if (brandTapTimer) clearTimeout(brandTapTimer);
+    brandTapTimer = setTimeout(() => {
+        brandTapCount = 0;
+    }, 2500);
+
+    if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        const currentlyUnlocked = localStorage.getItem(AI_UNLOCK_KEY) === "1";
+        if (currentlyUnlocked) {
+            localStorage.removeItem(AI_UNLOCK_KEY);
+            applyAiVisibility();
+            if (typeof showToast === 'function') showToast("Tryb AI: WYŁĄCZONY");
+        } else {
+            localStorage.setItem(AI_UNLOCK_KEY, "1");
+            applyAiVisibility();
+            if (typeof showToast === 'function') showToast("Tryb AI (Właściciel): WŁĄCZONY");
+        }
+    }
+};
+
+window.goToLogin = function() {
+    const settingsBtn = document.querySelector('.nav-btn[data-target="tab-ustawienia"]');
+    if (settingsBtn) settingsBtn.click();
+    setTimeout(() => {
+        const card = document.getElementById('firebase-auth-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+};
+
 // ==========================================
 // 2. STAN GLOBALNY APLIKACJI (appState)
 // ==========================================
@@ -652,6 +712,7 @@ function loadState() {
     }
 
     saveState(true);
+    applyAiVisibility();
     updateSettingsUI();
     renderWordsTable();
     renderRecentStories();
@@ -674,6 +735,7 @@ function saveState(skipCloud = false) {
 }
 
 function refreshAllViewsAfterSync() {
+    applyAiVisibility();
     updateSettingsUI();
     renderWordsTable();
     renderRecentStories();
@@ -922,12 +984,14 @@ function saveSettings() {
     }
 
     saveState();
+    applyAiVisibility();
     refreshStudySession();
     alert("Ustawienia zostały zapisane.");
 }
 
 function deleteApiKey() {
     appState.apiKey = DEFAULT_API_KEY;
+    applyAiVisibility();
     updateSettingsUI();
     saveState(true);
     alert("Klucz API został usunięty z pamięci lokalnej.");
@@ -1271,7 +1335,7 @@ function closeReader() {
     document.getElementById('reader-view').classList.add('hidden');
     document.getElementById('reader-setup').classList.remove('hidden');
     const heading = document.getElementById('reader-section-heading');
-    if (heading) heading.textContent = "Generator AI";
+    if (heading) heading.textContent = getReaderDefaultHeading();
     renderRecentStories();
 }
 
@@ -1493,7 +1557,7 @@ function renderWordsTable() {
             </div>
             <div class="inbox-row-2">
                 <input type="text" class="inbox-pl-input" value="${escapeHtml(plVal)}" placeholder="Wpisz polskie znaczenie..." onchange="updateInboxWordField('${w.id}', 'custom', this.value)">
-                <button type="button" class="btn-ai-sparkle" title="Przetłumacz w kontekście z Gemini AI" onclick="translateInboxWordWithAI('${w.id}', this)">✨</button>
+                <button type="button" class="btn-ai-sparkle ai-feature" title="Przetłumacz w kontekście z Gemini AI" onclick="translateInboxWordWithAI('${w.id}', this)">✨</button>
             </div>
             <div class="inbox-context-box">${highlightedContext}</div>
             <div class="inbox-row-4">
@@ -1527,7 +1591,7 @@ window.createStandardFromInbox = function(id) {
 
     const plMeaning = (w.custom && w.custom.trim() !== "") ? w.custom.trim() : (w.autoPl || "").trim();
     if (!plMeaning) {
-        return alert("Wpisz najpierw polskie znaczenie (lub kliknij ✨, aby wygenerować je przez Gemini)!");
+        return alert(isAiEnabled() ? "Wpisz najpierw polskie znaczenie (lub kliknij ✨, aby wygenerować je przez Gemini)!" : "Wpisz najpierw polskie znaczenie!");
     }
 
     const targetBack = (w.dictForm && w.dictForm.trim() !== "") ? w.dictForm.trim() : w.ko.trim();
@@ -1586,7 +1650,7 @@ function toggleLibrary() {
     } else {
         libView.classList.add('hidden');
         setupView.classList.remove('hidden');
-        if (heading) heading.textContent = "Generator AI";
+        if (heading) heading.textContent = getReaderDefaultHeading();
         renderRecentStories();
     }
 }
@@ -2133,7 +2197,10 @@ function openGrammarModal(catIndex, itemIndex) {
 function renderGrammarModalBody(item) {
     const body = document.getElementById('grammar-modal-body');
     if (!item.meaning && !item.rule && (!item.examples || item.examples.length === 0)) {
-        body.innerHTML = '<p class="hint text-center mt-3">Brak danych. Kliknij "Wyjaśnij z Gemini", aby pobrać lekcję.</p>';
+        const msg = isAiEnabled()
+            ? 'Brak danych. Kliknij "Wyjaśnij z Gemini", aby pobrać lekcję.'
+            : 'Brak zapisanych notatek dla tej struktury.';
+        body.innerHTML = `<p class="hint text-center mt-3">${msg}</p>`;
         return;
     }
 
