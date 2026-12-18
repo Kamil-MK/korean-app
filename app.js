@@ -373,6 +373,7 @@ let appState = {
         totalWordsRead: 0
     },
     words: [],
+    decks: [{ id: 'default', name: 'Ogólna' }],
     flashcards: [],
     grammarFlashcards: [],
     grammarProductionCards: [],
@@ -394,6 +395,9 @@ let currentStoryText = "";
 let editingCardId = null;
 let editorMode = 'standard'; // 'standard' | 'cloze'
 let currentDeckFilter = 'all'; // 'all' | 'standard' | 'cloze' | 'learning'
+let currentDeckId = 'all'; // 'all' | deck.id (w Bazie fiszek)
+let studyDeckId = 'all'; // 'all' | deck.id (w Sesji SRS)
+let modalAddedCount = 0;
 let pendingInboxWordId = null;
 
 let currentDeckType = 'vocab'; // 'vocab' | 'grammar'
@@ -471,6 +475,10 @@ function getActiveClozeData(card) {
 
 function ensureDataStructures() {
     if (!Array.isArray(appState.words)) appState.words = [];
+    if (!Array.isArray(appState.decks)) appState.decks = [];
+    if (!appState.decks.some(d => d && d.id === 'default')) {
+        appState.decks.unshift({ id: 'default', name: 'Ogólna' });
+    }
     if (!Array.isArray(appState.flashcards)) appState.flashcards = [];
     if (!Array.isArray(appState.grammarFlashcards)) appState.grammarFlashcards = [];
     if (!Array.isArray(appState.grammarProductionCards)) appState.grammarProductionCards = [];
@@ -603,6 +611,13 @@ function ensureDataStructures() {
 
     normalizeDeck(appState.flashcards, false);
     normalizeDeck(appState.grammarFlashcards, true);
+
+    const validDeckIds = new Set(appState.decks.map(d => d.id));
+    appState.flashcards.forEach(card => {
+        if (!card.deckId || !validDeckIds.has(card.deckId)) {
+            card.deckId = 'default';
+        }
+    });
 
     // 4. Czyszczenie skrzynki Wyłapanych Słówek
     appState.words.forEach(w => {
@@ -881,9 +896,10 @@ function parseCSVLine(line) {
 }
 
 function exportCSV() {
-    let csv = "Type,Front,Back,RawOrExample,FullTranslation,Note,Interval\n";
+    let csv = "Type,Front,Back,RawOrExample,FullTranslation,Note,Interval,Deck\n";
     appState.flashcards.forEach(c => {
         const rawOrEx = c.type === 'cloze' ? (c.rawSentence || "") : (c.exampleSentence || "");
+        const deckName = getDeckNameById(c.deckId || 'default');
         const row = [
             c.type || 'standard',
             `"${(c.front || '').replace(/"/g, '""')}"`,
@@ -891,7 +907,8 @@ function exportCSV() {
             `"${rawOrEx.replace(/"/g, '""')}"`,
             `"${(c.fullTranslation || '').replace(/"/g, '""')}"`,
             `"${(c.note || '').replace(/"/g, '""')}"`,
-            c.interval || 0
+            c.interval || 0,
+            `"${deckName.replace(/"/g, '""')}"`
         ];
         csv += row.join(",") + "\n";
     });
@@ -918,24 +935,30 @@ function importCSV(event) {
                 return;
             }
 
+            const defaultImportDeckId = (currentDeckId && currentDeckId !== 'all') ? currentDeckId : 'default';
+            let rowDeckId = defaultImportDeckId;
+            if (cols.length >= 8 && (cols[7] || "").trim()) {
+                rowDeckId = ensureDeckByName((cols[7] || "").trim());
+            }
+
             if (cols[0] === 'cloze' && cols.length >= 4) {
                 const rawSentence = (cols[3] || "").trim();
                 const fullTrans = (cols[4] || cols[1] || "").trim();
                 const note = (cols[5] || "").trim();
-                addedCount += createClozeFlashcardsFromRaw(rawSentence, fullTrans, note, appState.flashcards);
+                addedCount += createClozeFlashcardsFromRaw(rawSentence, fullTrans, note, appState.flashcards, rowDeckId);
             } else if (cols[0] === 'standard' && cols.length >= 3) {
                 const front = (cols[1] || "").trim();
                 const back = (cols[2] || "").trim();
                 const example = (cols[3] || "").trim();
                 const interval = parseInt(cols[6], 10) || 0;
-                if (createFlashcardData(front, back, interval > 0 ? 1 : 0, interval, 2.5, null, example, appState.flashcards)) {
+                if (createFlashcardData(front, back, interval > 0 ? 1 : 0, interval, 2.5, null, example, appState.flashcards, rowDeckId)) {
                     addedCount++;
                 }
             } else if (cols.length >= 2) {
                 const front = (cols[0] || "").trim();
                 const back = (cols[1] || "").trim();
                 const example = (cols[2] || "").trim();
-                if (createFlashcardData(front, back, 0, 0, 2.5, null, example, appState.flashcards)) {
+                if (createFlashcardData(front, back, 0, 0, 2.5, null, example, appState.flashcards, defaultImportDeckId)) {
                     addedCount++;
                 }
             }
@@ -2358,7 +2381,7 @@ function addGrammarFlashcard(exIndex) {
 // ==========================================
 // 10. TWORZENIE FISZEK, BAZA FISZEK (.deck-card-item) I MODAL EDYCJI
 // ==========================================
-function createFlashcardData(front, back, rep, interval, ef, nextReviewStr = null, exampleSentence = "", targetDeck = appState.flashcards) {
+function createFlashcardData(front, back, rep, interval, ef, nextReviewStr = null, exampleSentence = "", targetDeck = appState.flashcards, deckId = 'default') {
     if (!front || !back) return false;
     const cleanFront = front.trim();
     const cleanBack = back.trim();
@@ -2373,6 +2396,7 @@ function createFlashcardData(front, back, rep, interval, ef, nextReviewStr = nul
     targetDeck.push({
         id: Date.now() + Math.random(),
         type: 'standard',
+        deckId: deckId || 'default',
         front: cleanFront,
         back: cleanBack,
         exampleSentence: (exampleSentence || "").trim(),
@@ -2389,7 +2413,7 @@ function createFlashcardData(front, back, rep, interval, ef, nextReviewStr = nul
     return true;
 }
 
-function createClozeFlashcardsFromRaw(rawSentence, fullTranslation, note = "", targetDeck = appState.flashcards) {
+function createClozeFlashcardsFromRaw(rawSentence, fullTranslation, note = "", targetDeck = appState.flashcards, deckId = 'default') {
     const matches = parseClozeMatches(rawSentence);
     if (matches.length === 0) return 0;
 
@@ -2408,6 +2432,7 @@ function createClozeFlashcardsFromRaw(rawSentence, fullTranslation, note = "", t
             targetDeck.push({
                 id: Date.now() + Math.random() + m.index,
                 type: 'cloze',
+                deckId: deckId || 'default',
                 parentId: parentId,
                 clozeIndex: m.index,
                 rawSentence: cleanRaw,
@@ -2430,18 +2455,212 @@ function createClozeFlashcardsFromRaw(rawSentence, fullTranslation, note = "", t
     return createdCount;
 }
 
+
+// ==========================================
+// 10B. ZARZĄDZANIE TALIAMI FISZEK (DECKS)
+// ==========================================
+function getDeckNameById(deckId) {
+    const found = (appState.decks || []).find(d => d.id === deckId);
+    return found ? found.name : 'Ogólna';
+}
+
+function ensureDeckByName(name) {
+    const clean = (name || "").trim();
+    if (!clean) return 'default';
+    const existing = (appState.decks || []).find(d => d.name.toLowerCase() === clean.toLowerCase());
+    if (existing) return existing.id;
+    const newId = `deck_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+    appState.decks.push({ id: newId, name: clean });
+    return newId;
+}
+
+function populateDeckSelects(selectedModalDeckId = null) {
+    const decks = appState.decks || [{ id: 'default', name: 'Ogólna' }];
+
+    // 1. Select w Modalu tworzenia/edycji fiszki
+    const modalSelect = document.getElementById('edit-card-deck');
+    if (modalSelect) {
+        const prevVal = selectedModalDeckId || modalSelect.value || 'default';
+        modalSelect.innerHTML = "";
+        decks.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.textContent = d.name;
+            modalSelect.appendChild(opt);
+        });
+        modalSelect.value = decks.some(d => d.id === prevVal) ? prevVal : 'default';
+    }
+
+    // 2. Select w Sesji SRS (widoczny gdy są min. 2 talie i jesteśmy w zakładce Fiszki)
+    const studyBar = document.getElementById('study-deck-bar');
+    const studySelect = document.getElementById('study-deck-select');
+    if (studyBar && studySelect) {
+        const showBar = currentDeckType === 'vocab' && decks.length > 1;
+        studyBar.classList.toggle('hidden', !showBar);
+
+        if (studyDeckId !== 'all' && !decks.some(d => d.id === studyDeckId)) {
+            studyDeckId = 'all';
+        }
+
+        studySelect.innerHTML = "";
+        const optAll = document.createElement('option');
+        optAll.value = 'all';
+        optAll.textContent = `Wszystkie talie (${appState.flashcards.length})`;
+        studySelect.appendChild(optAll);
+
+        decks.forEach(d => {
+            const cnt = appState.flashcards.filter(c => (c.deckId || 'default') === d.id).length;
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.textContent = `${d.name} (${cnt})`;
+            studySelect.appendChild(opt);
+        });
+        studySelect.value = studyDeckId;
+    }
+}
+
+function renderDeckPills() {
+    const container = document.getElementById('deck-selector-pills');
+    if (!container) return;
+
+    const decks = appState.decks || [{ id: 'default', name: 'Ogólna' }];
+    if (currentDeckId !== 'all' && !decks.some(d => d.id === currentDeckId)) {
+        currentDeckId = 'all';
+    }
+
+    container.innerHTML = "";
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = `filter-pill ${currentDeckId === 'all' ? 'active' : ''}`;
+    allBtn.textContent = `Wszystkie (${appState.flashcards.length})`;
+    allBtn.onclick = () => selectDeckFilter('all');
+    container.appendChild(allBtn);
+
+    decks.forEach(d => {
+        const cnt = appState.flashcards.filter(c => (c.deckId || 'default') === d.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill deck-pill-item ${currentDeckId === d.id ? 'active' : ''}`;
+        btn.onclick = () => selectDeckFilter(d.id);
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = `${d.name} (${cnt})`;
+        btn.appendChild(labelSpan);
+
+        if (d.id !== 'default') {
+            const delBtn = document.createElement('span');
+            delBtn.className = 'deck-pill-delete';
+            delBtn.title = `Usuń talię „${d.name}”`;
+            delBtn.textContent = '×';
+            delBtn.onclick = (e) => {
+                e.stopPropagation();
+                deleteDeck(d.id);
+            };
+            btn.appendChild(delBtn);
+        }
+
+        container.appendChild(btn);
+    });
+}
+
+window.selectDeckFilter = function(deckId) {
+    currentDeckId = deckId;
+    renderDeckPills();
+    renderDeckList();
+};
+
+window.setStudyDeckFilter = function(deckId) {
+    studyDeckId = deckId || 'all';
+    isIntraDayForcedSession = false;
+    refreshStudySession();
+};
+
+window.createNewDeckPrompt = function(selectInModal = false) {
+    const name = prompt("Podaj nazwę nowej talii tematycznej (np. Jedzenie, Podróże, Praca):");
+    if (!name || !name.trim()) return;
+    const clean = name.trim();
+
+    if ((appState.decks || []).some(d => d.name.toLowerCase() === clean.toLowerCase())) {
+        return alert("Talia o takiej nazwie już istnieje!");
+    }
+
+    const newDeck = {
+        id: `deck_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        name: clean
+    };
+    appState.decks.push(newDeck);
+    saveState();
+
+    if (selectInModal) {
+        populateDeckSelects(newDeck.id);
+    } else {
+        currentDeckId = newDeck.id;
+        populateDeckSelects();
+    }
+    renderDeckPills();
+    renderDeckList();
+    if (typeof showToast === 'function') {
+        showToast(`Utworzono talię „${clean}”`);
+    }
+};
+
+window.deleteDeck = function(deckId) {
+    if (deckId === 'default') return;
+    const deck = (appState.decks || []).find(d => d.id === deckId);
+    if (!deck) return;
+
+    const ok = confirm(`Usunąć talię „${deck.name}”?
+
+Fiszki z tej talii NIE zostaną usunięte — zostaną przeniesione do talii „Ogólna”.`);
+    if (!ok) return;
+
+    appState.flashcards.forEach(c => {
+        if (c.deckId === deckId) c.deckId = 'default';
+    });
+    appState.decks = appState.decks.filter(d => d.id !== deckId);
+
+    if (currentDeckId === deckId) currentDeckId = 'all';
+    if (studyDeckId === deckId) studyDeckId = 'all';
+
+    saveState();
+    populateDeckSelects();
+    renderDeckPills();
+    renderDeckList();
+    refreshStudySession();
+    if (typeof showToast === 'function') {
+        showToast(`Usunięto talię „${deck.name}” (fiszki przeniesiono do „Ogólna”)`);
+    }
+};
+
 window.openCardModal = function(cardId = null, forcedMode = null, prefillData = null) {
     editingCardId = cardId;
+    modalAddedCount = 0;
     const modal = document.getElementById('modal-card-editor');
     const titleEl = document.getElementById('modal-editor-title');
+    const feedbackEl = document.getElementById('modal-card-feedback');
+    const cancelBtn = document.getElementById('btn-modal-card-cancel');
+    const deckRow = document.getElementById('editor-deck-row');
+
+    if (feedbackEl) {
+        feedbackEl.textContent = "";
+        feedbackEl.classList.add('hidden');
+    }
 
     if (cardId !== null && cardId !== undefined) {
+        const isGrammarCard = appState.grammarFlashcards.some(c => c.id == cardId);
         const card =
             appState.flashcards.find(c => c.id == cardId) ||
             appState.grammarFlashcards.find(c => c.id == cardId);
         if (!card) return;
 
         titleEl.textContent = "Edytuj fiszkę";
+        if (cancelBtn) cancelBtn.textContent = "Anuluj";
+        if (deckRow) deckRow.classList.toggle('hidden', isGrammarCard);
+        if (!isGrammarCard) {
+            populateDeckSelects(card.deckId || 'default');
+        }
+
         const mode = card.type === 'cloze' ? 'cloze' : 'standard';
         switchEditorMode(mode);
 
@@ -2457,6 +2676,12 @@ window.openCardModal = function(cardId = null, forcedMode = null, prefillData = 
         }
     } else {
         titleEl.textContent = "Dodaj nową fiszkę";
+        if (cancelBtn) cancelBtn.textContent = "Zamknij";
+        if (deckRow) deckRow.classList.remove('hidden');
+
+        const defaultDeck = (currentDeckId && currentDeckId !== 'all') ? currentDeckId : 'default';
+        populateDeckSelects(defaultDeck);
+
         const mode = forcedMode || 'standard';
         switchEditorMode(mode);
 
@@ -2471,6 +2696,12 @@ window.openCardModal = function(cardId = null, forcedMode = null, prefillData = 
     }
 
     modal.classList.remove('hidden');
+    if (cardId === null || cardId === undefined) {
+        setTimeout(() => {
+            const firstInput = document.getElementById(editorMode === 'cloze' ? 'edit-cloze-raw' : 'edit-std-front');
+            if (firstInput) firstInput.focus();
+        }, 80);
+    }
 };
 
 window.openQuickEdit = function(id = null) {
@@ -2542,9 +2773,15 @@ window.updateClozeLivePreview = function() {
 };
 
 window.saveCardFromModal = function() {
-    const targetDeck = (editingCardId && currentDeckType === 'grammar')
+    const isEditing = (editingCardId !== null && editingCardId !== undefined);
+    const targetDeck = (isEditing && currentDeckType === 'grammar')
         ? appState.grammarFlashcards
         : appState.flashcards;
+
+    const deckSelect = document.getElementById('edit-card-deck');
+    const selectedDeckId = deckSelect && deckSelect.value ? deckSelect.value : 'default';
+    const cameFromInbox = (pendingInboxWordId !== null);
+    let addedFeedbackText = "";
 
     if (editorMode === 'standard') {
         const f = document.getElementById('edit-std-front').value.trim();
@@ -2555,7 +2792,7 @@ window.saveCardFromModal = function() {
             return alert("Wypełnij oba główne pola: Awers (Polski) i Rewers (Koreański)!");
         }
 
-        if (editingCardId !== null && editingCardId !== undefined) {
+        if (isEditing) {
             const card =
                 appState.flashcards.find(c => c.id == editingCardId) ||
                 appState.grammarFlashcards.find(c => c.id == editingCardId);
@@ -2564,11 +2801,16 @@ window.saveCardFromModal = function() {
                 card.front = f;
                 card.back = b;
                 card.exampleSentence = ex;
+                if (appState.flashcards.includes(card)) {
+                    card.deckId = selectedDeckId;
+                }
             }
         } else {
-            if (!createFlashcardData(f, b, 0, 0, 2.5, null, ex, appState.flashcards)) {
+            if (!createFlashcardData(f, b, 0, 0, 2.5, null, ex, appState.flashcards, selectedDeckId)) {
                 return alert("Taka fiszka już istnieje w bazie!");
             }
+            modalAddedCount++;
+            addedFeedbackText = `✓ Dodano: ${f} → ${b} (talia: ${getDeckNameById(selectedDeckId)})`;
         }
     } else {
         const raw = document.getElementById('edit-cloze-raw').value.trim();
@@ -2583,7 +2825,7 @@ window.saveCardFromModal = function() {
             return alert("Podaj tłumaczenie całego zdania na język polski!");
         }
 
-        if (editingCardId !== null && editingCardId !== undefined) {
+        if (isEditing) {
             const card =
                 appState.flashcards.find(c => c.id == editingCardId) ||
                 appState.grammarFlashcards.find(c => c.id == editingCardId);
@@ -2592,6 +2834,9 @@ window.saveCardFromModal = function() {
                 card.rawSentence = raw;
                 card.fullTranslation = trans;
                 card.note = note;
+                if (appState.flashcards.includes(card)) {
+                    card.deckId = selectedDeckId;
+                }
                 if (card.clozeIndex >= matches.length) {
                     card.clozeIndex = 0;
                 }
@@ -2614,6 +2859,7 @@ window.saveCardFromModal = function() {
                             deckRef.push({
                                 id: Date.now() + Math.random() + m.index,
                                 type: 'cloze',
+                                deckId: appState.flashcards.includes(card) ? selectedDeckId : undefined,
                                 parentId: pid,
                                 clozeIndex: m.index,
                                 rawSentence: raw,
@@ -2635,15 +2881,21 @@ window.saveCardFromModal = function() {
                             existingSibling.note = note;
                             existingSibling.front = trans;
                             existingSibling.back = m.target;
+                            if (appState.flashcards.includes(existingSibling)) {
+                                existingSibling.deckId = selectedDeckId;
+                            }
                         }
                     });
                 }
             }
         } else {
-            const created = createClozeFlashcardsFromRaw(raw, trans, note, targetDeck);
+            const created = createClozeFlashcardsFromRaw(raw, trans, note, targetDeck, selectedDeckId);
             if (created === 0) {
                 return alert("Taka karta Cloze już istnieje w bazie!");
             }
+            modalAddedCount += created;
+            addedFeedbackText = `✓ Dodano ${created === 1 ? 'kartę Cloze' : `${created} karty Cloze`} (talia: ${getDeckNameById(selectedDeckId)})`;
+
             if (pendingInboxWordId !== null) {
                 appState.words = appState.words.filter(w => w.id != pendingInboxWordId);
                 pendingInboxWordId = null;
@@ -2653,18 +2905,50 @@ window.saveCardFromModal = function() {
     }
 
     saveState();
+    populateDeckSelects(selectedDeckId);
+    renderDeckPills();
     renderDeckList();
     updateGrammarWidget();
     updateActivityStats();
 
-    if (currentCard && editingCardId && currentCard.id == editingCardId) {
+    if (currentCard && isEditing && currentCard.id == editingCardId) {
         nextStudyCard();
     } else {
         refreshStudySession();
     }
 
-    closeModal('modal-card-editor');
-    editingCardId = null;
+    // Jeśli edytujemy istniejącą kartę LUB konwertujemy słówko ze Skrzynki Czytelni -> zamykamy modal.
+    // Przy zwykłym dodawaniu nowych fiszek zostawiamy okno otwarte, czyścimy pola i ustawiamy fokus na pierwsze pole!
+    if (isEditing || cameFromInbox) {
+        closeModal('modal-card-editor');
+        editingCardId = null;
+        if (typeof showToast === 'function') {
+            showToast(isEditing ? "Zapisano zmiany w fiszce" : addedFeedbackText);
+        }
+    } else {
+        if (editorMode === 'standard') {
+            document.getElementById('edit-std-front').value = "";
+            document.getElementById('edit-std-back').value = "";
+            document.getElementById('edit-std-example').value = "";
+            document.getElementById('edit-std-front').focus();
+        } else {
+            document.getElementById('edit-cloze-raw').value = "";
+            document.getElementById('edit-cloze-translation').value = "";
+            document.getElementById('edit-cloze-note').value = "";
+            updateClozeLivePreview();
+            document.getElementById('edit-cloze-raw').focus();
+        }
+
+        const feedbackEl = document.getElementById('modal-card-feedback');
+        if (feedbackEl) {
+            feedbackEl.textContent = `${addedFeedbackText} • Dodano w tej sesji: ${modalAddedCount}`;
+            feedbackEl.classList.remove('hidden');
+        }
+        if ('vibrate' in navigator) navigator.vibrate(25);
+        if (typeof showToast === 'function') {
+            showToast(addedFeedbackText);
+        }
+    }
 };
 
 window.setDeckFilter = function(filter) {
@@ -2689,9 +2973,13 @@ function renderDeckList() {
         subTabDeckCount.textContent = appState.flashcards.length;
     }
 
+    renderDeckPills();
+    populateDeckSelects();
+
     const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
 
     const filtered = appState.flashcards.filter(card => {
+        if (currentDeckId !== 'all' && (card.deckId || 'default') !== currentDeckId) return false;
         const cType = card.type || 'standard';
         if (currentDeckFilter === 'standard' && cType !== 'standard') return false;
         if (currentDeckFilter === 'cloze' && cType !== 'cloze') return false;
@@ -2756,6 +3044,7 @@ function renderDeckList() {
             <div class="deck-card-main">
                 <div class="deck-card-tags">
                     <span class="card-type-tag ${typeClass}">${typeLabel}</span>
+                    ${(appState.decks && appState.decks.length > 1) ? `<span class="deck-badge-tag">📁 ${escapeHtml(getDeckNameById(card.deckId || 'default'))}</span>` : ''}
                     <span class="interval-pill">⏱️ ${card.interval || 0}d</span>
                     ${stepBadge}
                 </div>
@@ -2796,7 +3085,13 @@ function deleteCard(id) {
 // 11. SILNIK POWTÓREK SRS, SIBLING BURYING I INTRA-DAY LEARNING STEP
 // ==========================================
 function getActiveDeck() {
-    return currentDeckType === 'grammar' ? appState.grammarFlashcards : appState.flashcards;
+    if (currentDeckType === 'grammar') {
+        return appState.grammarFlashcards;
+    }
+    if (studyDeckId && studyDeckId !== 'all') {
+        return appState.flashcards.filter(c => (c.deckId || 'default') === studyDeckId);
+    }
+    return appState.flashcards;
 }
 
 window.switchFiszkiTab = function(tab) {
@@ -2849,6 +3144,7 @@ window.startSession = function(type) {
     }
 
     document.getElementById('tab-fiszki').classList.add('active');
+    populateDeckSelects();
     if (type === 'grammar') {
         refreshStudySession();
     }
