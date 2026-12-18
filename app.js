@@ -1552,7 +1552,12 @@ function renderWordsTable() {
     }
 
     if (appState.words.length === 0) {
-        listContainer.innerHTML = `<p class="hint text-center mt-2">Brak wyłapanych słówek. Kliknij nieznane słowa podczas czytania tekstu w Czytelni!</p>`;
+        listContainer.innerHTML = `
+            <div class="empty-state-mascot-wrap">
+                <img src="assets/mascots/haha-surprised.png" alt="HaHa" class="empty-state-mascot">
+                <p class="hint text-center mt-2" style="margin-bottom:0;">Brak wyłapanych słówek. Kliknij nieznane słowa podczas czytania tekstu w Czytelni!</p>
+            </div>
+        `;
         return;
     }
 
@@ -4939,6 +4944,15 @@ function closeMatchingGame() {
 // ==========================================
 // 16B. STOPER AKTYWNOŚCI (FOCUS TIMER) I TOAST
 // ==========================================
+const TIMER_MASCOTS = {
+    reading: 'assets/mascots/haha-reading.png',         // Czytanie
+    journaling: 'assets/mascots/haha-journaling.png',   // Journaling
+    media: 'assets/mascots/haha-listening.png',         // Oglądanie / słuchanie
+    grammar: 'assets/mascots/haha-reading.png',         // Aktywna gramatyka
+    tutor: 'assets/mascots/haha-teacher.png',           // Lekcja z nauczycielem (ID w STUDY_ACTIVITIES)
+    lesson: 'assets/mascots/haha-teacher.png'           // Alias zapasowy
+};
+
 const ACTIVE_TIMER_KEY = "active_study_timer";
 let focusTimerInterval = null;
 let appToastTimeout = null;
@@ -5025,6 +5039,14 @@ function updateFocusTimerUI() {
         const status = document.getElementById('focus-timer-status');
         const btnPause = document.getElementById('btn-focus-pause');
 
+        const mascotEl = document.getElementById('focus-timer-mascot');
+        if (mascotEl) {
+            const targetSrc = TIMER_MASCOTS[timer.activityId] || 'assets/mascots/haha-reading.png';
+            if (mascotEl.getAttribute('data-mascot') !== targetSrc) {
+                mascotEl.src = targetSrc;
+                mascotEl.setAttribute('data-mascot', targetSrc);
+            }
+        }
         if (badge) badge.textContent = act.label.toUpperCase();
         if (clock) clock.textContent = formatted;
         if (status) status.textContent = timer.isPaused ? "Wstrzymano" : "Sesja w toku";
