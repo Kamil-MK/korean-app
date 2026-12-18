@@ -1,15 +1,21 @@
 :root {
-    --primary: #4F46E5;
-    --primary-hover: #4338CA;
-    --secondary: #10B981;
-    --bg-color: #F8FAFC;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-soft: #EFF6FF;
+    --primary-border: #BFDBFE;
+    --accent: #FBBF24;
+    --accent-hover: #F59E0B;
+    --secondary: #16A34A;
+    --bg-color: #F4F7FB;
     --card-bg: #FFFFFF;
-    --text-dark: #1E293B;
+    --text-dark: #0F172A;
     --text-light: #64748B;
     --border: #E2E8F0;
     --danger: #EF4444;
+    --danger-hover: #DC2626;
     --warning: #F59E0B;
-    --success: #10B981;
+    --success: #16A34A;
+    --success-hover: #15803D;
     --selected-word: #F59E0B;
 }
 
@@ -91,7 +97,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #EEF2FF;
+    background: var(--primary-soft);
     color: var(--primary);
     border: 1.5px dashed var(--primary);
     padding: 2px 10px;
@@ -104,7 +110,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 
 .btn-cloze-hint {
     background: #FFFFFF;
-    border: 1px solid #C7D2FE;
+    border: 1px solid var(--primary-border);
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
@@ -114,7 +120,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-cloze-hint:hover, .btn-cloze-hint:active {
-    background: #E0E7FF;
+    background: #DBEAFE;
     transform: scale(1.08);
 }
 
@@ -210,12 +216,12 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .btn-text-only:hover { color: var(--danger); }
 
 .btn-intraday {
-    background: linear-gradient(135deg, #312E81, #4F46E5);
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
     color: #FFFFFF;
     font-size: 14px;
     padding: 11px 16px;
     border-radius: 12px;
-    box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22);
 }
 
 .card-type-tag {
@@ -244,8 +250,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .btn-primary { background-color: var(--primary); color: white; } 
 .btn-primary:hover { background-color: var(--primary-hover); }
 .btn-success { background-color: var(--success); color: white; } 
-.btn-success:hover { background-color: #059669; }
-.btn-ai { background-color: #8B5CF6; color: white; } 
+.btn-success:hover { background-color: #15803D; }
+.btn-ai { background-color: #7C3AED; color: white; } 
 .btn-ai:hover { background-color: #7C3AED; }
 .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
 .btn-warning { background-color: var(--warning); color: white; border: none; }
@@ -306,7 +312,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .word-span:hover { background: #E2E8F0; }
 
 .known-word { 
-    color: #059669; 
+    color: #15803D; 
     font-weight: 600; 
     background: #D1FAE5; 
     padding: 1px 2px;
@@ -415,7 +421,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 
 .deck-card-ko .cloze-highlight {
     color: var(--primary);
-    background: #EEF2FF;
+    background: var(--primary-soft);
     padding: 1px 6px;
     border-radius: 5px;
     border-bottom: 2px solid var(--primary);
@@ -519,7 +525,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     height: 42px;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
     color: #FFFFFF;
     font-size: 18px;
     cursor: pointer;
@@ -571,12 +577,12 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-inbox-std {
-    background: #EEF2FF;
+    background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #C7D2FE;
+    border: 1px solid var(--primary-border);
 }
 
-.btn-inbox-std:hover { background: #E0E7FF; }
+.btn-inbox-std:hover { background: #DBEAFE; }
 
 .btn-inbox-cloze {
     background: var(--primary);
@@ -622,9 +628,9 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-tool-cloze {
-    background: #EEF2FF;
+    background: var(--primary-soft);
     color: var(--primary);
-    border: 1px solid #C7D2FE;
+    border: 1px solid var(--primary-border);
     padding: 5px 10px;
     border-radius: 8px;
     font-size: 12px;
@@ -633,7 +639,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     transition: background 0.15s;
 }
 
-.btn-tool-cloze:hover { background: #E0E7FF; }
+.btn-tool-cloze:hover { background: #DBEAFE; }
 
 .cloze-live-preview-box {
     background: #F8FAFC;
@@ -669,7 +675,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .btn-srs.hard { background-color: var(--warning); }
 .btn-srs.good { background-color: #3B82F6; } 
 .btn-srs.easy { background-color: var(--success); }
-.badge { background: #EEF2FF; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.badge { background: var(--primary-soft); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
 .loader { display: none; width: 36px; height: 36px; border: 3px solid var(--border); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 16px auto; }
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 .error-msg { color: var(--danger); font-size: 14px; margin-top: 8px; }
@@ -818,7 +824,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 .capital-mini-fill {
   height: 100%;
-  background: #6366f1;
+  background: #2563EB;
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -934,8 +940,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
   font-weight: 600;
 }
 .level-tab-btn.active .level-tab-counter {
-  background: #eef2ff;
-  color: #4f46e5;
+  background: var(--primary-soft);
+  color: #2563EB;
 }
 .btn-mark-unit {
   background: #f1f5f9;
@@ -974,7 +980,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .accordion-content.open { display: block; border-top: 1px solid var(--border); }
 .grammar-item { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background 0.2s; }
 .grammar-item:last-child { border-bottom: none; }
-.grammar-item:hover { background: #EEF2FF; }
+.grammar-item:hover { background: var(--primary-soft); }
 .grammar-title { font-size: 16px; font-weight: 500; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
 .status-btn-0.active { background-color: var(--danger); color: white; border-color: var(--danger); }
@@ -1064,7 +1070,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .grammar-filter-pill input[type="checkbox"]:checked + .pill-inner {
-    background: #EEF2FF;
+    background: var(--primary-soft);
     border-color: var(--primary);
     color: var(--text-dark);
 }
@@ -1214,7 +1220,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-tts-inline:hover {
-    background: #EEF2FF;
+    background: var(--primary-soft);
     border-color: var(--primary);
 }
 
@@ -1288,7 +1294,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .journal-today-pill {
-    background: #EEF2FF;
+    background: var(--primary-soft);
     color: var(--primary);
     border: none;
     border-radius: 999px;
@@ -1424,7 +1430,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 
 .time-pill-btn:active {
     transform: scale(0.95);
-    background: #EEF2FF;
+    background: var(--primary-soft);
     border-color: var(--act-color, var(--primary));
 }
 
@@ -1560,7 +1566,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 
 .cal-day.selected-day {
     border: 2px solid var(--primary) !important;
-    background: #EEF2FF !important;
+    background: var(--primary-soft) !important;
 }
 
 .cal-day-num {
@@ -1679,7 +1685,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .icon-streak-flame { stroke: #F59E0B !important; }
-.icon-streak-trophy { stroke: #4F46E5 !important; }
+.icon-streak-trophy { stroke: #2563EB !important; }
 .icon-streak-check { stroke: #10B981 !important; }
 
 .capital-header-svg {
@@ -1688,8 +1694,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
     gap: 6px;
 }
 
-.icon-cap-brain { stroke: #8B5CF6 !important; }
-.icon-cap-grammar { stroke: #4F46E5 !important; }
+.icon-cap-brain { stroke: #7C3AED !important; }
+.icon-cap-grammar { stroke: #2563EB !important; }
 .icon-cap-book { stroke: #3B82F6 !important; }
 
 .journal-activity-row {
@@ -1774,13 +1780,13 @@ input:focus, textarea:focus { border-color: var(--primary); }
 
 /* Czysty kalendarz: fioletowe obramowanie tylko dla wybranego / dzisiejszego dnia */
 .cal-day.today-day {
-    border: 1.5px solid #C7D2FE !important;
+    border: 1.5px solid var(--primary-border) !important;
     background: #F8FAFC;
 }
 
 .cal-day.selected-day {
     border: 2px solid var(--primary) !important;
-    background: #EEF2FF !important;
+    background: var(--primary-soft) !important;
 }
 
 /* === CZĘŚĆ 3: STOPER AKTYWNOŚCI (FOCUS TIMER), FLOATING BAR I TOAST === */
@@ -2101,3 +2107,131 @@ input:focus, textarea:focus { border-color: var(--primary); }
         padding-right: 96px;
     }
 }
+
+
+/* ==========================================
+   HAHANGUGEO BRAND SYSTEM (FLAT, JOYFUL, COHESIVE)
+   ========================================== */
+.brand-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px 12px 2px;
+    margin-bottom: 4px;
+}
+
+.brand-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mascot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-wordmark {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+}
+
+.brand-wordmark .brand-accent {
+    color: var(--primary);
+}
+
+.brand-tagline {
+    font-size: 12px;
+    font-weight: 700;
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Karty: czysty flat z subtelnym obramowaniem zamiast ciężkiego cienia */
+.card {
+    border-radius: 16px;
+    box-shadow: none;
+    border: 1.5px solid var(--border);
+}
+
+/* Przyciski: czysty flat (bez 3D), przyjazne zaokrąglenie 14px i sprężyste :active */
+.btn,
+.btn-primary-full,
+.btn-srs,
+.btn-inbox-action {
+    border-radius: 14px;
+    font-weight: 700;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:not(.btn-sm) {
+    min-height: 46px;
+}
+
+.btn:active,
+.btn-primary-full:active,
+.btn-srs:active,
+.btn-inbox-action:active,
+.filter-pill:active,
+.sub-tab-btn:active,
+.level-tab-btn:active {
+    transform: scale(0.97);
+}
+
+.btn-outline {
+    background-color: var(--primary-soft);
+    border: 2px solid var(--primary-border);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: #DBEAFE;
+    border-color: var(--primary);
+}
+
+.btn-success:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-ai {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+}
+
+.btn-ai:hover {
+    background-color: #6D28D9;
+}
+
+.btn-intraday {
+    background: var(--primary);
+    box-shadow: none;
+    border: 2px solid var(--accent);
+}
+
+.btn-intraday:hover {
+    background: var(--primary-hover);
+}
+
+/* Pigułki i tagi */
+.badge,
+.filter-pill,
+.interval-pill {
+    border-radius: 999px;
+}
+
+/* Ikona trofeum w Aktywności dopasowana do kobaltu HaHangugeo */
+.icon-streak-trophy { stroke: var(--primary) !important; }
+.icon-streak-check { stroke: var(--success) !important; }
+.icon-cap-grammar { stroke: var(--primary) !important; }
