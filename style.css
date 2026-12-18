@@ -1,21 +1,36 @@
 :root {
-    --primary: #2563EB;
-    --primary-hover: #1D4ED8;
-    --primary-soft: #EFF6FF;
-    --primary-border: #BFDBFE;
-    --accent: #FBBF24;
-    --accent-hover: #F59E0B;
-    --secondary: #16A34A;
-    --bg-color: #F4F7FB;
+    /* Brand & Akcenty — Yuzu & Tusz */
+    --primary: #111111;
+    --primary-hover: #262626;
+    --primary-soft: #FFF7CC;
+    --primary-border: #111111;
+    --brand-yuzu: #FFD400;
+    --brand-yuzu-hover: #F5C400;
+    --brand-yuzu-soft: #FFF7CC;
+    --accent: #FFD400;
+    --accent-hover: #F5C400;
+
+    /* Tła i powierzchnie */
+    --bg: #FAF9F6;
+    --bg-color: #FAF9F6;
     --card-bg: #FFFFFF;
-    --text-dark: #0F172A;
-    --text-light: #64748B;
-    --border: #E2E8F0;
-    --danger: #EF4444;
-    --danger-hover: #DC2626;
-    --warning: #F59E0B;
+    --border: #E5E2DC;
+    --border-strong: #111111;
+
+    /* Typografia */
+    --text-dark: #111111;
+    --text-light: #57534E;
+    --text-muted: #8C877F;
+
+    /* Stany semantyczne (SRS / Czytelnia) */
+    --secondary: #16A34A;
     --success: #16A34A;
     --success-hover: #15803D;
+    --success-bg: #DCFCE7;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --danger-hover: #DC2626;
+    --danger-bg: #FEE2E2;
     --selected-word: #F59E0B;
 }
 
@@ -120,7 +135,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-cloze-hint:hover, .btn-cloze-hint:active {
-    background: #DBEAFE;
+    background: #FFF7CC;
     transform: scale(1.08);
 }
 
@@ -216,7 +231,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .btn-text-only:hover { color: var(--danger); }
 
 .btn-intraday {
-    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    background: linear-gradient(135deg, #111111, #111111);
     color: #FFFFFF;
     font-size: 14px;
     padding: 11px 16px;
@@ -236,8 +251,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .card-type-tag.tag-cloze {
-    background: #EDE9FE;
-    color: #6D28D9;
+    background: #FFF7CC;
+    color: #F5C400;
 }
 
 .card-type-tag.tag-standard {
@@ -251,8 +266,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
 .btn-primary:hover { background-color: var(--primary-hover); }
 .btn-success { background-color: var(--success); color: white; } 
 .btn-success:hover { background-color: #15803D; }
-.btn-ai { background-color: #7C3AED; color: white; } 
-.btn-ai:hover { background-color: #7C3AED; }
+.btn-ai { background-color: #FFD400; color: white; } 
+.btn-ai:hover { background-color: #FFD400; }
 .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
 .btn-warning { background-color: var(--warning); color: white; border: none; }
 .btn-danger { background-color: var(--danger); color: white; }
@@ -321,7 +336,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .learning-word { 
-    color: #2563EB; 
+    color: #1D4ED8; 
     font-weight: 600; 
     background: #DBEAFE; 
     padding: 1px 2px;
@@ -525,7 +540,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     height: 42px;
     border-radius: 10px;
     border: none;
-    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    background: linear-gradient(135deg, #FFD400, #F5C400);
     color: #FFFFFF;
     font-size: 18px;
     cursor: pointer;
@@ -582,7 +597,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     border: 1px solid var(--primary-border);
 }
 
-.btn-inbox-std:hover { background: #DBEAFE; }
+.btn-inbox-std:hover { background: #FFF7CC; }
 
 .btn-inbox-cloze {
     background: var(--primary);
@@ -639,7 +654,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
     transition: background 0.15s;
 }
 
-.btn-tool-cloze:hover { background: #DBEAFE; }
+.btn-tool-cloze:hover { background: #FFF7CC; }
 
 .cloze-live-preview-box {
     background: #F8FAFC;
@@ -824,7 +839,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 .capital-mini-fill {
   height: 100%;
-  background: #2563EB;
+  background: #111111;
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -941,7 +956,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 .level-tab-btn.active .level-tab-counter {
   background: var(--primary-soft);
-  color: #2563EB;
+  color: #111111;
 }
 .btn-mark-unit {
   background: #f1f5f9;
@@ -1685,7 +1700,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .icon-streak-flame { stroke: #F59E0B !important; }
-.icon-streak-trophy { stroke: #2563EB !important; }
+.icon-streak-trophy { stroke: #111111 !important; }
 .icon-streak-check { stroke: #10B981 !important; }
 
 .capital-header-svg {
@@ -1694,8 +1709,8 @@ input:focus, textarea:focus { border-color: var(--primary); }
     gap: 6px;
 }
 
-.icon-cap-brain { stroke: #7C3AED !important; }
-.icon-cap-grammar { stroke: #2563EB !important; }
+.icon-cap-brain { stroke: #FFD400 !important; }
+.icon-cap-grammar { stroke: #111111 !important; }
 .icon-cap-book { stroke: #3B82F6 !important; }
 
 .journal-activity-row {
@@ -2193,7 +2208,7 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-outline:hover {
-    background-color: #DBEAFE;
+    background-color: #FFF7CC;
     border-color: var(--primary);
 }
 
@@ -2206,12 +2221,12 @@ input:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .btn-ai {
-    background-color: #7C3AED;
+    background-color: #FFD400;
     color: #FFFFFF;
 }
 
 .btn-ai:hover {
-    background-color: #6D28D9;
+    background-color: #F5C400;
 }
 
 .btn-intraday {
@@ -2374,4 +2389,454 @@ body:not(.ai-enabled) .ai-feature {
     font-weight: 600;
     text-align: center;
     animation: fadeIn 0.2s ease;
+}
+
+
+/* ==========================================
+   YUZU & TUSZ — FINALNY SYSTEM WIZUALNY + MASKOTKA HAHA
+   ========================================== */
+
+/* Header Logo (icon-192.png) */
+.app-header-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+}
+
+.brand-wordmark {
+    color: var(--text-dark);
+}
+
+.brand-wordmark .brand-accent {
+    color: var(--text-dark);
+    background: linear-gradient(transparent 62%, var(--brand-yuzu) 62%);
+    padding: 0 2px;
+}
+
+/* Karty: czysty flat 2D, zero box-shadow */
+.card,
+.capital-card,
+.maturity-card,
+.streak-pill,
+.stat-box,
+.word-inbox-card,
+.deck-card-item {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: none !important;
+}
+
+.deck-card-item:hover {
+    border-color: var(--border-strong);
+    box-shadow: none !important;
+}
+
+/* Przyciski: Flat Design + sprężyste :active */
+.btn,
+.btn-primary-full,
+.btn-srs,
+.btn-inbox-action {
+    border-radius: 14px;
+    font-weight: 700;
+    box-shadow: none !important;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active,
+.btn-primary-full:active,
+.btn-srs:active,
+.btn-inbox-action:active,
+.filter-pill:active,
+.sub-tab-btn:active,
+.level-tab-btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Przyciski AI / Odkrycie: Yuzu Yellow + ZAWSZE czarny tekst */
+.btn-ai {
+    background-color: var(--brand-yuzu);
+    color: #111111;
+    border: 1.5px solid #111111;
+}
+
+.btn-ai:hover {
+    background-color: var(--brand-yuzu-hover);
+    color: #111111;
+}
+
+.btn-ai-sparkle {
+    background: var(--brand-yuzu);
+    color: #111111;
+    border: 1.5px solid #111111;
+    box-shadow: none !important;
+}
+
+.btn-ai-sparkle:hover {
+    background: var(--brand-yuzu-hover);
+}
+
+/* Przyciski Outline: białe tło, cienka ramka --border, ciemna na hover/active */
+.btn-outline {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border);
+    color: var(--text-dark);
+}
+
+.btn-outline:hover,
+.btn-outline:active {
+    background-color: var(--bg);
+    border-color: var(--text-dark);
+    color: var(--text-dark);
+}
+
+.btn-intraday {
+    background: var(--brand-yuzu);
+    color: #111111;
+    border: 2px solid #111111;
+    box-shadow: none !important;
+}
+
+.btn-intraday:hover {
+    background: var(--brand-yuzu-hover);
+}
+
+/* Widget Gramatyki — Tusz & Yuzu */
+.grammar-widget {
+    background: #111111;
+    color: #FFFFFF;
+    border: 1.5px solid #111111;
+}
+
+.grammar-widget .btn-primary {
+    background: var(--brand-yuzu);
+    color: #111111;
+}
+
+.grammar-widget .btn-primary:hover {
+    background: var(--brand-yuzu-hover);
+}
+
+/* Nawigacja dolna i Navigation Rail (Fold/Tablet) */
+.bottom-nav {
+    background: #FFFFFF;
+    border-color: var(--border);
+    box-shadow: none !important;
+}
+
+.nav-btn {
+    color: var(--text-light);
+    border-radius: 12px;
+    padding: 4px 2px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-btn.active {
+    color: #111111;
+    font-weight: 800;
+}
+
+.nav-btn.active .nav-icon {
+    background: var(--brand-yuzu);
+    color: #111111;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.nav-btn.active .svg-icon {
+    stroke: #111111;
+    stroke-width: 2.3;
+}
+
+/* Aktywne taby i pigułki filtrów — Yuzu & Tusz */
+.sub-tabs,
+.grammar-level-tabs,
+.segmented-control {
+    background: #EFECE6;
+}
+
+.sub-tab-btn.active,
+.level-tab-btn.active,
+.seg-btn.active {
+    background: var(--brand-yuzu);
+    color: #111111;
+    box-shadow: none !important;
+}
+
+.level-tab-btn.active .level-tab-counter {
+    background: #111111;
+    color: #FFFFFF;
+}
+
+.filter-pill.active {
+    background: var(--brand-yuzu);
+    color: #111111;
+    border-color: #111111;
+}
+
+.filter-pill.active .deck-pill-delete {
+    background: rgba(17, 17, 17, 0.14);
+    color: #111111;
+}
+
+.grammar-filter-pill input[type="checkbox"]:checked + .pill-inner {
+    background: var(--brand-yuzu-soft);
+    border-color: #111111;
+    color: #111111;
+}
+
+/* Cloze & Wyróżnienia w tekście */
+.cloze-pill {
+    background: var(--brand-yuzu-soft);
+    color: #111111;
+    border: 1.5px dashed #111111;
+}
+
+.deck-card-ko .cloze-highlight {
+    color: #111111;
+    background: var(--brand-yuzu-soft);
+    border-bottom: 2px solid var(--brand-yuzu);
+}
+
+.card-type-tag.tag-cloze {
+    background: var(--brand-yuzu-soft);
+    color: #111111;
+    border: 1px solid var(--brand-yuzu);
+}
+
+.card-type-tag.tag-standard {
+    background: #F3F2EE;
+    color: #111111;
+}
+
+.badge {
+    background: var(--brand-yuzu-soft);
+    color: #111111;
+    border: 1px solid #E5D68A;
+}
+
+/* Pasek postępu gramatyki & Kalendarz */
+.capital-mini-bar {
+    background: #EFECE6;
+}
+
+.capital-mini-fill {
+    background: var(--brand-yuzu);
+}
+
+.cal-day.today-day {
+    border: 1.5px solid #B8B2A6 !important;
+    background: var(--bg);
+}
+
+.cal-day.selected-day {
+    border: 2px solid #111111 !important;
+    background: var(--brand-yuzu-soft) !important;
+}
+
+.guest-login-banner {
+    background: var(--brand-yuzu-soft);
+    border: 1.5px solid #111111;
+}
+
+/* Ikony Aktywności */
+.icon-streak-trophy { stroke: #111111 !important; }
+.icon-streak-check { stroke: var(--success) !important; }
+.icon-cap-brain { stroke: #111111 !important; }
+.icon-cap-grammar { stroke: #111111 !important; }
+.icon-cap-book { stroke: #111111 !important; }
+
+/* ==========================================
+   FOCUS TIMER — OPCJA A (JASNY TRYB SKUPIENIA)
+   ========================================== */
+.focus-timer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: #FAF9F6;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.2s ease;
+}
+
+.focus-timer-overlay::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: var(--timer-color, #FFD400);
+}
+
+.focus-minimize-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #FFFFFF;
+    color: #111111;
+    border: 1.5px solid #E5E2DC;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.focus-minimize-btn:hover {
+    background: var(--brand-yuzu-soft);
+    border-color: #111111;
+}
+
+.focus-timer-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #FFF7CC;
+    border: 1.5px solid #111111;
+    color: #111111;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.focus-timer-clock {
+    font-size: clamp(3.4rem, 14vw, 5.2rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.focus-timer-status {
+    font-size: 14px;
+    color: #57534E;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.focus-timer-mascot {
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    margin: 4px auto 26px auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.focus-btn-primary {
+    background: #FFD400 !important;
+    color: #111111 !important;
+    border: 2px solid #111111 !important;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 14px;
+}
+
+.focus-btn-primary:hover {
+    background: #F5C400 !important;
+}
+
+.focus-btn-secondary {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border: 1.5px solid #E5E2DC !important;
+    padding: 13px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 14px;
+}
+
+.focus-btn-secondary:hover {
+    border-color: #111111 !important;
+}
+
+.focus-btn-cancel {
+    color: #57534E !important;
+    margin-top: 6px;
+    align-self: center;
+}
+
+.focus-btn-cancel:hover {
+    color: #EF4444 !important;
+}
+
+/* Zminimalizowany pasek stopera (głęboka czerń + ramka Yuzu) */
+.floating-timer-pill {
+    background: #111111;
+    color: #FFFFFF;
+    border: 1.5px solid #FFD400;
+}
+
+/* ==========================================
+   MASKOTKI HAHA W POZOSTAŁYCH EKRANACH
+   ========================================== */
+.study-empty-mascot {
+    height: 140px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    margin: 0 auto 14px auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.modal-title-with-mascot {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-editor-mascot {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+}
+
+.empty-state-mascot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+}
+
+.empty-state-mascot {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    display: block;
+    user-select: none;
+    pointer-events: none;
 }
